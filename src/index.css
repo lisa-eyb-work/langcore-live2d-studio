@@ -235,6 +235,16 @@ html[dir="rtl"] canvas {
   unicode-bidi: isolate;
 }
 
+/* Arabic labels are wider than the CJK ones these tabs were sized for. */
+html[lang="ar"] [data-inspector-tabs] {
+  gap: 2px;
+}
+html[lang="ar"] [data-inspector-tabs] > button {
+  padding-inline: 2px;
+  gap: 3px;
+  font-size: 11px;
+}
+
 /* Mirror glyphs that point in a reading direction. */
 html[dir="rtl"] .rtl-mirror {
   transform: scaleX(-1);

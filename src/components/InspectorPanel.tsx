@@ -168,6 +168,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = React.memo(
         >
           {/* Segmented Inspector Tabs + Collapse Button */}
           <div
+            data-inspector-tabs=""
             className="p-2 border-b flex items-center gap-1"
             style={{ borderColor: 'var(--hig-separator)' }}
           >
