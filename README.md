@@ -298,6 +298,18 @@ Huge thanks to the community contributors shipping features, fixes, and docs to 
 
 ---
 
+## About this fork
+
+This repository is a **modified fork** of
+[Misakago/langcore-live2d-studio](https://github.com/Misakago/langcore-live2d-studio),
+maintained at [lisa-eyb-work/langcore-live2d-studio](https://github.com/lisa-eyb-work/langcore-live2d-studio).
+
+- Upstream stays upstream: nothing here is pushed back to it, and no pull requests are opened against it.
+- The AGPL-3.0 license and every copyright notice in `src/`, `scripts/`, `.agents/` and the configs are kept intact; the character art stays under CC BY-NC-ND 4.0 as described in the License section below.
+- Changes on top of upstream are recorded in this fork's commit history. The first change is full Arabic support: an Arabic UI locale, right-to-left layout mirroring, and a self-hosted IBM Plex Sans Arabic font.
+
+---
+
 ## Contributing
 
 **Issue first, then PR.** CI rejects pull requests that do not say `Fixes #N` (or `Closes` / `Resolves`) pointing at an Issue in this repo. See [CONTRIBUTING.md](./.github/CONTRIBUTING.md).
