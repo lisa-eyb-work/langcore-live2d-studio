@@ -1168,7 +1168,7 @@ export const HoloCardStage: React.FC<HoloCardStageProps> = React.memo(
                 <div
                   ref={wallLeftRef}
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-0 left-0 flex items-center justify-center overflow-hidden"
+                  className="pointer-events-none absolute top-0 start-0 flex items-center justify-center overflow-hidden"
                   style={{
                     width: `${slab.slabPx.toFixed(2)}px`,
                     height: '100%',
@@ -1201,7 +1201,7 @@ export const HoloCardStage: React.FC<HoloCardStageProps> = React.memo(
                 <div
                   ref={wallTopRef}
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-0 left-0 overflow-hidden"
+                  className="pointer-events-none absolute top-0 start-0 overflow-hidden"
                   style={{
                     width: '100%',
                     height: `${slab.slabPx.toFixed(2)}px`,
@@ -1218,7 +1218,7 @@ export const HoloCardStage: React.FC<HoloCardStageProps> = React.memo(
                 <div
                   ref={wallBottomRef}
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-0 overflow-hidden"
+                  className="pointer-events-none absolute start-0 overflow-hidden"
                   style={{
                     top: '100%',
                     width: '100%',
@@ -1499,7 +1499,7 @@ export const HoloCardStage: React.FC<HoloCardStageProps> = React.memo(
               <div className="relative flex items-center">
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-1/2 -translate-x-1/2 w-px h-3.5"
+                  className="pointer-events-none absolute start-1/2 -translate-x-1/2 w-px h-3.5"
                 />
                 <input
                   id="holo-depth"
@@ -1513,7 +1513,7 @@ export const HoloCardStage: React.FC<HoloCardStageProps> = React.memo(
                   className="w-full cursor-pointer"
                 />
               </div>
-              <output htmlFor="holo-depth" className="font-mono-num text-right">
+              <output htmlFor="holo-depth" className="font-mono-num text-end">
                 {settings.depth > 0 ? '+' : ''}
                 {settings.depth.toFixed(2)}×
               </output>
@@ -1534,7 +1534,7 @@ export const HoloCardStage: React.FC<HoloCardStageProps> = React.memo(
                     onChange={(e) => onChangeSettings({ thickness: parseFloat(e.target.value) })}
                     className="w-full cursor-pointer"
                   />
-                  <output htmlFor="holo-thickness" className="font-mono-num text-right">
+                  <output htmlFor="holo-thickness" className="font-mono-num text-end">
                     {Math.round(Math.max(8, settings.thickness))}mm
                   </output>
                 </>
@@ -1554,7 +1554,7 @@ export const HoloCardStage: React.FC<HoloCardStageProps> = React.memo(
                 onChange={(e) => onChangeSettings({ contourGlow: parseFloat(e.target.value) })}
                 className="w-full cursor-pointer"
               />
-              <output htmlFor="holo-glow" className="font-mono-num text-right">
+              <output htmlFor="holo-glow" className="font-mono-num text-end">
                 {settings.contourGlow.toFixed(2)}×
               </output>
             </div>

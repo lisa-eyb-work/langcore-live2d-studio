@@ -336,7 +336,7 @@ export const MiniStagePipView: React.FC<MiniStagePipViewProps> = ({
       <div
         onMouseDown={(e) => e.stopPropagation()}
         onDoubleClick={(e) => e.stopPropagation()}
-        className="mini-stage-tools absolute bottom-2.5 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1 px-2 py-1.5 rounded-full hig-material opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-200 max-w-[calc(100%-16px)]"
+        className="mini-stage-tools absolute bottom-2.5 start-1/2 -translate-x-1/2 z-30 flex items-center gap-1 px-2 py-1.5 rounded-full hig-material opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-200 max-w-[calc(100%-16px)]"
       >
         <button
           type="button"

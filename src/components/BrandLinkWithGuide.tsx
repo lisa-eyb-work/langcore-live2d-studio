@@ -115,7 +115,7 @@ export const BrandLink: React.FC<{ compact?: boolean }> = ({ compact = false }) 
       target="_blank"
       rel="noopener noreferrer"
       className={`inline-flex items-center gap-0.5 font-bold tracking-[-0.015em] hover:underline shrink-0 rounded-full text-[var(--md-sys-color-primary)] ${
-        compact ? 'text-[13px] px-1 h-11 -ml-0.5' : 'text-[14px] px-1.5 h-10 -ml-1.5'
+        compact ? 'text-[13px] px-1 h-11 -ms-0.5' : 'text-[14px] px-1.5 h-10 -ms-1.5'
       }`}
       aria-label="LangCore"
       data-tooltip="LangCore Live2D Studio"

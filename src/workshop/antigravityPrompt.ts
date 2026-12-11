@@ -47,6 +47,13 @@ export const SLOT_COPY: Record<
     dialogBody: 'Antigravity를 열고 이 프롬프트를 붙여넣으세요. 먼저 캐릭터 설정 그림을 요청합니다. 캡슐 신청서에 상세 프로필, 설정화, 원작자의 권리 및 이용 허락 선언을 첨부하세요. 관리자의 승인 후 PR을 열어 주세요.',
     dialogOk: '확인',
   },
+  ar: {
+    label: 'مكانك هنا 🍌',
+    title: 'تريد شخصيتك في هذه الكبسولة؟ اضغط لنسخ الرسالة',
+    dialogTitle: 'تم نسخ الرسالة',
+    dialogBody: 'افتح Antigravity والصق هذه الرسالة. سيطلب منك أولًا ورقة تصميم الشخصية. مكان الكبسولة في الشريط العلوي للأسبق أولًا.',
+    dialogOk: 'حسنًا',
+  },
 };
 
 export const SPLIT_GUIDE: Record<Locale, string> = {
@@ -90,6 +97,12 @@ export const WORKSHOP_DIALOG: Record<
     dialogBody:
       'Antigravity를 열고 이 프롬프트를 붙여넣으세요. 먼저 캐릭터 설정 그림을 요청합니다. 끝나면 영상이나 이미지를 빌리빌리 또는 X에 올리고 댓글에서 작성자를 @ 하세요. 공방 자리는 선착순입니다.',
     dialogOk: '확인',
+  },
+  ar: {
+    dialogTitle: 'تم نسخ الرسالة',
+    dialogBody:
+      'افتح Antigravity والصق هذه الرسالة. سيطلب منك أولًا ورقة تصميم الشخصية. بعد الانتهاء انشر فيديو أو صورة على Bilibili أو X واذكر المؤلف في التعليقات. مكان الورشة للأسبق أولًا.',
+    dialogOk: 'حسنًا',
   },
 };
 

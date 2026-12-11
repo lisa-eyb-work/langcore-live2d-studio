@@ -139,14 +139,14 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = React.memo(
       return (
         <aside
           data-tour="inspector"
-          className="fixed top-[76px] right-3 z-20 w-[312px] max-w-[calc(100vw-1.5rem)] rounded-[16px] hig-material overflow-hidden"
+          className="fixed top-[76px] end-3 z-20 w-[312px] max-w-[calc(100vw-1.5rem)] rounded-[16px] hig-material overflow-hidden"
         >
           <button
             type="button"
             onClick={onToggleOpen}
             data-tooltip={extras.expandInspector}
             aria-label={extras.expandInspector}
-            className="w-full h-11 px-3 flex items-center gap-2 cursor-pointer text-left"
+            className="w-full h-11 px-3 flex items-center gap-2 cursor-pointer text-start"
             style={{ color: 'var(--md-sys-color-on-surface)' }}
           >
             <span className="shrink-0 text-[var(--md-sys-color-primary)]">{activeTab.icon}</span>
@@ -164,7 +164,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = React.memo(
       <>
         <aside
           data-tour="inspector"
-          className="fixed top-[76px] bottom-3 right-3 z-20 w-[312px] max-w-[calc(100vw-1.5rem)] rounded-[20px] hig-material flex flex-col overflow-hidden"
+          className="fixed top-[76px] bottom-3 end-3 z-20 w-[312px] max-w-[calc(100vw-1.5rem)] rounded-[20px] hig-material flex flex-col overflow-hidden"
         >
           {/* Segmented Inspector Tabs + Collapse Button */}
           <div
@@ -232,7 +232,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = React.memo(
                         <button
                           type="button"
                           onClick={() => toggleParamGroup(groupId)}
-                          className="flex-1 min-w-0 py-0.5 text-left cursor-pointer"
+                          className="flex-1 min-w-0 py-0.5 text-start cursor-pointer"
                         >
                           <span className="text-[12px] font-semibold">{t.paramGroups[groupId]}</span>
                         </button>

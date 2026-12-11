@@ -67,7 +67,7 @@ export const ShortcutHelpModal: React.FC<ShortcutHelpModalProps> = React.memo(({
               style={{ background: 'var(--md-sys-color-surface-container-low)' }}
             >
               <span className="text-[12.5px] font-medium">{item.label}</span>
-              <div className="flex items-center gap-1 shrink-0">
+              <div className="flex items-center gap-1 shrink-0" dir="ltr">
                 {item.keys.map((k, ki) => (
                   <kbd key={ki} className="studio-kbd">
                     {k === '⌘' && !apple ? 'Ctrl' : k}

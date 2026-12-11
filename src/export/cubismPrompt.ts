@@ -80,4 +80,18 @@ export const CUBISM_EXPORT_COPY: Record<
     close: '닫기',
     paletteKeywords: 'export psd cubism vtube studio moc3 expression 내보내기 레이어 표정 프롬프트',
   },
+
+  ar: {
+    button: 'إلى VTS',
+    buttonTitle: 'تصدير إلى VTube Studio: ملف PSD بطبقات وتعابير وقواعد للذكاء الاصطناعي (التحويل التلقائي يحتاج حاسوب Windows)',
+    working: 'جارٍ تصدير PSD…',
+    failed: 'فشل التصدير',
+    dialogTitle: 'تم التصدير. سلّم الخطوة التالية للذكاء الاصطناعي',
+    dialogBody: (layers, expressions) =>
+      `الملف المضغوط يحتوي على PSD من ${layers} طبقة، و${expressions} ملف تعبير، وجداول المعاملات، والقواعد المخصصة لمساعدك الذكي (AGENTS.md مكتوب بالصينية). فك الضغط على حاسوب Windows، وافتح مساعد البرمجة الذكي (Claude Code أو Codex أو غيرهما) داخل المجلد، وأرسل له الرسالة أدناه: سيُنزّل حزمة التحويل (langcore-vts-kit)، ويثبّت المكوّنات الناقصة، ثم يحوّل الشخصية إلى نموذج يمكن لـ VTube Studio تحميله. التحويل التلقائي يعمل على Windows فقط؛ على الأنظمة الأخرى استخدم ملف PSD وPROMPT.md لهيكلة النموذج يدويًا في Cubism Editor.`,
+    copy: 'نسخ الرسالة',
+    copied: 'تم النسخ',
+    close: 'إغلاق',
+    paletteKeywords: 'export psd cubism vtube studio moc3 expression تصدير طبقات تعابير رسالة',
+  },
 };

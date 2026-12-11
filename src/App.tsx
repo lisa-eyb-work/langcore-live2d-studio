@@ -5518,6 +5518,7 @@ export function App() {
 
       {/* Full-Bleed Live2D WebGL2 Stage (Mouse + Multi-Touch Pinch/Pan/Follow) */}
       <main
+        dir="ltr"
         data-tour="stage"
         data-mobile-feedback={mobileFeedback || undefined}
         data-mobile-sheet={isMobile && !chromeHidden && (mobileSheet || castPanelOpen || accessoryPanelOpen) ? true : undefined}
@@ -5922,7 +5923,7 @@ export function App() {
             data-tour="hud"
             inert={chromeHidden}
             aria-hidden={chromeHidden}
-            className={`desktop-hud fixed bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 ${
+            className={`desktop-hud fixed bottom-4 start-1/2 -translate-x-1/2 z-20 flex items-center gap-2 ${
               chromeHidden ? 'chrome-off' : ''
             }`}
           >
@@ -6372,7 +6373,7 @@ export function App() {
       {toast && (
         <div
           role="status" aria-live="polite"
-          className="studio-toast fixed left-1/2 -translate-x-1/2 z-[55] px-4 py-2 rounded-[20px] hig-material-elevated flex items-center gap-2 text-[12px] font-medium"
+          className="studio-toast fixed start-1/2 -translate-x-1/2 z-[55] px-4 py-2 rounded-[20px] hig-material-elevated flex items-center gap-2 text-[12px] font-medium"
           style={{
             color: 'var(--md-sys-color-on-surface)',
             ...(isMobile
@@ -6388,7 +6389,7 @@ export function App() {
             <button
               type="button"
               onClick={handleUndo}
-              className="md3-interactive ml-1 px-2 py-0.5 rounded-full text-[11px] font-semibold cursor-pointer"
+              className="md3-interactive ms-1 px-2 py-0.5 rounded-full text-[11px] font-semibold cursor-pointer"
               style={{
                 background: 'var(--md-sys-color-primary-container)',
                 color: 'var(--md-sys-color-on-primary-container)',

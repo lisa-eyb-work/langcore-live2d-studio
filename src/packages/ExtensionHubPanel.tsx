@@ -295,7 +295,7 @@ export const ExtensionHubPanel: React.FC<ExtensionHubPanelProps> = React.memo(
         </div>
 
         {/* Body */}
-        <div key={tab} className="overflow-y-auto overscroll-contain min-h-0 flex-1 flex flex-col gap-3 pr-0.5">
+        <div key={tab} className="overflow-y-auto overscroll-contain min-h-0 flex-1 flex flex-col gap-3 pe-0.5">
           {tab === 'repo' && (
             <>
               <details className="rounded-[12px] px-2.5 py-2 text-xs leading-relaxed shrink-0 bg-[var(--md-sys-color-surface-container-high)] text-[var(--md-sys-color-on-surface-variant)]">
@@ -942,7 +942,7 @@ export const ExtensionHubPanel: React.FC<ExtensionHubPanelProps> = React.memo(
                         setSelectedPkgSpec(pkg.repo.spec);
                         setTab('repo');
                       }}
-                      className="min-w-0 text-left cursor-pointer"
+                      className="min-w-0 text-start cursor-pointer"
                     >
                       <div className="text-[12px] font-semibold truncate" style={{ color: 'var(--md-sys-color-on-surface)' }}>
                         {resolveLocalizedText(pkg.name, pkg.names, locale)}

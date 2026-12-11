@@ -249,7 +249,7 @@ export const PartPreviewModal: React.FC<PartPreviewModalProps> = React.memo(({
                 }}
                 onPointerDown={(e) => e.stopPropagation()}
                 aria-label={t.prevLayer}
-                className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full hig-material flex items-center justify-center cursor-pointer transition-transform active:scale-95"
+                className="absolute start-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full hig-material flex items-center justify-center cursor-pointer transition-transform active:scale-95"
                 style={{ color: 'var(--md-sys-color-on-surface)' }}
               >
                 <ChevronLeft className="w-4 h-4" />
@@ -262,7 +262,7 @@ export const PartPreviewModal: React.FC<PartPreviewModalProps> = React.memo(({
                 }}
                 onPointerDown={(e) => e.stopPropagation()}
                 aria-label={t.nextLayer}
-                className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full hig-material flex items-center justify-center cursor-pointer transition-transform active:scale-95"
+                className="absolute end-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full hig-material flex items-center justify-center cursor-pointer transition-transform active:scale-95"
                 style={{ color: 'var(--md-sys-color-on-surface)' }}
               >
                 <ChevronRight className="w-4 h-4" />
@@ -272,7 +272,7 @@ export const PartPreviewModal: React.FC<PartPreviewModalProps> = React.memo(({
 
           {/* Layer Index Pill */}
           <div
-            className="absolute bottom-2.5 left-3 px-2 py-0.5 rounded-full font-mono-num text-[10.5px] font-medium pointer-events-none"
+            className="absolute bottom-2.5 start-3 px-2 py-0.5 rounded-full font-mono-num text-[10.5px] font-medium pointer-events-none"
             style={{
               background: 'rgba(15, 23, 42, 0.72)',
               color: '#e2e8f0',
@@ -321,7 +321,7 @@ export const PartPreviewModal: React.FC<PartPreviewModalProps> = React.memo(({
                 setZoom(1.15);
                 setPan({ x: 0, y: 0 });
               }}
-              className="md3-interactive h-8 px-2.5 rounded-full text-[11.5px] font-medium flex items-center gap-1 cursor-pointer ml-0.5"
+              className="md3-interactive h-8 px-2.5 rounded-full text-[11.5px] font-medium flex items-center gap-1 cursor-pointer ms-0.5"
               style={{
                 background: 'var(--md-sys-color-surface-container)',
                 color: 'var(--md-sys-color-on-surface)',
