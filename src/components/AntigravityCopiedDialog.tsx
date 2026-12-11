@@ -10,6 +10,7 @@ const HELP_CTA: Record<Locale, string> = {
   en: 'Join Discord for help',
   ja: 'Discord で相談する',
   ko: 'Discord에서 질문하기',
+  ar: 'انضم إلى Discord للمساعدة',
 };
 
 interface AntigravityCopiedDialogProps {

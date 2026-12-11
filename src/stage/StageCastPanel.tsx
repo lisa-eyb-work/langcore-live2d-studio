@@ -112,7 +112,7 @@ export const StageCastPanel: React.FC<StageCastPanelProps> = React.memo(
           <Users className="w-4 h-4" style={{ color: 'var(--md-sys-color-primary)' }} />
           <h2 className="text-[13px] font-semibold flex-1" style={{ color: 'var(--md-sys-color-on-surface)' }}>
             {copy.castTitle}
-            <span className="ml-1.5 font-medium" style={{ color: 'var(--md-sys-color-on-surface-variant)' }}>
+            <span className="ms-1.5 font-medium" style={{ color: 'var(--md-sys-color-on-surface-variant)' }}>
               {rows.length}/{MAX_GUESTS + 1}
             </span>
           </h2>
@@ -180,7 +180,7 @@ export const StageCastPanel: React.FC<StageCastPanelProps> = React.memo(
                     {name}
                     {row.key === null && (
                       <span
-                        className="ml-1.5 px-1.5 py-0.5 rounded-full text-[10px] font-medium align-middle"
+                        className="ms-1.5 px-1.5 py-0.5 rounded-full text-[10px] font-medium align-middle"
                         style={{
                           background: 'var(--md-sys-color-secondary-container)',
                           color: 'var(--md-sys-color-on-secondary-container)',
@@ -280,7 +280,7 @@ export const StageCastPanel: React.FC<StageCastPanelProps> = React.memo(
                   disabled={!canAdd}
                   data-stage-add={pack.id}
                   onClick={() => onChangeCast((prev) => addGuest(prev, pack.id))}
-                  className="md3-interactive h-8 pl-2 pr-3 rounded-full text-[12px] font-medium flex items-center gap-1 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+                  className="md3-interactive h-8 ps-2 pe-3 rounded-full text-[12px] font-medium flex items-center gap-1 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
                   style={{
                     background: 'var(--md-sys-color-surface-container)',
                     color: 'var(--md-sys-color-on-surface)',

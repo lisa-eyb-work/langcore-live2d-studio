@@ -767,7 +767,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = React.memo(
                         data-cmd-idx={idx}
                         onMouseEnter={() => setSelectedIndex(idx)}
                         onClick={() => executeItem(item)}
-                        className="w-full px-3 py-2 rounded-[12px] flex items-center justify-between gap-2.5 text-left cursor-pointer transition-colors"
+                        className="w-full px-3 py-2 rounded-[12px] flex items-center justify-between gap-2.5 text-start cursor-pointer transition-colors"
                         style={{
                           background: selected
                             ? 'var(--md-sys-color-primary-container)'

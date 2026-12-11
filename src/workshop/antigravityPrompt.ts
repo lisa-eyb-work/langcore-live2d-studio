@@ -39,6 +39,13 @@ export const SLOT_COPY: Record<
     dialogBody: 'Antigravity를 열고 이 프롬프트를 붙여넣으세요. 먼저 캐릭터 설정 그림을 요청합니다. 캡슐 자리는 선착순입니다.',
     dialogOk: '확인',
   },
+  ar: {
+    label: 'مكانك هنا 🍌',
+    title: 'تريد شخصيتك في هذه الكبسولة؟ اضغط لنسخ الرسالة',
+    dialogTitle: 'تم نسخ الرسالة',
+    dialogBody: 'افتح Antigravity والصق هذه الرسالة. سيطلب منك أولًا ورقة تصميم الشخصية. مكان الكبسولة في الشريط العلوي للأسبق أولًا.',
+    dialogOk: 'حسنًا',
+  },
 };
 
 export const WORKSHOP_DIALOG: Record<
@@ -75,6 +82,12 @@ export const WORKSHOP_DIALOG: Record<
       'Antigravity를 열고 이 프롬프트를 붙여넣으세요. 먼저 캐릭터 설정 그림을 요청합니다. 끝나면 영상이나 이미지를 빌리빌리 또는 X에 올리고 댓글에서 작성자를 @ 하세요. 공방 자리는 선착순입니다.',
     dialogOk: '확인',
   },
+  ar: {
+    dialogTitle: 'تم نسخ الرسالة',
+    dialogBody:
+      'افتح Antigravity والصق هذه الرسالة. سيطلب منك أولًا ورقة تصميم الشخصية. بعد الانتهاء انشر فيديو أو صورة على Bilibili أو X واذكر المؤلف في التعليقات. مكان الورشة للأسبق أولًا.',
+    dialogOk: 'حسنًا',
+  },
 };
 
 export const WORKSHOP_PROMPT: Record<Locale, string> = {
@@ -88,6 +101,8 @@ export const WORKSHOP_PROMPT: Record<Locale, string> = {
     'https://github.com/Misakago/langcore-live2d-studio をクローンし、.agents/skills/nb3-live2d-studio/SKILL.md の nb3-live2d-studio skill に厳密に従ってキャラを作ってください。始める前に、キャラクター設定画を私に求めてください。\n\n完成したら動画か画像を Bilibili か X に投稿し（概要欄に https://langcore-live2d-studio.togetherconsider.workers.dev やリポジトリURL、#NanoBanana3 #Live2D を添えていただけると嬉しいです）、https://www.bilibili.com/video/BV1vgCez2Ekv/ または https://x.com/misakagogogo/status/2130546112713179347 のコメントで作者を @ してください。この枠のために PR は出さないでください。工房の展示枠は先着順です。',
   ko:
     'https://github.com/Misakago/langcore-live2d-studio 를 클론하고 .agents/skills/nb3-live2d-studio/SKILL.md 의 nb3-live2d-studio skill을 그대로 따라 캐릭터를 만드세요. 시작하기 전에 캐릭터 설정 그림을 요청하세요.\n\n끝나면 영상이나 이미지를 빌리빌리 또는 X에 올리고(설명에 https://langcore-live2d-studio.togetherconsider.workers.dev 또는 저장소 링크와 #NanoBanana3 #Live2D 태그를 함께 남겨 주시면 좋습니다), https://www.bilibili.com/video/BV1vgCez2Ekv/ 또는 https://x.com/misakagogogo/status/2130546112713179347 댓글에서 작성자를 @ 하세요. 이 자리 때문에 PR을 열지 마세요. 공방 전시장은 선착순입니다.',
+  ar:
+    'انسخ المستودع https://github.com/Misakago/langcore-live2d-studio واتبع مهارة nb3-live2d-studio الموجودة في .agents/skills/nb3-live2d-studio/SKILL.md حرفيًا. قبل أن تبدأ اطلب مني ورقة تصميم الشخصية.\n\nعندما تنتهي، انشر فيديو أو صورة على Bilibili أو X (يمكنك إضافة https://langcore-live2d-studio.togetherconsider.workers.dev أو رابط المستودع مع الوسمين #NanoBanana3 #Live2D)، واذكر المؤلف في التعليقات على https://www.bilibili.com/video/BV1vgCez2Ekv/ أو https://x.com/misakagogogo/status/2130546112713179347 . لا تفتح طلب دمج لهذا الغرض. مكان معرض الورشة للأسبق أولًا.',
 };
 
 export const ANTIGRAVITY_PROMPT: Record<Locale, string> = {
@@ -101,6 +116,8 @@ export const ANTIGRAVITY_PROMPT: Record<Locale, string> = {
     'https://github.com/Misakago/langcore-live2d-studio をクローンし、.agents/skills/nb3-live2d-studio/SKILL.md の nb3-live2d-studio skill に厳密に従ってキャラを作ってください。始める前に、キャラクター設定画を私に求めてください。\n\n完成したら src/characters/langcore と src/characters/dafeiyu を参考に新しい character pack を追加してください（pack.json、アセット、zh-CN / zh-TW / en / ja / ko）。先に Issue（Feature request または Character remake）を開き、メンテナの許可後に fork から PR を出してください。PR 本文には必ず Fixes #<番号> を書き、main へ直接 push しないでください。立ち絵はリポジトリの CC BY-NC-ND 4.0 に合わせてください。PR がマージされると、Studio 上部のキャラクターカプセルに表示されます。枠は先着順です。',
   ko:
     'https://github.com/Misakago/langcore-live2d-studio 를 클론하고 .agents/skills/nb3-live2d-studio/SKILL.md 의 nb3-live2d-studio skill을 그대로 따라 캐릭터를 만드세요. 시작하기 전에 캐릭터 설정 그림을 요청하세요.\n\n끝나면 src/characters/langcore 와 src/characters/dafeiyu 를 참고해 새 character pack을 추가하세요(pack.json, 에셋, zh-CN / zh-TW / en / ja / ko). 먼저 Issue(Feature request 또는 Character remake)를 열고 유지 관리자의 허가를 받은 뒤 fork에서 PR을 여세요. PR 본문에는 반드시 Fixes #<번호>를 넣고 main에 직접 push하지 마세요. 캐릭터 아트는 저장소의 CC BY-NC-ND 4.0을 따라야 합니다. PR이 병합되면 Studio 상단 캐릭터 캡슐에 나타납니다. 자리는 선착순입니다.',
+  ar:
+    'انسخ المستودع https://github.com/Misakago/langcore-live2d-studio واتبع مهارة nb3-live2d-studio الموجودة في .agents/skills/nb3-live2d-studio/SKILL.md حرفيًا. قبل أن تبدأ اطلب مني ورقة تصميم الشخصية.\n\nعندما يكتمل الهيكل، أضفه كحزمة شخصية جديدة (انظر src/characters/langcore و src/characters/dafeiyu: ملف pack.json والأصول وملفات zh-CN / zh-TW / en / ja / ko). افتح Issue أولًا (Feature request أو Character remake)، وانتظر موافقة المشرف، ثم افتح طلب دمج من نسخة متفرعة. يجب أن يتضمن نص الطلب Fixes #<رقم المشكلة> — ولا ترفع مباشرة إلى main. يجب أن يلتزم رسم الشخصية برخصة المستودع CC BY-NC-ND 4.0. بعد دمج الطلب تظهر الشخصية في كبسولة الشخصيات بالشريط العلوي. هذا المكان للأسبق أولًا.',
 };
 
 async function copyText(text: string): Promise<boolean> {

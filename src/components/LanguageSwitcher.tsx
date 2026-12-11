@@ -62,7 +62,7 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = React.memo(({ c
         <div
           role="listbox"
           aria-label={t.switchLanguage}
-          className="absolute right-0 mt-2 w-36 p-1.5 rounded-[16px] hig-material z-50 flex flex-col gap-0.5"
+          className="absolute end-0 mt-2 w-36 p-1.5 rounded-[16px] hig-material z-50 flex flex-col gap-0.5"
           style={{
             boxShadow: 'var(--hig-shadow-lg)',
           }}

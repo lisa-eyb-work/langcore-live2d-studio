@@ -212,6 +212,29 @@ export const REGION_FEEDBACK_COPY: Record<Locale, FeedbackCopy> = {
     needComment: (i) => `${i}번 영역에 의견이 없습니다`,
     pasteTip: '글과 이미지를 함께 복사하므로 한 번만 붙여 넣으면 됩니다. 한쪽만 받는 입력창도 있어서, 이미지 안에 모든 의견과 파츠를 적어 두었습니다.',
   },
+  ar: {
+    button: 'ملاحظات على إطار',
+    hint: 'اسحب إطارًا حول الجزء الذي يبدو خطأً (عجلة التمرير للتكبير، Esc للخروج)',
+    hintMore: 'اسحب مرة أخرى لإضافة إطار آخر · اضغط على إطار للتبديل إليه · عجلة التمرير للتكبير',
+    title: (n) => `ملاحظات · ${n} منطقة`,
+    region: (r) => `اللوحة x ${r.x} · y ${r.y} · ${r.w}×${r.h}`,
+    parts: 'الطبقات المعنية (اضغط لإسقاط إحداها)',
+    noParts: 'لا توجد طبقات داخل الإطار',
+    placeholder: 'ما الخطأ هنا وكيف يجب أن يبدو بدلًا من ذلك.',
+    emptyRow: 'لا توجد ملاحظة بعد',
+    copyAll: (n) => (n > 1 ? `نسخ ${n} ملاحظات للذكاء الاصطناعي` : 'نسخ للذكاء الاصطناعي'),
+    copyImage: 'نسخ الصورة فقط',
+    download: 'تنزيل الصورة',
+    clear: 'مسح الكل',
+    remove: 'حذف هذه المنطقة',
+    close: 'إغلاق',
+    copied: (n) => `تم نسخ ${n} ملاحظات (نصًّا وصورة). الصقها في مساعدك الذكي`,
+    copiedTextOnly: 'تم نسخ النص فقط. استخدم التنزيل للصورة',
+    imageCopied: 'تم نسخ الصورة، وهي تحمل كل الملاحظات',
+    failed: 'فشل النسخ',
+    needComment: (i) => `المنطقة ${i} بلا ملاحظة بعد`,
+    pasteTip: 'يُنسخ النص والصورة معًا، فتكفي لصقة واحدة. بعض الحقول تقبل أحدهما فقط؛ والصورة توضّح كل ملاحظة وكل طبقة.',
+  },
 };
 
 interface SidebarCopy {
@@ -281,6 +304,17 @@ const SIDEBAR_COPY: Record<Locale, SidebarCopy> = {
     penNeedBox: '먼저 영역을 선택한 뒤 펜을 사용하세요',
     undoStroke: '한 획 취소',
     clearStrokes: '펜 자국 모두 지우기',
+  },
+  ar: {
+    empty: 'لم تحدد أي إطار بعد. اسحب إطارًا على النموذج وستظهر هنا كل منطقة تحددها.',
+    save: 'حفظ الصورة',
+    toolBox: 'إطار',
+    toolPen: 'قلم أحمر',
+    penHint: (i) => `القلم الأحمر: ضع دائرة حول المشكلة في المنطقة ${i}`,
+    penTip: 'ارسم على هذه الصورة لوضع دائرة حول الموضع الدقيق',
+    penNeedBox: 'حدد منطقة أولًا ثم استخدم القلم',
+    undoStroke: 'تراجع عن خط',
+    clearStrokes: 'مسح كل الخطوط',
   },
 };
 
@@ -1249,7 +1283,7 @@ export const RegionFeedback: React.FC<RegionFeedbackProps> = ({
 
         {tool === 'pen' && activeNote && !liveStroke && (
           <div
-            className="absolute left-1/2 -translate-x-1/2 top-20 px-3 h-8 rounded-full hig-material flex items-center gap-1.5 text-[12px] font-medium pointer-events-none whitespace-nowrap"
+            className="absolute start-1/2 -translate-x-1/2 top-20 px-3 h-8 rounded-full hig-material flex items-center gap-1.5 text-[12px] font-medium pointer-events-none whitespace-nowrap"
             style={{ color: 'var(--md-sys-color-on-surface)' }}
           >
             <Pencil className="w-3.5 h-3.5" style={{ color: RED }} />
@@ -1379,7 +1413,7 @@ export const RegionFeedback: React.FC<RegionFeedbackProps> = ({
                       type="button"
                       onClick={() => setActiveId(note.id)}
                       aria-pressed={isActive}
-                      className="flex-1 min-w-0 flex items-center gap-1.5 text-left cursor-pointer"
+                      className="flex-1 min-w-0 flex items-center gap-1.5 text-start cursor-pointer"
                     >
                       {badge(i + 1)}
                       {!isActive && note.thumb && (

@@ -124,7 +124,7 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
   return (
     <aside
       data-tour="dock"
-      className="fixed top-[76px] bottom-[76px] left-3 z-20 w-[264px] max-w-[calc(100vw-1.5rem)] flex flex-col gap-2.5 pointer-events-none"
+      className="fixed top-[76px] bottom-[76px] start-3 z-20 w-[264px] max-w-[calc(100vw-1.5rem)] flex flex-col gap-2.5 pointer-events-none"
     >
       {expressionsOpen ? (
       <section className="pointer-events-auto rounded-[20px] hig-material p-3 flex flex-col gap-2.5">
@@ -178,7 +178,7 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
           <span className="text-[11px] font-medium text-[var(--md-sys-color-on-surface-variant)]">
             {t.vowels}
           </span>
-          <div className="grid grid-cols-6 gap-1">
+          <div className="grid grid-cols-6 gap-1" dir="ltr">
             {VOWEL_PRESETS.map((v) => {
               const active = activeVowelId === v.id;
               return (
@@ -312,7 +312,7 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
           type="button"
           onClick={() => setExpressionsOpen(true)}
           aria-label={t.expressions}
-          className="pointer-events-auto w-full h-11 px-3 rounded-[16px] hig-material flex items-center gap-2 cursor-pointer text-left shrink-0"
+          className="pointer-events-auto w-full h-11 px-3 rounded-[16px] hig-material flex items-center gap-2 cursor-pointer text-start shrink-0"
           style={{ color: 'var(--md-sys-color-on-surface)' }}
         >
           <Smile className="w-3.5 h-3.5 shrink-0 text-[var(--md-sys-color-primary)]" />
@@ -381,7 +381,7 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
             onClick={() => setTrackingOpen(true)}
             aria-label={t.tracking}
             aria-expanded={false}
-            className="md3-interactive w-full h-full px-3 flex items-center gap-2 cursor-pointer text-left"
+            className="md3-interactive w-full h-full px-3 flex items-center gap-2 cursor-pointer text-start"
             style={{ color: 'var(--md-sys-color-on-surface)' }}
           >
             <Video className="w-3.5 h-3.5 shrink-0 text-[var(--md-sys-color-primary)]" />
@@ -485,7 +485,7 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
           {/* Privacy Mode Indicator Pill inside preview */}
           {showCameraViewport && cameraActive && trackingConfig.privacyMode && (
             <div
-              className="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-medium flex items-center gap-1 pointer-events-none"
+              className="absolute top-2 start-2 px-2 py-0.5 rounded-full text-[10px] font-medium flex items-center gap-1 pointer-events-none"
               style={{
                 background: 'rgba(15, 23, 42, 0.72)',
                 color: '#76CCF8',

@@ -303,7 +303,7 @@ export const AccessoryLibraryPanel: React.FC<AccessoryLibraryPanelProps> = React
         </div>
 
         {/* Body */}
-        <div className="overflow-y-auto min-h-0 flex-1 flex flex-col gap-2.5 pr-0.5">
+        <div className="overflow-y-auto min-h-0 flex-1 flex flex-col gap-2.5 pe-0.5">
           {tab === 'repo' && (
             <>
               <form
@@ -507,7 +507,7 @@ export const AccessoryLibraryPanel: React.FC<AccessoryLibraryPanelProps> = React
                     </div>
 
                     <div className="flex items-center gap-1">
-                      <span className="text-[11px] mr-1" style={{ color: 'var(--md-sys-color-on-surface-variant)' }}>
+                      <span className="text-[11px] me-1" style={{ color: 'var(--md-sys-color-on-surface-variant)' }}>
                         {copy.anchorLabel}
                       </span>
                       {ACCESSORY_ANCHORS.map((anchor) => {

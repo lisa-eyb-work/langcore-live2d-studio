@@ -79,7 +79,7 @@ export const PluginConsentModal: React.FC<PluginConsentModalProps> = ({
             {plugin.permissions.length > 0 ? copy.consentPermissions : copy.consentNoPermissions}
           </div>
           {plugin.permissions.length > 0 && (
-            <ul className="flex flex-col gap-1 text-[11.5px] pl-1">
+            <ul className="flex flex-col gap-1 text-[11.5px] ps-1">
               {plugin.permissions.map((perm) => (
                 <li
                   key={perm}

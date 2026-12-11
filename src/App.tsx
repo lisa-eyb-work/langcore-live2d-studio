@@ -3743,6 +3743,7 @@ export function App() {
 
       {/* Full-Bleed Live2D WebGL2 Stage (Mouse + Multi-Touch Pinch/Pan/Follow) */}
       <main
+        dir="ltr"
         data-tour="stage"
         ref={stageRef}
         className={`${safariBleed.active ? 'absolute inset-0' : 'fixed inset-0'} z-0 flex items-center justify-center touch-none cursor-grab active:cursor-grabbing ${stageBgClass}`}
@@ -4054,7 +4055,7 @@ export function App() {
         {!isObsMode && !isMobile && !holoCardOpen && (
           <div
             data-tour="hud"
-            className={`fixed bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 ${
+            className={`fixed bottom-4 start-1/2 -translate-x-1/2 z-20 flex items-center gap-2 ${
               chromeHidden ? 'chrome-off' : ''
             }`}
           >
@@ -4541,7 +4542,7 @@ export function App() {
       {/* Adaptive Toast Notification with optional Undo button */}
       {toast && (
         <div
-          className={`${safariBleed.active ? 'absolute' : 'fixed'} left-1/2 -translate-x-1/2 z-40 px-4 py-2 rounded-full hig-material-elevated flex items-center gap-2 text-[12px] font-medium whitespace-nowrap`}
+          className={`${safariBleed.active ? 'absolute' : 'fixed'} start-1/2 -translate-x-1/2 z-40 px-4 py-2 rounded-full hig-material-elevated flex items-center gap-2 text-[12px] font-medium whitespace-nowrap`}
           style={{
             color: 'var(--md-sys-color-on-surface)',
             ...(isMobile
@@ -4559,7 +4560,7 @@ export function App() {
             <button
               type="button"
               onClick={handleUndo}
-              className="md3-interactive ml-1 px-2 py-0.5 rounded-full text-[11px] font-semibold cursor-pointer"
+              className="md3-interactive ms-1 px-2 py-0.5 rounded-full text-[11px] font-semibold cursor-pointer"
               style={{
                 background: 'var(--md-sys-color-primary-container)',
                 color: 'var(--md-sys-color-on-primary-container)',

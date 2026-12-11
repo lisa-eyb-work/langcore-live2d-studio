@@ -179,7 +179,7 @@ const PartLayerRow: React.FC<{
       </div>
 
       {visible && (
-        <div className="flex items-center gap-2 pl-0.5">
+        <div className="flex items-center gap-2 ps-0.5">
           <input
             type="range"
             className="studio-slider"
@@ -189,7 +189,7 @@ const PartLayerRow: React.FC<{
             value={opacity}
             onChange={(e) => onChangePartState(part.id, { opacity: parseFloat(e.target.value) })}
           />
-          <span className="font-mono-num text-[10px] w-8 text-right text-[var(--md-sys-color-on-surface-variant)]">
+          <span className="font-mono-num text-[10px] w-8 text-end text-[var(--md-sys-color-on-surface-variant)]">
             {Math.round(opacity * 100)}%
           </span>
         </div>
@@ -292,14 +292,14 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = React.memo(
       return (
         <aside
           data-tour="inspector"
-          className="fixed top-[76px] right-3 z-20 w-[312px] max-w-[calc(100vw-1.5rem)] rounded-[16px] hig-material overflow-hidden"
+          className="fixed top-[76px] end-3 z-20 w-[312px] max-w-[calc(100vw-1.5rem)] rounded-[16px] hig-material overflow-hidden"
         >
           <button
             type="button"
             onClick={onToggleOpen}
             title={extras.expandInspector}
             aria-label={extras.expandInspector}
-            className="w-full h-11 px-3 flex items-center gap-2 cursor-pointer text-left"
+            className="w-full h-11 px-3 flex items-center gap-2 cursor-pointer text-start"
             style={{ color: 'var(--md-sys-color-on-surface)' }}
           >
             <span className="shrink-0 text-[var(--md-sys-color-primary)]">{activeTab.icon}</span>
@@ -317,7 +317,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = React.memo(
       <>
         <aside
           data-tour="inspector"
-          className="fixed top-[76px] bottom-3 right-3 z-20 w-[312px] max-w-[calc(100vw-1.5rem)] rounded-[20px] hig-material flex flex-col overflow-hidden"
+          className="fixed top-[76px] bottom-3 end-3 z-20 w-[312px] max-w-[calc(100vw-1.5rem)] rounded-[20px] hig-material flex flex-col overflow-hidden"
         >
           {/* Segmented Inspector Tabs + Collapse Button */}
           <div
@@ -383,7 +383,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = React.memo(
                         <button
                           type="button"
                           onClick={() => toggleParamGroup(groupId)}
-                          className="flex-1 min-w-0 py-0.5 text-left cursor-pointer"
+                          className="flex-1 min-w-0 py-0.5 text-start cursor-pointer"
                         >
                           <span className="text-[12px] font-semibold">{t.paramGroups[groupId]}</span>
                         </button>
@@ -597,7 +597,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = React.memo(
                           <button
                             type="button"
                             onClick={() => togglePartGroup(group)}
-                            className="flex-1 min-w-0 py-0.5 flex items-center gap-1.5 text-left cursor-pointer hover:opacity-90"
+                            className="flex-1 min-w-0 py-0.5 flex items-center gap-1.5 text-start cursor-pointer hover:opacity-90"
                           >
                             {isCollapsed ? (
                               <ChevronRight className="w-3.5 h-3.5 text-[var(--md-sys-color-on-surface-variant)] shrink-0" />
@@ -727,7 +727,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = React.memo(
                           }}
                         >
                           <span
-                            className="absolute top-0.5 left-0.5 w-4.5 h-4.5 rounded-full bg-white shadow transition-transform"
+                            className="absolute top-0.5 start-0.5 w-4.5 h-4.5 rounded-full bg-white shadow transition-transform"
                             style={{
                               transform: on ? 'translateX(18px)' : 'translateX(0)',
                             }}

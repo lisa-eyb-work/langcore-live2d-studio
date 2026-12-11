@@ -1146,7 +1146,7 @@ export const HoloCardStage: React.FC<HoloCardStageProps> = React.memo(
                 <div
                   ref={wallLeftRef}
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-0 left-0 flex items-center justify-center overflow-hidden"
+                  className="pointer-events-none absolute top-0 start-0 flex items-center justify-center overflow-hidden"
                   style={{
                     width: `${slab.slabPx.toFixed(2)}px`,
                     height: '100%',
@@ -1179,7 +1179,7 @@ export const HoloCardStage: React.FC<HoloCardStageProps> = React.memo(
                 <div
                   ref={wallTopRef}
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-0 left-0 overflow-hidden"
+                  className="pointer-events-none absolute top-0 start-0 overflow-hidden"
                   style={{
                     width: '100%',
                     height: `${slab.slabPx.toFixed(2)}px`,
@@ -1196,7 +1196,7 @@ export const HoloCardStage: React.FC<HoloCardStageProps> = React.memo(
                 <div
                   ref={wallBottomRef}
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-0 overflow-hidden"
+                  className="pointer-events-none absolute start-0 overflow-hidden"
                   style={{
                     top: '100%',
                     width: '100%',
@@ -1438,7 +1438,7 @@ export const HoloCardStage: React.FC<HoloCardStageProps> = React.memo(
         {/* Floating Holo Card Control Dock */}
         {!hideControls && (
           <div
-            className="fixed left-1/2 -translate-x-1/2 z-[30] w-[min(420px,calc(100vw-20px))] rounded-[20px] px-4 py-2.5 flex flex-col gap-2"
+            className="fixed start-1/2 -translate-x-1/2 z-[30] w-[min(420px,calc(100vw-20px))] rounded-[20px] px-4 py-2.5 flex flex-col gap-2"
             style={{
               bottom: isMobile
                 ? 'max(14px, env(safe-area-inset-bottom))'
@@ -1492,7 +1492,7 @@ export const HoloCardStage: React.FC<HoloCardStageProps> = React.memo(
               <div className="relative flex items-center">
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-1/2 -translate-x-1/2 w-px h-3.5 bg-white/40"
+                  className="pointer-events-none absolute start-1/2 -translate-x-1/2 w-px h-3.5 bg-white/40"
                 />
                 <input
                   id="holo-depth"
@@ -1506,7 +1506,7 @@ export const HoloCardStage: React.FC<HoloCardStageProps> = React.memo(
                   className="w-full accent-sky-400 cursor-pointer"
                 />
               </div>
-              <output htmlFor="holo-depth" className="font-mono-num text-right text-slate-200">
+              <output htmlFor="holo-depth" className="font-mono-num text-end text-slate-200">
                 {settings.depth > 0 ? '+' : ''}
                 {settings.depth.toFixed(2)}×
               </output>
@@ -1527,7 +1527,7 @@ export const HoloCardStage: React.FC<HoloCardStageProps> = React.memo(
                     onChange={(e) => onChangeSettings({ thickness: parseFloat(e.target.value) })}
                     className="w-full accent-amber-300 cursor-pointer"
                   />
-                  <output htmlFor="holo-thickness" className="font-mono-num text-right text-slate-200">
+                  <output htmlFor="holo-thickness" className="font-mono-num text-end text-slate-200">
                     {Math.round(Math.max(8, settings.thickness))}mm
                   </output>
                 </>
@@ -1547,7 +1547,7 @@ export const HoloCardStage: React.FC<HoloCardStageProps> = React.memo(
                 onChange={(e) => onChangeSettings({ contourGlow: parseFloat(e.target.value) })}
                 className="w-full accent-sky-400 cursor-pointer"
               />
-              <output htmlFor="holo-glow" className="font-mono-num text-right text-slate-200">
+              <output htmlFor="holo-glow" className="font-mono-num text-end text-slate-200">
                 {settings.contourGlow.toFixed(2)}×
               </output>
             </div>
@@ -1591,7 +1591,7 @@ export const HoloCardStage: React.FC<HoloCardStageProps> = React.memo(
 
                 {styleOpen && (
                   <div
-                    className="absolute bottom-[calc(100%+10px)] left-0 w-[min(308px,calc(100vw-24px))] rounded-[18px] p-3 flex flex-col gap-2.5 palette-enter"
+                    className="absolute bottom-[calc(100%+10px)] start-0 w-[min(308px,calc(100vw-24px))] rounded-[18px] p-3 flex flex-col gap-2.5 palette-enter"
                     style={{
                       background: 'rgba(20, 24, 34, 0.96)',
                       border: '1px solid rgba(255, 255, 255, 0.14)',
@@ -1611,7 +1611,7 @@ export const HoloCardStage: React.FC<HoloCardStageProps> = React.memo(
                         onChange={(e) => onChangeSettings({ foilPower: parseFloat(e.target.value) })}
                         className="w-full accent-sky-400 cursor-pointer"
                       />
-                      <span className="font-mono-num text-right text-slate-200">
+                      <span className="font-mono-num text-end text-slate-200">
                         {Math.round(settings.foilPower * 100)}%
                       </span>
                     </div>

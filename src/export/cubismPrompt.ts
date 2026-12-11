@@ -92,6 +92,20 @@ export const CUBISM_EXPORT_COPY: Record<
     close: '닫기',
     paletteKeywords: 'export psd cubism vtube studio moc3 expression 내보내기 레이어 표정 프롬프트',
   },
+
+  ar: {
+    button: 'إلى VTS',
+    buttonTitle: 'تصدير إلى VTube Studio: ملف PSD بطبقات وتعابير وقواعد للذكاء الاصطناعي (التحويل التلقائي يحتاج حاسوب Windows)',
+    working: 'جارٍ تصدير PSD…',
+    failed: 'فشل التصدير',
+    dialogTitle: 'تم التصدير. سلّم الخطوة التالية للذكاء الاصطناعي',
+    dialogBody: (layers, expressions) =>
+      `الملف المضغوط يحتوي على PSD من ${layers} طبقة، و${expressions} ملف تعبير، وجداول المعاملات، والقواعد المخصصة لمساعدك الذكي (AGENTS.md مكتوب بالصينية). فك الضغط على حاسوب Windows، وافتح مساعد البرمجة الذكي (Claude Code أو Codex أو غيرهما) داخل المجلد، وأرسل له الرسالة أدناه: سيُنزّل حزمة التحويل (langcore-vts-kit)، ويثبّت المكوّنات الناقصة، ثم يحوّل الشخصية إلى نموذج يمكن لـ VTube Studio تحميله. التحويل التلقائي يعمل على Windows فقط؛ على الأنظمة الأخرى استخدم ملف PSD وPROMPT.md لهيكلة النموذج يدويًا في Cubism Editor.`,
+    copy: 'نسخ الرسالة',
+    copied: 'تم النسخ',
+    close: 'إغلاق',
+    paletteKeywords: 'export psd cubism vtube studio moc3 expression تصدير طبقات تعابير رسالة',
+  },
 };
 
 /** What the user pastes into their AI after unzipping: the rules themselves are in the package's AGENTS.md. */
@@ -106,6 +120,8 @@ const KIT_PROMPT: Record<Locale, string> = {
     'このフォルダーは LangCore Live2D Studio から出力して解凍したキャラクターパッケージです。まずフォルダー内の AGENTS.md（中国語）を最後まで読み、その手順どおりにこのキャラクターを VTube Studio で読み込める Live2D モデルに変換してください。コンポーネントをダウンロードする前と、VTube Studio にファイルを置く前には必ず確認してください。終わったら AGENTS.md の「最后怎么汇报」の節に従って、日本語で結果を報告してください。',
   ko:
     '이 폴더는 LangCore Live2D Studio에서 내보내 압축을 푼 캐릭터 패키지입니다. 먼저 폴더 안의 AGENTS.md(중국어)를 끝까지 읽고, 그 절차대로 이 캐릭터를 VTube Studio에서 불러올 수 있는 Live2D 모델로 변환해 주세요. 구성 요소를 내려받기 전과 VTube Studio에 파일을 넣기 전에는 먼저 물어봐 주세요. 끝나면 AGENTS.md의 「最后怎么汇报」 절에 따라 한국어로 결과를 알려 주세요.',
+  ar:
+    'هذا المجلد حزمة شخصية صدّرتها من LangCore Live2D Studio وفككت ضغطها. اقرأ ملف AGENTS.md داخل المجلد من أوله إلى آخره (مكتوب بالصينية)، ثم اتبع خطواته لتحويل الشخصية إلى نموذج Live2D يمكن لـ VTube Studio تحميله. اسألني قبل تنزيل أي مكوّن وقبل نسخ أي ملف إلى VTube Studio. عندما تنتهي، أبلغني بالطريقة التي يحددها قسم «最后怎么汇报» في AGENTS.md، وباللغة العربية.',
 };
 
 export function buildKitPrompt(locale: Locale): string {

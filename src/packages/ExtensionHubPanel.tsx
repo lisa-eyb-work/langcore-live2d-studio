@@ -309,7 +309,7 @@ export const ExtensionHubPanel: React.FC<ExtensionHubPanelProps> = React.memo(
         </div>
 
         {/* Body */}
-        <div className="overflow-y-auto min-h-0 flex-1 flex flex-col gap-3 pr-0.5">
+        <div className="overflow-y-auto min-h-0 flex-1 flex flex-col gap-3 pe-0.5">
           {tab === 'repo' && (
             <>
               <form
@@ -937,7 +937,7 @@ export const ExtensionHubPanel: React.FC<ExtensionHubPanelProps> = React.memo(
                         setSelectedPkgSpec(pkg.repo.spec);
                         setTab('repo');
                       }}
-                      className="min-w-0 text-left cursor-pointer"
+                      className="min-w-0 text-start cursor-pointer"
                     >
                       <div className="text-[12px] font-semibold truncate" style={{ color: 'var(--md-sys-color-on-surface)' }}>
                         {resolveLocalizedText(pkg.name, pkg.names, locale)}

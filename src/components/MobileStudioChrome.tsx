@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Camera,
   Compass,
@@ -160,40 +160,40 @@ interface MobileStudioChromeProps {
   onToggleChrome?: () => void;
 }
 
-const MODE_ITEMS: Array<{ id: TrackingMode; label: string; icon: React.ReactNode }> = [
-  { id: 'cursor', label: '跟随', icon: <Hand className="w-3.5 h-3.5" /> },
-  { id: 'gyro', label: '重力', icon: <Compass className="w-3.5 h-3.5" /> },
-  { id: 'demo', label: '演示', icon: <Sparkles className="w-3.5 h-3.5" /> },
-  { id: 'webcam', label: '面捕', icon: <Video className="w-3.5 h-3.5" /> },
-  { id: 'manual', label: '手动', icon: <SlidersHorizontal className="w-3.5 h-3.5" /> },
+const MODE_ITEMS: Array<{ id: TrackingMode; icon: React.ReactNode }> = [
+  { id: 'cursor', icon: <Hand className="w-3.5 h-3.5" /> },
+  { id: 'gyro', icon: <Compass className="w-3.5 h-3.5" /> },
+  { id: 'demo', icon: <Sparkles className="w-3.5 h-3.5" /> },
+  { id: 'webcam', icon: <Video className="w-3.5 h-3.5" /> },
+  { id: 'manual', icon: <SlidersHorizontal className="w-3.5 h-3.5" /> },
 ];
 
 const BG_CYCLE: Array<RenderOptions['backgroundStyle']> = ['studio', 'dark', 'transparent', 'chroma'];
 
-const PARAM_GROUPS: Array<{ id: ParamGroupId; title: string }> = [
-  { id: 'head', title: '头部' },
-  { id: 'eyes', title: '眼部' },
-  { id: 'mouth', title: '口部' },
-  { id: 'brows', title: '眉毛' },
-  { id: 'body', title: '身体' },
-  { id: 'physics', title: '物理' },
+const PARAM_GROUPS: Array<{ id: ParamGroupId }> = [
+  { id: 'head' },
+  { id: 'eyes' },
+  { id: 'mouth' },
+  { id: 'brows' },
+  { id: 'body' },
+  { id: 'physics' },
 ];
 
-const PART_FILTERS: Array<{ id: PartFilter; label: string }> = [
-  { id: 'all', label: '全部' },
-  { id: 'face', label: '面部' },
-  { id: 'hair', label: '头发' },
-  { id: 'body', label: '身体' },
-  { id: 'accessory', label: '配饰' },
+const PART_FILTERS: Array<{ id: PartFilter }> = [
+  { id: 'all' },
+  { id: 'face' },
+  { id: 'hair' },
+  { id: 'body' },
+  { id: 'accessory' },
 ];
 
-const DOCK_TABS: Array<{ id: Exclude<MobileSheetId, null>; label: string; icon: React.ReactNode }> = [
-  { id: 'expr', label: '表情', icon: <Smile className="w-[18px] h-[18px]" /> },
-  { id: 'tracking', label: '面捕', icon: <Video className="w-[18px] h-[18px]" /> },
-  { id: 'speech', label: '说话', icon: <Volume2 className="w-[18px] h-[18px]" /> },
-  { id: 'params', label: '参数', icon: <Sliders className="w-[18px] h-[18px]" /> },
-  { id: 'parts', label: '图层', icon: <Layers className="w-[18px] h-[18px]" /> },
-  { id: 'physics', label: '物理', icon: <Wind className="w-[18px] h-[18px]" /> },
+const DOCK_TABS: Array<{ id: Exclude<MobileSheetId, null>; icon: React.ReactNode }> = [
+  { id: 'expr', icon: <Smile className="w-[18px] h-[18px]" /> },
+  { id: 'tracking', icon: <Video className="w-[18px] h-[18px]" /> },
+  { id: 'speech', icon: <Volume2 className="w-[18px] h-[18px]" /> },
+  { id: 'params', icon: <Sliders className="w-[18px] h-[18px]" /> },
+  { id: 'parts', icon: <Layers className="w-[18px] h-[18px]" /> },
+  { id: 'physics', icon: <Wind className="w-[18px] h-[18px]" /> },
 ];
 
 export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(({
@@ -261,6 +261,50 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
   const { locale, t, getBgLabel, getModeLabel, getPartLabel } = useI18n();
   const speechDict = useSpeechDict();
   const extras = useStudioExtras(locale);
+  const modeItems = useMemo(
+    () => MODE_ITEMS.map((item) => ({ ...item, label: getModeLabel(item.id, true) })),
+    [getModeLabel]
+  );
+  const paramGroupItems = useMemo(
+    () => PARAM_GROUPS.map((g) => ({ ...g, title: t.paramGroups[g.id] })),
+    [t]
+  );
+  const partFilterItems = useMemo(
+    () =>
+      PART_FILTERS.map((f) => ({
+        ...f,
+        label:
+          f.id === 'all'
+            ? t.filterAll
+            : f.id === 'face'
+              ? t.filterFace
+              : f.id === 'hair'
+                ? t.filterHair
+                : f.id === 'body'
+                  ? t.filterBody
+                  : t.filterAccessory,
+      })),
+    [t]
+  );
+  const dockTabs = useMemo(
+    () =>
+      DOCK_TABS.map((tab) => ({
+        ...tab,
+        label:
+          tab.id === 'expr'
+            ? t.expressions
+            : tab.id === 'tracking'
+              ? t.tracking
+              : tab.id === 'speech'
+                ? speechDict.tab
+                : tab.id === 'params'
+                  ? t.tabParams
+                  : tab.id === 'parts'
+                    ? t.tabParts
+                    : t.tabPhysics,
+      })),
+    [t, speechDict.tab]
+  );
   const [paramGroup, setParamGroup] = useState<ParamGroupId>('head');
   const [partFilter, setPartFilter] = useState<PartFilter>('all');
   const [previewPartId, setPreviewPartId] = useState<string | null>(null);
@@ -367,7 +411,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
       {/* 1. Compact Apple HIG Mobile Top Bar */}
       <header
         data-tour="header"
-        className="pointer-events-auto fixed left-2.5 right-2.5 z-30 h-12 px-2.5 rounded-[16px] hig-material flex items-center justify-between gap-1.5 overflow-visible"
+        className="pointer-events-auto fixed start-2.5 end-2.5 z-30 h-12 px-2.5 rounded-[16px] hig-material flex items-center justify-between gap-1.5 overflow-visible"
         style={{ top: 'max(8px, env(safe-area-inset-top))' }}
       >
         <div className="flex items-center gap-1.5 min-w-0 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -439,7 +483,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
           {moreOpen && (
             <div
               role="menu"
-              className="absolute right-0 top-[calc(100%+8px)] w-[min(280px,calc(100vw-20px))] p-2 rounded-[18px] hig-material-elevated z-40 flex flex-col gap-2"
+              className="absolute end-0 top-[calc(100%+8px)] w-[min(280px,calc(100vw-20px))] p-2 rounded-[18px] hig-material-elevated z-40 flex flex-col gap-2"
             >
               {onlineLabel && (
                 <span
@@ -653,7 +697,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
         onClick={() => {
           if (activeSheet !== 'tracking') onChangeSheet('tracking');
         }}
-        className="pointer-events-auto fixed right-2.5 z-25 rounded-[14px] overflow-hidden transition-all duration-200"
+        className="pointer-events-auto fixed end-2.5 z-25 rounded-[14px] overflow-hidden transition-all duration-200"
         style={{
           top: 'calc(max(8px, env(safe-area-inset-top)) + 56px)',
           width: showPiP ? (pipExpanded ? '116px' : '96px') : '1px',
@@ -694,7 +738,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
         />
         {cameraActive && (
           <div
-            className="absolute top-1 left-1 px-1.5 py-0.5 rounded-full text-[9px] font-mono-num font-semibold flex items-center gap-1"
+            className="absolute top-1 start-1 px-1.5 py-0.5 rounded-full text-[9px] font-mono-num font-semibold flex items-center gap-1"
             style={{
               background: 'rgba(10, 16, 28, 0.72)',
               color: telemetry.faceDetected ? '#6EF24C' : '#FFB4AB',
@@ -725,7 +769,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
       {!activeSheet && (
         <div
           data-tour="hud"
-          className="pointer-events-auto fixed left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5"
+          className="pointer-events-auto fixed start-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5"
           style={{ bottom: 'calc(max(10px, env(safe-area-inset-bottom)) + 68px)' }}
         >
           <div
@@ -733,7 +777,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
             role="tablist"
             aria-label={t.trackingMode}
           >
-            {MODE_ITEMS.map((item) => {
+            {modeItems.map((item) => {
               const active = trackingMode === item.id;
               return (
                 <button
@@ -777,7 +821,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
       {activeSheet && (
         <section
           aria-label={t.controlPanel}
-          className="pointer-events-auto fixed left-2.5 right-2.5 z-25 rounded-[22px] hig-material-elevated mobile-sheet-enter flex flex-col overflow-hidden"
+          className="pointer-events-auto fixed start-2.5 end-2.5 z-25 rounded-[22px] hig-material-elevated mobile-sheet-enter flex flex-col overflow-hidden"
           style={{
             bottom: 'calc(max(10px, env(safe-area-inset-bottom)) + 66px)',
             maxHeight: '42dvh',
@@ -922,7 +966,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
                   <span className="text-[11px] font-medium text-[var(--md-sys-color-on-surface-variant)]">
                     {t.vowelsAiueo}
                   </span>
-                  <div className="grid grid-cols-6 gap-1.5">
+                  <div className="grid grid-cols-6 gap-1.5" dir="ltr">
                     {VOWEL_PRESETS.map((v) => {
                       const active = activeVowelId === v.id;
                       return (
@@ -1222,7 +1266,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
             {activeSheet === 'params' && (
               <div className="flex flex-col gap-2">
                 <div className="flex items-center gap-1 overflow-x-auto pb-1 no-scrollbar">
-                  {PARAM_GROUPS.map((g) => {
+                  {paramGroupItems.map((g) => {
                     const active = paramGroup === g.id;
                     return (
                       <button
@@ -1271,7 +1315,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
             {activeSheet === 'parts' && (
               <div className="flex flex-col gap-2">
                 <div className="flex items-center gap-1 overflow-x-auto pb-1">
-                  {PART_FILTERS.map((f) => {
+                  {partFilterItems.map((f) => {
                     const active = partFilter === f.id;
                     return (
                       <button
@@ -1515,10 +1559,10 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
       <nav
         data-tour="tabs"
         aria-label={t.mobileToolbar}
-        className="pointer-events-auto fixed left-2.5 right-2.5 z-30 h-[56px] px-1.5 rounded-[20px] hig-material grid grid-cols-6 items-center"
+        className="pointer-events-auto fixed start-2.5 end-2.5 z-30 h-[56px] px-1.5 rounded-[20px] hig-material grid grid-cols-6 items-center"
         style={{ bottom: 'max(10px, env(safe-area-inset-bottom))' }}
       >
-        {DOCK_TABS.map((tabItem) => {
+        {dockTabs.map((tabItem) => {
           const active = activeSheet === tabItem.id;
           const dockLabel =
             tabItem.id === 'expr'
@@ -1558,7 +1602,7 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
                 {tabItem.icon}
                 {tabItem.id === 'tracking' && cameraActive && (
                   <span
-                    className="absolute top-1 right-2.5 w-2 h-2 rounded-full"
+                    className="absolute top-1 end-2.5 w-2 h-2 rounded-full"
                     style={{ background: telemetry.faceDetected ? '#49C936' : '#BA1A1A' }}
                   />
                 )}

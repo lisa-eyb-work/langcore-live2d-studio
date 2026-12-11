@@ -79,7 +79,7 @@ export const OptionMenu: React.FC<OptionMenuProps> = ({
         <div
           role="menu"
           aria-label={ariaLabel}
-          className="absolute right-0 mt-2 min-w-36 p-1.5 rounded-[16px] hig-material z-50 flex flex-col gap-0.5"
+          className="absolute end-0 mt-2 min-w-36 p-1.5 rounded-[16px] hig-material z-50 flex flex-col gap-0.5"
           style={{ boxShadow: 'var(--hig-shadow-lg)' }}
         >
           {items.map((item) => (

@@ -40,6 +40,7 @@ const FILTER_LABELS: Record<Locale, Record<Platform, string>> = {
   en: { all: 'All', bilibili: 'Bilibili', x: 'X', github: 'GitHub' },
   ja: { all: 'すべて', bilibili: 'Bilibili', x: 'X', github: 'GitHub' },
   ko: { all: '전체', bilibili: 'Bilibili', x: 'X', github: 'GitHub' },
+  ar: { all: 'الكل', bilibili: 'بيليبيلي', x: 'X', github: 'GitHub' },
 };
 
 const WORKSHOP_URL = 'https://github.com/Misakago/langcore-live2d-studio/discussions/49';
@@ -106,6 +107,16 @@ const COPY: Record<Locale, Copy> = {
     close: '닫기',
     copyPrompt: 'Antigravity용 프롬프트 복사',
   },
+  ar: {
+    title: 'الورشة',
+    hint: 'شخصيات صُنعت بهذا المستودع',
+    submit: 'للنشر: انشر فيديو أو صورة على Bilibili أو X واذكر المؤلف في التعليقات',
+    biliComment: 'تعليقات Bilibili',
+    xComment: 'تعليقات X',
+    all: 'كل الأعمال في الموضوع',
+    close: 'إغلاق',
+    copyPrompt: 'نسخ الرسالة إلى Antigravity',
+  },
 };
 
 interface WorkshopShelfProps {
@@ -164,7 +175,7 @@ export const WorkshopShelf: React.FC<WorkshopShelfProps> = ({ placement, onOpenC
       <div
         ref={pillRef}
         data-tour="workshop"
-        className={placement === 'desktop' ? 'pointer-events-auto fixed bottom-4 left-3 z-40' : 'pointer-events-auto fixed left-2.5 z-40'}
+        className={placement === 'desktop' ? 'pointer-events-auto fixed bottom-4 start-3 z-40' : 'pointer-events-auto fixed start-2.5 z-40'}
         style={placement === 'mobile' ? { bottom: mobileBottom } : undefined}
       >
         <button
@@ -196,7 +207,7 @@ export const WorkshopShelf: React.FC<WorkshopShelfProps> = ({ placement, onOpenC
               />
             ))}
           </span>
-          <span className="text-left leading-tight min-w-0">
+          <span className="text-start leading-tight min-w-0">
             <span className="block text-[13px] font-semibold tracking-[-0.01em] truncate">{copy.title}</span>
             {placement === 'desktop' && (
               <span className="block text-[10.5px] font-medium opacity-80 truncate">{copy.hint}</span>

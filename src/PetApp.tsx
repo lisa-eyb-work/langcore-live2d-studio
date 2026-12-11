@@ -35,6 +35,7 @@ import { AudioLipSyncAnalyzer, WebcamFaceTracker } from './engine/faceTracker';
 import { AgentDriverEngine } from './engine/agentDriver';
 import { PetBridgeSocket } from './bridge/petBridgeClient';
 import { useI18n } from './i18n/translations';
+import { useStudioExtras } from './components/studioI18nExtras';
 
 const DEFAULT_PHYSICS: PhysicsConfig = {
   enabled: true,
@@ -109,6 +110,7 @@ function pointInElement(el: HTMLElement | null, x: number, y: number, pad = 6): 
 
 export function PetApp() {
   const { locale, t } = useI18n();
+  const extras = useStudioExtras(locale);
 
   const defaultCharacters = useMemo<PetCharacterOption[]>(
     () =>
@@ -670,9 +672,9 @@ export function PetApp() {
         setClickThroughLocked(action.locked);
         if (action.locked) {
           setHovered(false);
-          showPetToast('已开启穿透 · Ctrl+左键解锁');
+          showPetToast(extras.petClickThroughOn);
         } else {
-          showPetToast('已解除穿透 · 可拖动/右键菜单');
+          showPetToast(extras.petClickThroughOff);
         }
       } else if (action.type === 'visibility-changed') {
         if (!action.visible) {
@@ -964,7 +966,7 @@ export function PetApp() {
   };
 
   const showResizeGrip = hovered && !clickThroughLocked && !loading;
-  const badgeText = ctrlUnlockReady ? 'Ctrl + 左键 解锁穿透' : petToast;
+  const badgeText = ctrlUnlockReady ? extras.petClickThroughHint : petToast;
 
   return (
     <div
@@ -989,7 +991,7 @@ export function PetApp() {
       {/* Minimal non-interactive status badge (Ctrl-unlock readiness or 1.5s toast) */}
       {badgeText && (
         <div
-          className="fixed bottom-3 left-1/2 -translate-x-1/2 z-30 px-3 py-1 rounded-full text-[11px] font-medium whitespace-nowrap pointer-events-none shadow-md"
+          className="fixed bottom-3 start-1/2 -translate-x-1/2 z-30 px-3 py-1 rounded-full text-[11px] font-medium whitespace-nowrap pointer-events-none shadow-md"
           style={{
             background: 'rgba(15, 23, 42, 0.78)',
             color: '#f8fafc',
@@ -1010,7 +1012,7 @@ export function PetApp() {
         onPointerCancel={handleResizePointerUp}
         onLostPointerCapture={handleResizePointerUp}
         title={t.petResizeHint}
-        className={`fixed bottom-1.5 right-1.5 z-30 w-4 h-4 rounded flex items-end justify-end p-0.5 cursor-nwse-resize transition-opacity duration-200 ${
+        className={`fixed bottom-1.5 end-1.5 z-30 w-4 h-4 rounded flex items-end justify-end p-0.5 cursor-nwse-resize transition-opacity duration-200 ${
           showResizeGrip ? 'opacity-65 hover:opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
         style={{

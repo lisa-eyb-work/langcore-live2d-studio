@@ -185,7 +185,7 @@ export const BrandLinkWithGuide: React.FC<BrandLinkWithGuideProps> = React.memo(
         <div
           role="dialog"
           aria-label={t.guideTitle}
-          className="absolute left-0 top-full mt-3 z-50 w-[320px] p-3 rounded-[16px]"
+          className="absolute start-0 top-full mt-3 z-50 w-[320px] p-3 rounded-[16px]"
           style={{
             background: 'var(--md-sys-color-surface-container-lowest)',
             boxShadow: 'var(--hig-shadow-lg)',
@@ -194,7 +194,7 @@ export const BrandLinkWithGuide: React.FC<BrandLinkWithGuideProps> = React.memo(
         >
           {/* Upward pointer caret aligned directly under LangCore */}
           <div
-            className="absolute -top-1.5 left-6 w-3 h-3 rotate-45"
+            className="absolute -top-1.5 start-6 w-3 h-3 rotate-45"
             style={{
               background: 'var(--md-sys-color-surface-container-lowest)',
               borderTop: '1px solid var(--md-sys-color-primary)',

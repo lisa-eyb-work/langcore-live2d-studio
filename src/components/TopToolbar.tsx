@@ -124,7 +124,7 @@ export const DesktopModeCapsule: React.FC<DesktopModeCapsuleProps> = React.memo(
               {item.icon}
               {showLiveDot && (
                 <span
-                  className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full"
+                  className="absolute top-1.5 end-1.5 w-1.5 h-1.5 rounded-full"
                   style={{ background: active ? '#6EF24C' : '#238626' }}
                 />
               )}
@@ -228,10 +228,10 @@ export const TopToolbar: React.FC<TopToolbarProps> = React.memo(
     return (
       <header
         data-tour="header"
-        className="fixed top-3 left-3 right-3 z-30 h-13 px-3 rounded-[18px] hig-material flex items-center justify-between gap-2"
+        className="fixed top-3 start-3 end-3 z-30 h-13 px-3 rounded-[18px] hig-material flex items-center justify-between gap-2"
       >
         {/* Left: Brand Link + Character Switcher Capsule */}
-        <div className="flex items-center gap-2 shrink-0 pl-1">
+        <div className="flex items-center gap-2 shrink-0 ps-1">
           <BrandLinkWithGuide />
           <CharacterSwitcher
             activeCharacterId={activeCharacterId}

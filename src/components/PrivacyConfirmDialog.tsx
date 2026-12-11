@@ -67,7 +67,7 @@ export const PrivacyConfirmDialog: React.FC<PrivacyConfirmDialogProps> = ({
           </div>
         </div>
 
-        <label className="inline-flex items-center gap-2 pl-0.5 text-[11.5px] text-[var(--md-sys-color-on-surface-variant)] select-none cursor-pointer w-fit">
+        <label className="inline-flex items-center gap-2 ps-0.5 text-[11.5px] text-[var(--md-sys-color-on-surface-variant)] select-none cursor-pointer w-fit">
           <input
             type="checkbox"
             checked={dontShowAgain}
