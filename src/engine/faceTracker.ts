@@ -3,6 +3,19 @@ import type { FaceTrackingConfig, ParamId, ParamValues, TrackingTelemetry } from
 import { OneEuroFilter } from './bezierWarp';
 import { computeEyeAndGazeParams } from './petFaceCompensation';
 import { micMeterPercent, micOpenFromRms, smoothTowards } from './micLevel';
+import {
+  ARABIC_VISEME_SHAPES,
+  blendMouthShapes,
+  calibrateFromSamples,
+  classifyArabicViseme,
+  defaultCalibration,
+  detectClosure,
+  featuresFromSpectrum,
+  shapeOpening,
+  type ArabicVisemeId,
+  type MouthShapeTarget,
+  type VoiceCalibration,
+} from './arabicViseme';
 
 interface CalibrationOffsets {
   yaw: number;
@@ -465,6 +478,13 @@ export class AudioLipSyncAnalyzer {
   private level = 0;
   private lastSampleAt = -1;
   private lastSampleRms = 0;
+  private freqData: Uint8Array<ArrayBuffer> | null = null;
+  private calibration: VoiceCalibration = defaultCalibration();
+  private arabicShape: MouthShapeTarget = { ...ARABIC_VISEME_SHAPES.REST };
+  private viseme: ArabicVisemeId = 'REST';
+  private voicedFrames = 0;
+  private previousRms = 0;
+  private calibrationSamples: number[] | null = null;
 
   /**
    * Open the selected input device and analyse it locally.
@@ -503,6 +523,7 @@ export class AudioLipSyncAnalyzer {
     this.analyser.fftSize = 256;
     src.connect(this.analyser);
     this.data = new Uint8Array(new ArrayBuffer(this.analyser.frequencyBinCount));
+    this.freqData = new Uint8Array(new ArrayBuffer(this.analyser.frequencyBinCount));
   }
 
   public isRunning(): boolean {
@@ -525,6 +546,12 @@ export class AudioLipSyncAnalyzer {
     this.level = 0;
     this.lastSampleAt = -1;
     this.lastSampleRms = 0;
+    this.freqData = null;
+    this.arabicShape = { ...ARABIC_VISEME_SHAPES.REST };
+    this.viseme = 'REST';
+    this.voicedFrames = 0;
+    this.previousRms = 0;
+    this.calibrationSamples = null;
   }
 
   public setMuted(muted: boolean): void {
@@ -574,6 +601,102 @@ export class AudioLipSyncAnalyzer {
     this.lastSampleRms = rms;
     this.level += (rms - this.level) * 0.25;
     return rms;
+  }
+
+  public setCalibration(calibration: VoiceCalibration): void {
+    this.calibration = calibration;
+  }
+
+  public getCalibration(): VoiceCalibration {
+    return this.calibration;
+  }
+
+  /** Collect a few seconds of the speaker's own voice. */
+  public startCalibration(): void {
+    this.calibrationSamples = [];
+  }
+
+  public isCalibrating(): boolean {
+    return this.calibrationSamples !== null;
+  }
+
+  /** Finish calibration and return the settings that were applied. */
+  public finishCalibration(): VoiceCalibration {
+    const samples = this.calibrationSamples ?? [];
+    this.calibrationSamples = null;
+    const next = calibrateFromSamples(samples, this.calibration);
+    this.calibration = next;
+    return next;
+  }
+
+  public getArabicViseme(): ArabicVisemeId {
+    return this.viseme;
+  }
+
+  /**
+   * Arabic mouth shape for this frame.
+   * The microphone owns the mouth entirely: no other source writes these params
+   * while this returns a shape.
+   */
+  public getArabicMouth(): MouthShapeTarget {
+    if (!this.analyser || !this.data || !this.freqData) return { ...ARABIC_VISEME_SHAPES.REST };
+    const rms = this.sampleRms();
+    const gate = this.calibration.gate;
+
+    if (this.calibrationSamples) this.calibrationSamples.push(rms);
+    if (this.muted) {
+      this.viseme = 'REST';
+      this.arabicShape = blendMouthShapes(this.arabicShape, ARABIC_VISEME_SHAPES.REST, 0.5);
+      return this.arabicShape;
+    }
+
+    this.analyser.getByteFrequencyData(this.freqData);
+    const magnitudes = new Float32Array(this.freqData.length);
+    for (let i = 0; i < this.freqData.length; i++) magnitudes[i] = this.freqData[i] / 255;
+
+    const features = featuresFromSpectrum(
+      {
+        magnitudes,
+        sampleRate: this.ctx?.sampleRate ?? 48000,
+        binHz: (this.ctx?.sampleRate ?? 48000) / (this.analyser.fftSize || 1024),
+      },
+      rms,
+      this.zeroCrossingRate()
+    );
+
+    const closure = detectClosure(this.previousRms, rms, this.voicedFrames);
+    const viseme: ArabicVisemeId = closure
+      ? 'LABIAL'
+      : classifyArabicViseme(features, { gate });
+    this.viseme = viseme;
+
+    const target: MouthShapeTarget = { ...ARABIC_VISEME_SHAPES[viseme] };
+    if (viseme !== 'LABIAL' && viseme !== 'REST') {
+      // Louder speech opens the mouth wider, but the viseme keeps its character.
+      const drive = 0.5 + 0.5 * shapeOpening(rms, this.calibration);
+      target.open = Math.min(1, target.open * drive);
+    }
+
+    const opening = target.open > this.arabicShape.open;
+    const k =
+      viseme === 'LABIAL' ? 0.62 : opening ? this.calibration.attack : this.calibration.release;
+    this.arabicShape = blendMouthShapes(this.arabicShape, target, k);
+
+    this.previousRms = rms;
+    this.voicedFrames = rms > gate ? this.voicedFrames + 1 : 0;
+    return this.arabicShape;
+  }
+
+  private zeroCrossingRate(): number {
+    if (!this.data) return 0;
+    let crossings = 0;
+    let previous = this.data[0] - 128;
+    for (let i = 1; i < this.data.length; i++) {
+      const current = this.data[i] - 128;
+      if ((current >= 0 && previous < 0) || (current < 0 && previous >= 0)) crossings++;
+      previous = current;
+    }
+    return crossings / this.data.length;
   }
 
   /** Input devices, with labels once microphone permission has been granted. */

@@ -62,6 +62,7 @@ import {
 import { Live2DPhysicsEngine } from './engine/physics';
 import { Live2DWebGLRenderer } from './engine/webglRenderer';
 import { AudioLipSyncAnalyzer, WebcamFaceTracker, type MicInputDevice } from './engine/faceTracker';
+import type { VoiceCalibration } from './engine/arabicViseme';
 import { DeviceGyroTracker } from './engine/gyroTracker';
 import { IPhoneVtsTracker } from './engine/iphoneTracker';
 import {
@@ -215,6 +216,33 @@ const DEFAULT_PHYSICS_CONFIG: PhysicsConfig = {
 const IPHONE_IP_STORAGE_KEY = 'live2d-studio-iphone-ip';
 const TRACKING_SOURCE_STORAGE_KEY = 'live2d-studio-tracking-source';
 const MIC_DEVICE_STORAGE_KEY = 'live2d-studio-mic-device';
+const MOUTH_LANGUAGE_STORAGE_KEY = 'live2d-studio-mouth-language';
+const MIC_CALIBRATION_STORAGE_KEY = 'live2d-studio-mic-calibration';
+const MIC_CALIBRATION_MS = 7000;
+
+type MouthLanguage = 'auto' | 'ar' | 'aiueo';
+
+function readMouthLanguage(): MouthLanguage {
+  try {
+    const raw = window.localStorage.getItem(MOUTH_LANGUAGE_STORAGE_KEY);
+    if (raw === 'ar' || raw === 'aiueo') return raw;
+  } catch {
+    // ignore
+  }
+  return 'auto';
+}
+
+function readMicCalibration(): VoiceCalibration | null {
+  try {
+    const raw = window.localStorage.getItem(MIC_CALIBRATION_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as VoiceCalibration;
+    if (typeof parsed.gate !== 'number' || typeof parsed.gain !== 'number') return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
 const MAX_HISTORY = 30;
 
 const speechEngine = getSpeechEngine();
@@ -561,6 +589,9 @@ export function App() {
     }
   });
   const [micDevices, setMicDevices] = useState<MicInputDevice[]>([]);
+  const [mouthLanguage, setMouthLanguage] = useState<MouthLanguage>(readMouthLanguage);
+  const [micCalibrating, setMicCalibrating] = useState(false);
+  const micCalibrationTimerRef = useRef<number | null>(null);
   const [toast, setToast] = useState<ToastState | null>(null);
   const [historyMeta, setHistoryMeta] = useState({ canUndo: false, canRedo: false });
   const [telemetry, setTelemetry] = useState<TrackingTelemetry>(IDLE_TELEMETRY);
@@ -772,6 +803,10 @@ export function App() {
   micMutedRef.current = micMuted;
   const micDeviceIdRef = useRef(micDeviceId);
   micDeviceIdRef.current = micDeviceId;
+  const mouthLanguageRef = useRef(mouthLanguage);
+  mouthLanguageRef.current = mouthLanguage;
+  const arabicMouthRef = useRef(false);
+  arabicMouthRef.current = mouthLanguage === 'ar' || (mouthLanguage === 'auto' && locale === 'ar');
   const petStatusRef = useRef(petStatus);
   petStatusRef.current = petStatus;
   const petOpenRef = useRef(petStatus.open);
@@ -1703,9 +1738,19 @@ export function App() {
       }
 
       if (audioActiveRef.current) {
-        const lip = audioRef.current.getMouthOpen();
-        if (lip > 0.03) {
-          working.ParamMouthOpenY = Math.max(working.ParamMouthOpenY, lip);
+        if (arabicMouthRef.current) {
+          // The microphone owns the mouth: Arabic visemes drive all five mouth params.
+          const mouth = audioRef.current.getArabicMouth();
+          working.ParamMouthOpenY = mouth.open;
+          working.ParamMouthForm = mouth.form;
+          working.ParamMouthFunnel = mouth.funnel;
+          working.ParamMouthPucker = mouth.pucker;
+          working.ParamMouthX = mouth.x;
+        } else {
+          const lip = audioRef.current.getMouthOpen();
+          if (lip > 0.03) {
+            working.ParamMouthOpenY = Math.max(working.ParamMouthOpenY, lip);
+          }
         }
       }
 
@@ -2530,6 +2575,60 @@ export function App() {
   }, [audioRef, showToast, t.toastMicMuted, t.toastMicUnmuted]);
 
   const getMicLevel = useCallback(() => audioRef.current.getLevelPercent(), [audioRef]);
+
+  const handleChangeMouthLanguage = useCallback((next: MouthLanguage) => {
+    setMouthLanguage(next);
+    try {
+      window.localStorage.setItem(MOUTH_LANGUAGE_STORAGE_KEY, next);
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const finishMicCalibration = useCallback(() => {
+    if (micCalibrationTimerRef.current) {
+      window.clearTimeout(micCalibrationTimerRef.current);
+      micCalibrationTimerRef.current = null;
+    }
+    const calibration = audioRef.current.finishCalibration();
+    setMicCalibrating(false);
+    try {
+      window.localStorage.setItem(MIC_CALIBRATION_STORAGE_KEY, JSON.stringify(calibration));
+    } catch {
+      // ignore
+    }
+    showToast(t.toastMicCalibrated);
+  }, [audioRef, showToast, t.toastMicCalibrated]);
+
+  const handleCalibrateMic = useCallback(async () => {
+    if (micCalibrating) {
+      finishMicCalibration();
+      return;
+    }
+    if (!audioActiveRef.current) {
+      try {
+        await audioRef.current.start(micDeviceIdRef.current);
+        audioRef.current.setMuted(false);
+        setMicMuted(false);
+        setAudioActive(true);
+        void refreshMicDevices();
+      } catch {
+        showToast(t.toastMicDenied);
+        return;
+      }
+    }
+    audioRef.current.startCalibration();
+    setMicCalibrating(true);
+    micCalibrationTimerRef.current = window.setTimeout(() => finishMicCalibration(), MIC_CALIBRATION_MS);
+  }, [finishMicCalibration, micCalibrating, refreshMicDevices, showToast, t.toastMicDenied]);
+
+  useEffect(() => {
+    const saved = readMicCalibration();
+    if (saved) audioRef.current.setCalibration(saved);
+    return () => {
+      if (micCalibrationTimerRef.current) window.clearTimeout(micCalibrationTimerRef.current);
+    };
+  }, [audioRef]);
 
   const handleCalibrate = useCallback(() => {
     if (petOpenRef.current) {
@@ -3691,6 +3790,10 @@ export function App() {
                 onChangeMicDevice={(id) => void handleChangeMicDevice(id)}
                 onRefreshMicDevices={() => void refreshMicDevices()}
                 getMicLevel={getMicLevel}
+                mouthLanguage={mouthLanguage}
+                onChangeMouthLanguage={handleChangeMouthLanguage}
+                micCalibrating={micCalibrating}
+                onCalibrateMic={() => void handleCalibrateMic()}
                 videoRef={videoRef}
                 overlayCanvasRef={overlayCanvasRef}
                 trackingSource={trackingSource}
