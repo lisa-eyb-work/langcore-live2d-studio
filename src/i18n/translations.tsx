@@ -156,6 +156,16 @@ export interface TranslationDict {
   calibrate: string;
   mirror: string;
   audioLipSync: string;
+  micInputDevice: string;
+  micInputDefault: string;
+  micMute: string;
+  micUnmute: string;
+  micLevel: string;
+  micLocalOnly: string;
+  micNoDevices: string;
+  micRefresh: string;
+  toastMicMuted: string;
+  toastMicUnmuted: string;
   sensitivity: string;
   landmarks: string;
   smoothing: string;
@@ -447,6 +457,17 @@ const ZH_CN: TranslationDict = {
   calibrate: '校准',
   mirror: '镜像',
   audioLipSync: '音捕',
+
+  micInputDevice: '输入设备',
+  micInputDefault: '系统默认',
+  micMute: '静音',
+  micUnmute: '取消静音',
+  micLevel: '电平',
+  micLocalOnly: '音频只在本机浏览器内分析，不会上传',
+  micNoDevices: '未找到麦克风',
+  micRefresh: '刷新',
+  toastMicMuted: '麦克风已静音',
+  toastMicUnmuted: '麦克风已取消静音',
   sensitivity: '灵敏度',
   landmarks: '点云',
   smoothing: '平滑度',
@@ -786,6 +807,17 @@ const ZH_TW: TranslationDict = {
   calibrate: '校準',
   mirror: '鏡像',
   audioLipSync: '音捕',
+
+  micInputDevice: '輸入裝置',
+  micInputDefault: '系統預設',
+  micMute: '靜音',
+  micUnmute: '取消靜音',
+  micLevel: '電平',
+  micLocalOnly: '音訊只在本機瀏覽器內分析，不會上傳',
+  micNoDevices: '找不到麥克風',
+  micRefresh: '重新整理',
+  toastMicMuted: '麥克風已靜音',
+  toastMicUnmuted: '麥克風已取消靜音',
   sensitivity: '靈敏度',
   landmarks: '點雲',
   smoothing: '平滑度',
@@ -1125,6 +1157,17 @@ const EN: TranslationDict = {
   calibrate: 'Zero',
   mirror: 'Mirror',
   audioLipSync: 'Audio',
+
+  micInputDevice: 'Input device',
+  micInputDefault: 'System default',
+  micMute: 'Mute',
+  micUnmute: 'Unmute',
+  micLevel: 'Level',
+  micLocalOnly: 'Audio is analysed in this browser only — nothing is uploaded',
+  micNoDevices: 'No microphone found',
+  micRefresh: 'Refresh',
+  toastMicMuted: 'Microphone muted',
+  toastMicUnmuted: 'Microphone unmuted',
   sensitivity: 'Sensitivity',
   landmarks: 'Points',
   smoothing: 'Smoothing',
@@ -1464,6 +1507,17 @@ const JA: TranslationDict = {
   calibrate: '補正',
   mirror: '反転',
   audioLipSync: '音声',
+
+  micInputDevice: '入力デバイス',
+  micInputDefault: 'システム既定',
+  micMute: 'ミュート',
+  micUnmute: 'ミュート解除',
+  micLevel: 'レベル',
+  micLocalOnly: '音声はこのブラウザ内だけで解析され、送信されません',
+  micNoDevices: 'マイクが見つかりません',
+  micRefresh: '更新',
+  toastMicMuted: 'マイクをミュートしました',
+  toastMicUnmuted: 'マイクのミュートを解除しました',
   sensitivity: '感度',
   landmarks: '点群',
   smoothing: 'スムージング',
@@ -1803,6 +1857,17 @@ const KO: TranslationDict = {
   calibrate: '보정',
   mirror: '좌우반전',
   audioLipSync: '음성',
+
+  micInputDevice: '입력 장치',
+  micInputDefault: '시스템 기본',
+  micMute: '음소거',
+  micUnmute: '음소거 해제',
+  micLevel: '레벨',
+  micLocalOnly: '오디오는 이 브라우저에서만 분석되며 전송되지 않습니다',
+  micNoDevices: '마이크를 찾을 수 없습니다',
+  micRefresh: '새로 고침',
+  toastMicMuted: '마이크 음소거됨',
+  toastMicUnmuted: '마이크 음소거 해제됨',
   sensitivity: '감도',
   landmarks: '포인트',
   smoothing: '부드러움',
@@ -2144,6 +2209,17 @@ const AR: TranslationDict = {
   calibrate: 'تصفير',
   mirror: 'انعكاس',
   audioLipSync: 'الصوت',
+
+  micInputDevice: 'مصدر الصوت',
+  micInputDefault: 'المصدر الافتراضي',
+  micMute: 'كتم',
+  micUnmute: 'إلغاء الكتم',
+  micLevel: 'المستوى',
+  micLocalOnly: 'الصوت يُحلَّل داخل المتصفح فقط ولا يُرسل إلى أي خادم',
+  micNoDevices: 'لا يوجد ميكروفون',
+  micRefresh: 'تحديث',
+  toastMicMuted: 'تم كتم الميكروفون',
+  toastMicUnmuted: 'تم إلغاء كتم الميكروفون',
   sensitivity: 'الحساسية',
   landmarks: 'النقاط',
   smoothing: 'التنعيم',

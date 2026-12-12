@@ -61,7 +61,7 @@ import {
 } from './bridge/miniStagePip';
 import { Live2DPhysicsEngine } from './engine/physics';
 import { Live2DWebGLRenderer } from './engine/webglRenderer';
-import { AudioLipSyncAnalyzer, WebcamFaceTracker } from './engine/faceTracker';
+import { AudioLipSyncAnalyzer, WebcamFaceTracker, type MicInputDevice } from './engine/faceTracker';
 import { DeviceGyroTracker } from './engine/gyroTracker';
 import { IPhoneVtsTracker } from './engine/iphoneTracker';
 import {
@@ -214,6 +214,7 @@ const DEFAULT_PHYSICS_CONFIG: PhysicsConfig = {
 
 const IPHONE_IP_STORAGE_KEY = 'live2d-studio-iphone-ip';
 const TRACKING_SOURCE_STORAGE_KEY = 'live2d-studio-tracking-source';
+const MIC_DEVICE_STORAGE_KEY = 'live2d-studio-mic-device';
 const MAX_HISTORY = 30;
 
 const speechEngine = getSpeechEngine();
@@ -551,6 +552,15 @@ export function App() {
   const [cameraStarting, setCameraStarting] = useState(false);
   const [gyroActive, setGyroActive] = useState(false);
   const [audioActive, setAudioActive] = useState(false);
+  const [micMuted, setMicMuted] = useState(false);
+  const [micDeviceId, setMicDeviceId] = useState<string | null>(() => {
+    try {
+      return window.localStorage.getItem(MIC_DEVICE_STORAGE_KEY);
+    } catch {
+      return null;
+    }
+  });
+  const [micDevices, setMicDevices] = useState<MicInputDevice[]>([]);
   const [toast, setToast] = useState<ToastState | null>(null);
   const [historyMeta, setHistoryMeta] = useState({ canUndo: false, canRedo: false });
   const [telemetry, setTelemetry] = useState<TrackingTelemetry>(IDLE_TELEMETRY);
@@ -758,6 +768,10 @@ export function App() {
   renderOptionsRef.current = renderOptions;
   const audioActiveRef = useRef(audioActive);
   audioActiveRef.current = audioActive;
+  const micMutedRef = useRef(micMuted);
+  micMutedRef.current = micMuted;
+  const micDeviceIdRef = useRef(micDeviceId);
+  micDeviceIdRef.current = micDeviceId;
   const petStatusRef = useRef(petStatus);
   petStatusRef.current = petStatus;
   const petOpenRef = useRef(petStatus.open);
@@ -2435,6 +2449,27 @@ export function App() {
     }
   }, [gyroTrackerRef, showToast, t.toastGyroCalibrated]);
 
+  const refreshMicDevices = useCallback(async () => {
+    try {
+      const devices = await AudioLipSyncAnalyzer.listInputDevices(t.micInputDefault);
+      setMicDevices(devices);
+      const stillThere = devices.some((d) => d.deviceId === micDeviceIdRef.current);
+      if (!stillThere && micDeviceIdRef.current) {
+        micDeviceIdRef.current = null;
+        setMicDeviceId(null);
+        try {
+          window.localStorage.removeItem(MIC_DEVICE_STORAGE_KEY);
+        } catch {
+          // ignore
+        }
+      }
+      return devices;
+    } catch {
+      setMicDevices([]);
+      return [];
+    }
+  }, [t.micInputDefault]);
+
   const handleToggleAudioLipSync = useCallback(async () => {
     if (petOpenRef.current) {
       const nextStop = petStatusRef.current.audioActive;
@@ -2446,18 +2481,55 @@ export function App() {
     }
     if (audioActive) {
       audioRef.current.stop();
+      audioRef.current.setMuted(false);
+      setMicMuted(false);
       setAudioActive(false);
       showToast(t.toastAudioOff);
     } else {
       try {
-        await audioRef.current.start();
+        await audioRef.current.start(micDeviceIdRef.current);
+        audioRef.current.setMuted(false);
+        setMicMuted(false);
         setAudioActive(true);
         showToast(t.toastAudioOn);
+        void refreshMicDevices();
       } catch {
         showToast(t.toastMicDenied);
       }
     }
-  }, [audioActive, audioRef, showToast, t.toastAudioOff, t.toastAudioOn, t.toastMicDenied]);
+  }, [audioActive, audioRef, refreshMicDevices, showToast, t.toastAudioOff, t.toastAudioOn, t.toastMicDenied]);
+
+  const handleChangeMicDevice = useCallback(
+    async (deviceId: string | null) => {
+      micDeviceIdRef.current = deviceId;
+      setMicDeviceId(deviceId);
+      try {
+        if (deviceId) window.localStorage.setItem(MIC_DEVICE_STORAGE_KEY, deviceId);
+        else window.localStorage.removeItem(MIC_DEVICE_STORAGE_KEY);
+      } catch {
+        // ignore
+      }
+      if (!audioActive) return;
+      try {
+        await audioRef.current.start(deviceId);
+        audioRef.current.setMuted(micMutedRef.current);
+        showToast(t.toastAudioOn);
+      } catch {
+        showToast(t.toastMicDenied);
+      }
+    },
+    [audioActive, audioRef, showToast, t.toastAudioOn, t.toastMicDenied]
+  );
+
+  const handleToggleMicMute = useCallback(() => {
+    const next = !micMutedRef.current;
+    micMutedRef.current = next;
+    setMicMuted(next);
+    audioRef.current.setMuted(next);
+    showToast(next ? t.toastMicMuted : t.toastMicUnmuted);
+  }, [audioRef, showToast, t.toastMicMuted, t.toastMicUnmuted]);
+
+  const getMicLevel = useCallback(() => audioRef.current.getLevelPercent(), [audioRef]);
 
   const handleCalibrate = useCallback(() => {
     if (petOpenRef.current) {
@@ -3612,6 +3684,13 @@ export function App() {
                 onCalibrate={handleCalibrate}
                 onToggleAudioLipSync={() => void handleToggleAudioLipSync()}
                 audioActive={petStatus.open ? petStatus.audioActive : audioActive}
+                micMuted={micMuted}
+                onToggleMicMute={handleToggleMicMute}
+                micDeviceId={micDeviceId}
+                micDevices={micDevices}
+                onChangeMicDevice={(id) => void handleChangeMicDevice(id)}
+                onRefreshMicDevices={() => void refreshMicDevices()}
+                getMicLevel={getMicLevel}
                 videoRef={videoRef}
                 overlayCanvasRef={overlayCanvasRef}
                 trackingSource={trackingSource}
