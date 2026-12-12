@@ -107,6 +107,7 @@ import { filterParamDefinitionsForCapabilities } from './components/studioPanelM
 import { useStudioExtras } from './components/studioI18nExtras';
 import { useI18n } from './i18n/translations';
 import { QQLogoIcon, QQ_GROUP_URL, useOnlineCount } from './components/BrandLinkWithGuide';
+import { APP_NAME } from './brand';
 import { useSafariBleed } from './hooks/useSafariBleed';
 import {
   applyActorView,
@@ -1166,14 +1167,14 @@ export function App() {
     }
   }, [theme, pipWindow]);
 
-  // Keep browser document.title (and open Mini Stage title/lang) synced with active character pack & locale
+  // Keep browser document.title (and open Mini Stage title/lang) on the app's own name & locale
   useEffect(() => {
-    document.title = activeCopy.studioTitle;
+    document.title = APP_NAME;
     if (pipWindow && !pipWindow.closed) {
-      pipWindow.document.title = `${activeCopy.studioTitle} · ${t.miniStageMode}`;
+      pipWindow.document.title = `${APP_NAME} · ${t.miniStageMode}`;
       syncMiniStageTheme(pipWindow, theme, document.documentElement.lang);
     }
-  }, [activeCopy.studioTitle, pipWindow, t.miniStageMode, theme]);
+  }, [pipWindow, t.miniStageMode, theme]);
 
   // Ensure open Mini Stage is cleanly closed if main tab reloads or unmounts
   useEffect(() => {
@@ -2783,7 +2784,7 @@ export function App() {
     setMiniStageBusy(true);
     try {
       const win = await openMiniStageWindow({
-        title: `${activeCopy.studioTitle} · ${t.miniStageMode}`,
+        title: `${APP_NAME} · ${t.miniStageMode}`,
         theme,
         lang: document.documentElement.lang,
       });

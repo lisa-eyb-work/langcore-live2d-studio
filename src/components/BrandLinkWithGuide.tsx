@@ -1,26 +1,12 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Sparkles, X } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
 import { getOrCreatePresenceId } from '../bridge/presenceId';
-import { useI18n } from '../i18n/translations';
-import { EybCredit } from './EybCredit';
+import { EYB_BRAND_URL } from '../brand';
 
-export const LANGCORE_CN_URL = 'https://langcore.cn/?s=misaka';
-export const NOUMI_GLOBAL_URL = 'https://noumi.ai/?s=misaka';
 export const X_POST_URL = 'https://x.com/misakagogogo/status/2130546112713179347';
 export const BILIBILI_URL = 'https://www.bilibili.com/video/BV1vgCez2Ekv/';
 export const QQ_GROUP_URL = 'https://qm.qq.com/q/y1q9qcWsQa';
 export const DISCORD_URL = 'https://discord.gg/8xuhXXWG8';
 export const GITHUB_REPO_URL = 'https://github.com/Misakago/langcore-live2d-studio';
-
-const GUIDE_DISMISSED_KEY = 'live2d-studio-brand-guide-dismissed';
-
-function readGuideDismissed(): boolean {
-  try {
-    return window.localStorage.getItem(GUIDE_DISMISSED_KEY) === '1';
-  } catch {
-    return false;
-  }
-}
 
 export function useOnlineCount(): number | null {
   const [count, setCount] = useState<number | null>(null);
@@ -124,205 +110,45 @@ interface BrandLinkWithGuideProps {
   compact?: boolean;
 }
 
-export const BrandLinkWithGuide: React.FC<BrandLinkWithGuideProps> = React.memo(({ suffix, compact = false }) => {
-  const { locale, t } = useI18n();
-  const [showGuide, setShowGuide] = useState(false);
-  const guideTimerRef = useRef<number | undefined>(undefined);
-  const isChinese = locale === 'zh-CN' || locale === 'zh-TW';
-  const baseUrl = isChinese ? LANGCORE_CN_URL : NOUMI_GLOBAL_URL;
-  const topBarUrl = `${baseUrl}&utm_source=live2d_studio&utm_medium=top_bar`;
-  const guideCtaUrl = `${baseUrl}&utm_source=live2d_studio&utm_medium=guide_cta`;
-
-  useEffect(() => {
-    if (readGuideDismissed()) return;
-    const timer = window.setTimeout(() => {
-      guideTimerRef.current = undefined;
-      setShowGuide(true);
-    }, 850);
-    guideTimerRef.current = timer;
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  const dismiss = () => {
-    window.clearTimeout(guideTimerRef.current);
-    setShowGuide(false);
-  };
-
-  const dontShowAgain = () => {
-    try {
-      window.localStorage.setItem(GUIDE_DISMISSED_KEY, '1');
-    } catch {
-      // Ignore private-mode storage failures and still close this visit.
-    }
-    dismiss();
-  };
-
-  return (
+/**
+ * Header wordmark.
+ *
+ * The studio is EYB Tech's, so the wordmark slot carries the real EYB Tech
+ * horizontal lockup taken from the company site (one ink: the black lockup on
+ * the light header, the white one on the dark header) and links to the company
+ * site. No text wordmark and no redrawn mark. Upstream attribution stays in the
+ * README, the licence notices and the About credits.
+ */
+export const BrandLinkWithGuide: React.FC<BrandLinkWithGuideProps> = React.memo(
+  ({ suffix, compact = false }) => (
     <div className="relative flex items-center gap-1.5 shrink-0">
       <a
-        href={topBarUrl}
+        href={EYB_BRAND_URL}
         target="_blank"
         rel="noopener noreferrer"
-        onClick={dismiss}
-        className={`relative inline-flex items-center gap-0.5 font-bold tracking-[-0.015em] hover:underline shrink-0 rounded-full transition-shadow ${
-          compact ? 'text-[13px] px-1 py-0.5 -ml-0.5' : 'text-[14px] px-1.5 py-0.5 -ml-1.5'
-        }`}
-        style={{
-          color: 'var(--md-sys-color-primary)',
-          boxShadow: showGuide ? '0 0 0 2px var(--md-sys-color-primary-container)' : 'none',
-          background: showGuide ? 'var(--md-sys-color-primary-container)' : 'transparent',
-        }}
-        title={baseUrl}
+        title="EYB Tech"
+        aria-label="EYB Tech"
+        dir="ltr"
+        className="eyb-wordmark inline-flex items-center shrink-0 transition-opacity opacity-90 hover:opacity-100"
       >
-        <span>LangCore</span>
-        {!compact && <ArrowUpRight className="w-3.5 h-3.5 opacity-80" />}
+        <img
+          src="./brand/eybtech-logo-horizontal-black.svg"
+          alt="EYB Tech"
+          className="eyb-wordmark-logo-light"
+          style={{ height: compact ? 18 : 24, width: 'auto' }}
+        />
+        <img
+          src="./brand/eybtech-logo-horizontal-white.svg"
+          alt=""
+          aria-hidden="true"
+          className="eyb-wordmark-logo-dark"
+          style={{ height: compact ? 18 : 24, width: 'auto' }}
+        />
       </a>
 
       {suffix && (
         <h1 className="text-[14px] font-semibold tracking-[-0.015em] truncate">{suffix}</h1>
       )}
-
-      {showGuide && (
-        <div
-          role="dialog"
-          aria-label={t.guideTitle}
-          className="absolute start-0 top-full mt-3 z-50 w-[320px] p-3 rounded-[16px]"
-          style={{
-            background: 'var(--md-sys-color-surface-container-lowest)',
-            boxShadow: 'var(--hig-shadow-lg)',
-            border: '1px solid var(--md-sys-color-primary)',
-          }}
-        >
-          {/* Upward pointer caret aligned directly under LangCore */}
-          <div
-            className="absolute -top-1.5 start-6 w-3 h-3 rotate-45"
-            style={{
-              background: 'var(--md-sys-color-surface-container-lowest)',
-              borderTop: '1px solid var(--md-sys-color-primary)',
-              borderLeft: '1px solid var(--md-sys-color-primary)',
-            }}
-          />
-
-          <div className="relative flex items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5 min-w-0">
-              <Sparkles
-                className="w-3.5 h-3.5 shrink-0"
-                style={{ color: 'var(--md-sys-color-primary)' }}
-              />
-              <span className="text-[12.5px] font-semibold leading-tight truncate">{t.guideTitle}</span>
-            </div>
-            <button
-              type="button"
-              onClick={dismiss}
-              aria-label={t.guideDismiss}
-              className="w-5 h-5 rounded-full flex items-center justify-center cursor-pointer opacity-70 hover:opacity-100 shrink-0"
-              style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
-          </div>
-
-          <p
-            className="mt-1 text-[11.5px] leading-snug"
-            style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
-          >
-            {t.guideDesc}{' '}
-            <button
-              type="button"
-              onClick={dontShowAgain}
-              className="inline text-[11px] font-medium underline underline-offset-2 cursor-pointer opacity-80 hover:opacity-100"
-              style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
-            >
-              {t.guideDontShow}
-            </button>
-          </p>
-
-          <div className="mt-2.5 flex flex-wrap items-center gap-1">
-              <a
-                href={BILIBILI_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={dismiss}
-                className="md3-interactive inline-flex items-center gap-1 h-7 px-2 rounded-full text-[11px] font-medium"
-                style={{
-                  background: 'var(--md-sys-color-surface-container-high)',
-                  color: 'var(--md-sys-color-on-surface)',
-                }}
-                title={t.biliTooltip}
-              >
-                <BilibiliLogoIcon />
-                <span>{t.biliLabel}</span>
-              </a>
-              <a
-                href={X_POST_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={dismiss}
-                className="md3-interactive inline-flex items-center gap-1 h-7 px-2 rounded-full text-[11px] font-medium"
-                style={{
-                  background: 'var(--md-sys-color-surface-container-high)',
-                  color: 'var(--md-sys-color-on-surface)',
-                }}
-                title={t.xPostTooltip}
-              >
-                <XLogoIcon />
-                <span>{t.xPostLabel}</span>
-              </a>
-              <a
-                href={QQ_GROUP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={dismiss}
-                className="md3-interactive inline-flex items-center gap-1 h-7 px-2 rounded-full text-[11px] font-medium"
-                style={{
-                  background: 'var(--md-sys-color-surface-container-high)',
-                  color: 'var(--md-sys-color-on-surface)',
-                }}
-                title={t.qqTooltip}
-              >
-                <QQLogoIcon />
-                <span>{t.qqLabel}</span>
-              </a>
-              <a
-                href={DISCORD_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={dismiss}
-                className="md3-interactive inline-flex items-center gap-1 h-7 px-2 rounded-full text-[11px] font-medium"
-                style={{
-                  background: 'var(--md-sys-color-surface-container-high)',
-                  color: 'var(--md-sys-color-on-surface)',
-                }}
-                title={t.discordTooltip}
-              >
-                <DiscordLogoIcon />
-                <span>{t.discordLabel}</span>
-              </a>
-          </div>
-
-          <a
-            href={guideCtaUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={dismiss}
-            className="md3-interactive mt-2.5 inline-flex items-center justify-center gap-1 h-8 w-full rounded-full text-[12px] font-semibold"
-            style={{
-              background: 'var(--md-sys-color-primary)',
-              color: 'var(--md-sys-color-on-primary)',
-            }}
-          >
-            <span>{t.guideCta}</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
-
-          <div
-            className="mt-2 pt-2 border-t flex items-center justify-center"
-            style={{ borderColor: 'var(--hig-separator)' }}
-          >
-            <EybCredit compact />
-          </div>
-        </div>
-      )}
     </div>
-  );
-});
+  ),
+);

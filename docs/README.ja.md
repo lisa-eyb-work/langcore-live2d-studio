@@ -7,7 +7,7 @@
   <a href="./README.ko.md">한국어</a>
 </p>
 
-# LangCore Live2D Studio（語核ちゃん）
+# EYB Live2D Studio
 
 <p>
   <a href="https://deepmind.google/models/nano-banana/nano-banana-3/">

@@ -7,7 +7,7 @@
   <strong>한국어</strong>
 </p>
 
-# LangCore Live2D Studio
+# EYB Live2D Studio
 
 <p>
   <a href="https://deepmind.google/models/nano-banana/nano-banana-3/">

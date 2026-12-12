@@ -1,6 +1,6 @@
 # 给 AI 的说明
 
-这个文件夹是 LangCore Live2D Studio 导出的角色包。用户把它交给你，是要你把它变成 VTube Studio 能直接加载的 Live2D 模型。用用户说话的语言回复。
+这个文件夹是 EYB Live2D Studio 导出的角色包。用户把它交给你，是要你把它变成 VTube Studio 能直接加载的 Live2D 模型。用用户说话的语言回复。
 
 ## 包里有什么
 

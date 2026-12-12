@@ -157,7 +157,7 @@ const EN: ExtensionHubCopy = {
   tabInstalled: 'Installed',
   disclaimerTitle: 'Third-Party Content Notice',
   disclaimerBody:
-    'Third-party GitHub characters, accessories, and plugins are hosted and maintained by their authors. LangCore Live2D Studio is not responsible for third-party content. Sandboxed script plugins stay paused until you explicitly approve them.',
+    'Third-party GitHub characters, accessories, and plugins are hosted and maintained by their authors. EYB Live2D Studio is not responsible for third-party content. Sandboxed script plugins stay paused until you explicitly approve them.',
   repoPlaceholder: 'owner/repo or GitHub repository URL',
   repoLoad: 'Load',
   repoLoading: 'Loading…',
@@ -264,7 +264,7 @@ const AR: ExtensionHubCopy = {
   tabInstalled: 'المثبّتة',
   disclaimerTitle: 'تنبيه بشأن المحتوى الخارجي',
   disclaimerBody:
-    'شخصيات وإكسسوارات وملحقات GitHub الخارجية يستضيفها مؤلفوها ويتولّون صيانتها. LangCore Live2D Studio غير مسؤول عن المحتوى الخارجي. تبقى الملحقات البرمجية المعزولة متوقفة حتى توافق عليها صراحة.',
+    'شخصيات وإكسسوارات وملحقات GitHub الخارجية يستضيفها مؤلفوها ويتولّون صيانتها. EYB Live2D Studio غير مسؤول عن المحتوى الخارجي. تبقى الملحقات البرمجية المعزولة متوقفة حتى توافق عليها صراحة.',
   repoPlaceholder: 'owner/repo أو رابط مستودع GitHub',
   repoLoad: 'تحميل',
   repoLoading: 'جارٍ التحميل…',

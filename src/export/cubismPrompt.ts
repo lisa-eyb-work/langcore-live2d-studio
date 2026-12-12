@@ -111,17 +111,17 @@ export const CUBISM_EXPORT_COPY: Record<
 /** What the user pastes into their AI after unzipping: the rules themselves are in the package's AGENTS.md. */
 const KIT_PROMPT: Record<Locale, string> = {
   'zh-CN':
-    '这个文件夹是我从 LangCore Live2D Studio 导出的角色包，已经解压好了。请先完整读一遍文件夹里的 AGENTS.md，然后按里面的步骤把这个角色转成 VTube Studio 能加载的 Live2D 模型。要下载组件、要往 VTube Studio 里放文件之前先问我。做完后按 AGENTS.md 里「最后怎么汇报」那一节告诉我结果。',
+    '这个文件夹是我从 EYB Live2D Studio 导出的角色包，已经解压好了。请先完整读一遍文件夹里的 AGENTS.md，然后按里面的步骤把这个角色转成 VTube Studio 能加载的 Live2D 模型。要下载组件、要往 VTube Studio 里放文件之前先问我。做完后按 AGENTS.md 里「最后怎么汇报」那一节告诉我结果。',
   'zh-TW':
-    '這個資料夾是我從 LangCore Live2D Studio 匯出的角色包，已經解壓好了。請先完整讀一遍資料夾裡的 AGENTS.md，然後按裡面的步驟把這個角色轉成 VTube Studio 能載入的 Live2D 模型。要下載元件、要往 VTube Studio 裡放檔案之前先問我。做完後按 AGENTS.md 裡「最后怎么汇报」那一節告訴我結果，用繁體中文回覆。',
+    '這個資料夾是我從 EYB Live2D Studio 匯出的角色包，已經解壓好了。請先完整讀一遍資料夾裡的 AGENTS.md，然後按裡面的步驟把這個角色轉成 VTube Studio 能載入的 Live2D 模型。要下載元件、要往 VTube Studio 裡放檔案之前先問我。做完後按 AGENTS.md 裡「最后怎么汇报」那一節告訴我結果，用繁體中文回覆。',
   en:
-    'This folder is a character package I exported from LangCore Live2D Studio and unzipped. Read AGENTS.md in this folder from start to finish (it is written in Chinese), then follow its steps to turn the character into a Live2D model that VTube Studio can load. Ask me before downloading any component and before copying anything into VTube Studio. When you are done, report the way the section "最后怎么汇报" of AGENTS.md says, in English.',
+    'This folder is a character package I exported from EYB Live2D Studio and unzipped. Read AGENTS.md in this folder from start to finish (it is written in Chinese), then follow its steps to turn the character into a Live2D model that VTube Studio can load. Ask me before downloading any component and before copying anything into VTube Studio. When you are done, report the way the section "最后怎么汇报" of AGENTS.md says, in English.',
   ja:
-    'このフォルダーは LangCore Live2D Studio から出力して解凍したキャラクターパッケージです。まずフォルダー内の AGENTS.md（中国語）を最後まで読み、その手順どおりにこのキャラクターを VTube Studio で読み込める Live2D モデルに変換してください。コンポーネントをダウンロードする前と、VTube Studio にファイルを置く前には必ず確認してください。終わったら AGENTS.md の「最后怎么汇报」の節に従って、日本語で結果を報告してください。',
+    'このフォルダーは EYB Live2D Studio から出力して解凍したキャラクターパッケージです。まずフォルダー内の AGENTS.md（中国語）を最後まで読み、その手順どおりにこのキャラクターを VTube Studio で読み込める Live2D モデルに変換してください。コンポーネントをダウンロードする前と、VTube Studio にファイルを置く前には必ず確認してください。終わったら AGENTS.md の「最后怎么汇报」の節に従って、日本語で結果を報告してください。',
   ko:
-    '이 폴더는 LangCore Live2D Studio에서 내보내 압축을 푼 캐릭터 패키지입니다. 먼저 폴더 안의 AGENTS.md(중국어)를 끝까지 읽고, 그 절차대로 이 캐릭터를 VTube Studio에서 불러올 수 있는 Live2D 모델로 변환해 주세요. 구성 요소를 내려받기 전과 VTube Studio에 파일을 넣기 전에는 먼저 물어봐 주세요. 끝나면 AGENTS.md의 「最后怎么汇报」 절에 따라 한국어로 결과를 알려 주세요.',
+    '이 폴더는 EYB Live2D Studio에서 내보내 압축을 푼 캐릭터 패키지입니다. 먼저 폴더 안의 AGENTS.md(중국어)를 끝까지 읽고, 그 절차대로 이 캐릭터를 VTube Studio에서 불러올 수 있는 Live2D 모델로 변환해 주세요. 구성 요소를 내려받기 전과 VTube Studio에 파일을 넣기 전에는 먼저 물어봐 주세요. 끝나면 AGENTS.md의 「最后怎么汇报」 절에 따라 한국어로 결과를 알려 주세요.',
   ar:
-    'هذا المجلد حزمة شخصية صدّرتها من LangCore Live2D Studio وفككت ضغطها. اقرأ ملف AGENTS.md داخل المجلد من أوله إلى آخره (مكتوب بالصينية)، ثم اتبع خطواته لتحويل الشخصية إلى نموذج Live2D يمكن لـ VTube Studio تحميله. اسألني قبل تنزيل أي مكوّن وقبل نسخ أي ملف إلى VTube Studio. عندما تنتهي، أبلغني بالطريقة التي يحددها قسم «最后怎么汇报» في AGENTS.md، وباللغة العربية.',
+    'هذا المجلد حزمة شخصية صدّرتها من EYB Live2D Studio وفككت ضغطها. اقرأ ملف AGENTS.md داخل المجلد من أوله إلى آخره (مكتوب بالصينية)، ثم اتبع خطواته لتحويل الشخصية إلى نموذج Live2D يمكن لـ VTube Studio تحميله. اسألني قبل تنزيل أي مكوّن وقبل نسخ أي ملف إلى VTube Studio. عندما تنتهي، أبلغني بالطريقة التي يحددها قسم «最后怎么汇报» في AGENTS.md، وباللغة العربية.',
 };
 
 export function buildKitPrompt(locale: Locale): string {
@@ -166,7 +166,7 @@ function zhPrompt(input: RiggingPromptInput): string {
   lines.push('> 这份提示词用于手工绑定。在 Windows 上想全自动转换，改走同一文件夹里的 `AGENTS.md`：它会下载转换工具 [langcore-vts-kit](https://github.com/BEIzzI-awa/langcore-vts-kit) 并跑完整个流程。');
   lines.push('');
   lines.push(
-    `我从 LangCore Live2D Studio 导出了一个压缩包，已经解压在当前文件夹。请你用手头能用的 Live2D 建模工具（Live2D Cubism Editor，或 PSD2Live 这类可以脚本驱动的工具）把它做成 Cubism 模型，最终要有 \`.moc3\`、\`.model3.json\`、贴图、\`.physics3.json\` 和表情文件，能直接放进 VTube Studio 的 \`Live2DModels\` 文件夹使用。`
+    `我从 EYB Live2D Studio 导出了一个压缩包，已经解压在当前文件夹。请你用手头能用的 Live2D 建模工具（Live2D Cubism Editor，或 PSD2Live 这类可以脚本驱动的工具）把它做成 Cubism 模型，最终要有 \`.moc3\`、\`.model3.json\`、贴图、\`.physics3.json\` 和表情文件，能直接放进 VTube Studio 的 \`Live2DModels\` 文件夹使用。`
   );
   lines.push('');
   lines.push('## 压缩包里有什么');
@@ -289,7 +289,7 @@ function enPrompt(input: RiggingPromptInput): string {
   lines.push('> This prompt is for rigging by hand. For a fully automatic conversion on Windows, follow `AGENTS.md` in the same folder instead: it downloads the conversion kit [langcore-vts-kit](https://github.com/BEIzzI-awa/langcore-vts-kit) and runs the whole route.');
   lines.push('');
   lines.push(
-    'I exported an archive from LangCore Live2D Studio and unzipped it in the current folder. Use whatever Live2D rigging tool you can drive (Live2D Cubism Editor, or a scriptable tool such as PSD2Live) to turn it into a Cubism model: `.moc3`, `.model3.json`, textures, `.physics3.json` and the expression files, ready to drop into VTube Studio\'s `Live2DModels` folder.'
+    'I exported an archive from EYB Live2D Studio and unzipped it in the current folder. Use whatever Live2D rigging tool you can drive (Live2D Cubism Editor, or a scriptable tool such as PSD2Live) to turn it into a Cubism model: `.moc3`, `.model3.json`, textures, `.physics3.json` and the expression files, ready to drop into VTube Studio\'s `Live2DModels` folder.'
   );
   lines.push('');
   lines.push('## What is in the archive');

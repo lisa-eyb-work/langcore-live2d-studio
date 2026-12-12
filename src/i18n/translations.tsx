@@ -264,9 +264,7 @@ export interface TranslationDict {
   toastGyroUnsupported: string;
   toastGyroHttpsRequired: string;
   // First-visit brand guide
-  guideTitle: string;
   guideDesc: string;
-  guideCta: string;
   guideDismiss: string;
   guideDontShow: string;
   tourSkip: string;
@@ -583,9 +581,7 @@ const ZH_CN: TranslationDict = {
   toastGyroDenied: '未获得设备方向权限，请在系统设置中允许访问动作与方向',
   toastGyroUnsupported: '当前设备未检测到陀螺仪或重力传感器',
   toastGyroHttpsRequired: '陀螺仪重力感应需要在 HTTPS 安全上下文中使用',
-  guideTitle: '探索 LangCore 语核',
   guideDesc: '了解语核酱背后的 AI 生态与产品',
-  guideCta: '语核',
   guideDismiss: '关闭引导',
   guideDontShow: '下次不再弹出',
   tourSkip: '跳过',
@@ -955,9 +951,7 @@ const ZH_TW: TranslationDict = {
   toastGyroDenied: '未取得裝置方向權限，請在系統設定中允許存取動作與方向',
   toastGyroUnsupported: '目前裝置未偵測到陀螺儀或重力感測器',
   toastGyroHttpsRequired: '陀螺儀重力感應需要在 HTTPS 安全環境中使用',
-  guideTitle: '探索 LangCore 語核',
   guideDesc: '了解語核醬背後的 AI 生態與產品',
-  guideCta: '語核',
   guideDismiss: '關閉引導',
   guideDontShow: '下次不再彈出',
   tourSkip: '跳過',
@@ -1327,9 +1321,7 @@ const EN: TranslationDict = {
   toastGyroDenied: 'Motion & orientation permission denied',
   toastGyroUnsupported: 'No gyroscope or gravity sensor detected on this device',
   toastGyroHttpsRequired: 'Gyroscope & gravity require an HTTPS secure context',
-  guideTitle: 'Discover LangCore',
   guideDesc: 'Explore the AI ecosystem behind her',
-  guideCta: 'LangCore',
   guideDismiss: 'Dismiss',
   guideDontShow: "Don't show again",
   tourSkip: 'Skip',
@@ -1699,9 +1691,7 @@ const JA: TranslationDict = {
   toastGyroDenied: 'モーションと方向のアクセス許可が拒否されました',
   toastGyroUnsupported: 'この端末ではジャイロ・重力センサーが検出されませんでした',
   toastGyroHttpsRequired: 'ジャイロ・重力センサーの利用には HTTPS 環境が必要です',
-  guideTitle: 'LangCore をチェック',
   guideDesc: '語核ちゃんの AI エコシステムを見る',
-  guideCta: 'LangCore',
   guideDismiss: '閉じる',
   guideDontShow: '次回から表示しない',
   tourSkip: 'スキップ',
@@ -2071,9 +2061,7 @@ const KO: TranslationDict = {
   toastGyroDenied: '동작 및 방향 센서 권한이 거부되었습니다',
   toastGyroUnsupported: '이 기기에서 자이로 또는 중력 센서를 찾을 수 없습니다',
   toastGyroHttpsRequired: '자이로·중력 센서는 HTTPS 보안 환경에서 사용할 수 있습니다',
-  guideTitle: 'LangCore 살펴보기',
   guideDesc: '랑코어 AI 생태계와 제품을 만나보세요',
-  guideCta: 'LangCore',
   guideDismiss: '닫기',
   guideDontShow: '다시 표시하지 않기',
   tourSkip: '건너뛰기',
@@ -2445,9 +2433,7 @@ const AR: TranslationDict = {
   toastGyroDenied: 'تم رفض إذن الحركة والاتجاه',
   toastGyroUnsupported: 'لا يوجد جيروسكوب أو مستشعر جاذبية في هذا الجهاز',
   toastGyroHttpsRequired: 'الجيروسكوب والجاذبية يحتاجان اتصال HTTPS آمن',
-  guideTitle: 'تعرّف على LangCore',
   guideDesc: 'استكشف المنظومة الذكية التي تقف خلفها',
-  guideCta: 'LangCore',
   guideDismiss: 'إغلاق',
   guideDontShow: 'لا تُظهر هذا مجددًا',
   tourSkip: 'تخطّي',

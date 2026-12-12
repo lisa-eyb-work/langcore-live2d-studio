@@ -71,7 +71,7 @@
 }
 
 /* ==========================================================================
-   LangCore Live2D Studio — Material Design 3 + Apple HIG Design System
+   EYB Live2D Studio — Material Design 3 + Apple HIG Design System
    Seed Primary: #2E66E5 (LangCore Sapphire)
    Secondary:    #3BA0F2 (Sky Cyan)
    Tertiary:     #49C936 (Neon Lime Accents)
@@ -235,6 +235,17 @@ html[lang="ar"] [data-inspector-tabs] > button {
   display: none;
 }
 [data-theme="dark"] .eyb-credit .eyb-credit-logo-dark {
+  display: inline-block;
+}
+
+/* Header wordmark: the EYB Tech lockup, white on dark surfaces. */
+.eyb-wordmark .eyb-wordmark-logo-dark {
+  display: none;
+}
+[data-theme="dark"] .eyb-wordmark .eyb-wordmark-logo-light {
+  display: none;
+}
+[data-theme="dark"] .eyb-wordmark .eyb-wordmark-logo-dark {
   display: inline-block;
 }
 
