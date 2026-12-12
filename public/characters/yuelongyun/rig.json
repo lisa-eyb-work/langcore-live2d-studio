@@ -1,0 +1,1057 @@
+{
+  "schema": 2,
+  "modelName": "月胧云 Yue Longyun · Lunar Cloud Live2D",
+  "version": "1.0.0",
+  "canvasWidth": 864,
+  "canvasHeight": 1152,
+  "headPivot": [
+    432.0,
+    252.06
+  ],
+  "neckPivot": [
+    432.0,
+    289.96
+  ],
+  "bodyPivot": [
+    432.0,
+    1013.76
+  ],
+  "eyeLCenter": [
+    465.78,
+    204.13
+  ],
+  "eyeRCenter": [
+    397.53,
+    204.36
+  ],
+  "mouthCenter": [
+    432.0,
+    248.26
+  ],
+  "bust": false,
+  "parts": [
+    {
+      "id": "back_hair",
+      "name": "Back Hair",
+      "nameZh": "后发（长直栗棕发）",
+      "group": "hair",
+      "zIndex": 0,
+      "pivot": [
+        432.0,
+        161.28
+      ],
+      "bounds": {
+        "x": 248,
+        "y": 70,
+        "w": 367,
+        "h": 533
+      },
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./characters/yuelongyun/parts/back_hair.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "ribbon_R",
+      "name": "Right Veil Ribbon & Astrolabe",
+      "nameZh": "右星雾飘带与星盘",
+      "group": "accessory",
+      "zIndex": 1,
+      "pivot": [
+        371.52,
+        495.36
+      ],
+      "bounds": {
+        "x": 222,
+        "y": 526,
+        "w": 104,
+        "h": 290
+      },
+      "meshCols": 6,
+      "meshRows": 12,
+      "src": "./characters/yuelongyun/parts/ribbon_R.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "arm_R",
+      "name": "Right Arm & Sleeve",
+      "nameZh": "右臂与魔法袖",
+      "group": "body",
+      "zIndex": 2,
+      "pivot": [
+        336.96,
+        345.6
+      ],
+      "bounds": {
+        "x": 176,
+        "y": 296,
+        "w": 207,
+        "h": 349
+      },
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/yuelongyun/parts/arm_R.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "arm_L",
+      "name": "Left Arm & Sleeve",
+      "nameZh": "左臂与魔法袖",
+      "group": "body",
+      "zIndex": 3,
+      "pivot": [
+        527.04,
+        345.6
+      ],
+      "bounds": {
+        "x": 480,
+        "y": 296,
+        "w": 208,
+        "h": 349
+      },
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/yuelongyun/parts/arm_L.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "body_inner",
+      "name": "Inner Blouse, Neck & Legs",
+      "nameZh": "内搭衬衫、脖颈与腿部",
+      "group": "body",
+      "zIndex": 4,
+      "pivot": [
+        432.0,
+        483.84
+      ],
+      "bounds": {
+        "x": 321,
+        "y": 223,
+        "w": 221,
+        "h": 901
+      },
+      "meshCols": 16,
+      "meshRows": 36,
+      "src": "./characters/yuelongyun/parts/body_inner.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "neck_shadow",
+      "name": "Neck Shadow",
+      "nameZh": "颈部投影",
+      "group": "body",
+      "zIndex": 5,
+      "pivot": [
+        432.0,
+        276.48
+      ],
+      "bounds": {
+        "x": 404,
+        "y": 258,
+        "w": 55,
+        "h": 41
+      },
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/yuelongyun/parts/neck_shadow.png",
+      "visible": true,
+      "opacity": 0.9,
+      "clipBy": "body_inner"
+    },
+    {
+      "id": "skirt_pleated",
+      "name": "Pleated Academy Skirt",
+      "nameZh": "蕾丝百褶魔法裙",
+      "group": "body",
+      "zIndex": 6,
+      "pivot": [
+        432.0,
+        483.84
+      ],
+      "bounds": {
+        "x": 260,
+        "y": 463,
+        "w": 344,
+        "h": 257
+      },
+      "meshCols": 16,
+      "meshRows": 14,
+      "src": "./characters/yuelongyun/parts/skirt_pleated.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "jacket_torso",
+      "name": "Mage Capelet & Crimson Bow",
+      "nameZh": "姜黄魔法斗篷与弯月蝴蝶结",
+      "group": "body",
+      "zIndex": 7,
+      "pivot": [
+        432.0,
+        322.56
+      ],
+      "bounds": {
+        "x": 270,
+        "y": 270,
+        "w": 323,
+        "h": 214
+      },
+      "meshCols": 14,
+      "meshRows": 12,
+      "src": "./characters/yuelongyun/parts/jacket_torso.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "strap_R",
+      "name": "Golden Astrolabe Chain",
+      "nameZh": "金色星盘挂链",
+      "group": "accessory",
+      "zIndex": 8,
+      "pivot": [
+        371.52,
+        506.88
+      ],
+      "bounds": {
+        "x": 310,
+        "y": 449,
+        "w": 130,
+        "h": 183
+      },
+      "meshCols": 6,
+      "meshRows": 10,
+      "src": "./characters/yuelongyun/parts/strap_R.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "hip_pouch_ribbon_L",
+      "name": "Left Veil Ribbon & Spellbook Pouch",
+      "nameZh": "左星雾飘带与魔导书腰包",
+      "group": "accessory",
+      "zIndex": 9,
+      "pivot": [
+        501.12,
+        495.36
+      ],
+      "bounds": {
+        "x": 424,
+        "y": 449,
+        "w": 218,
+        "h": 367
+      },
+      "meshCols": 10,
+      "meshRows": 16,
+      "src": "./characters/yuelongyun/parts/hip_pouch_ribbon_L.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "bunny_familiar",
+      "name": "Moon-Cloud Bunny Familiar",
+      "nameZh": "月云小兔魔法使魔",
+      "group": "accessory",
+      "zIndex": 10,
+      "pivot": [
+        708.48,
+        345.6
+      ],
+      "bounds": {
+        "x": 631,
+        "y": 207,
+        "w": 154,
+        "h": 242
+      },
+      "meshCols": 8,
+      "meshRows": 8,
+      "src": "./characters/yuelongyun/parts/bunny_familiar.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "ear_R",
+      "name": "Right Ear",
+      "nameZh": "右耳（反视差）",
+      "group": "head",
+      "zIndex": 11,
+      "pivot": [
+        371.52,
+        218.88
+      ],
+      "bounds": {
+        "x": 350,
+        "y": 193,
+        "w": 39,
+        "h": 55
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/yuelongyun/parts/ear_R.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "ear_L",
+      "name": "Left Ear",
+      "nameZh": "左耳（反视差）",
+      "group": "head",
+      "zIndex": 12,
+      "pivot": [
+        492.48,
+        218.88
+      ],
+      "bounds": {
+        "x": 475,
+        "y": 193,
+        "w": 39,
+        "h": 55
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/yuelongyun/parts/ear_L.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "face_base",
+      "name": "Face Base",
+      "nameZh": "无耳脸模",
+      "group": "head",
+      "zIndex": 13,
+      "pivot": [
+        432.0,
+        218.88
+      ],
+      "bounds": {
+        "x": 357,
+        "y": 88,
+        "w": 150,
+        "h": 196
+      },
+      "meshCols": 14,
+      "meshRows": 14,
+      "src": "./characters/yuelongyun/parts/face_base.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "nose",
+      "name": "Nose Tip",
+      "nameZh": "鼻尖（高视差）",
+      "group": "face",
+      "zIndex": 14,
+      "pivot": [
+        432.0,
+        230.4
+      ],
+      "bounds": {
+        "x": 422,
+        "y": 216,
+        "w": 21,
+        "h": 24
+      },
+      "meshCols": 2,
+      "meshRows": 2,
+      "src": "./characters/yuelongyun/parts/nose.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "eye_R_sclera",
+      "name": "Right Sclera Mask",
+      "nameZh": "右眼白（蒙版）",
+      "group": "face",
+      "zIndex": 15,
+      "pivot": [
+        397.53,
+        204.36
+      ],
+      "bounds": {
+        "x": 371,
+        "y": 184,
+        "w": 49,
+        "h": 42
+      },
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/yuelongyun/parts/eye_R_sclera.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "eye_L_sclera",
+      "name": "Left Sclera Mask",
+      "nameZh": "左眼白（蒙版）",
+      "group": "face",
+      "zIndex": 16,
+      "pivot": [
+        465.78,
+        204.13
+      ],
+      "bounds": {
+        "x": 443,
+        "y": 183,
+        "w": 51,
+        "h": 43
+      },
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/yuelongyun/parts/eye_L_sclera.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "eye_R_iris",
+      "name": "Right Amber Iris",
+      "nameZh": "右眼琥珀虹膜",
+      "group": "face",
+      "zIndex": 17,
+      "pivot": [
+        397.53,
+        204.36
+      ],
+      "bounds": {
+        "x": 371,
+        "y": 187,
+        "w": 49,
+        "h": 39
+      },
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/yuelongyun/parts/eye_R_iris.png",
+      "visible": true,
+      "opacity": 1.0,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_L_iris",
+      "name": "Left Amber Iris",
+      "nameZh": "左眼琥珀虹膜",
+      "group": "face",
+      "zIndex": 18,
+      "pivot": [
+        465.78,
+        204.13
+      ],
+      "bounds": {
+        "x": 443,
+        "y": 186,
+        "w": 51,
+        "h": 40
+      },
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/yuelongyun/parts/eye_L_iris.png",
+      "visible": true,
+      "opacity": 1.0,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_R_highlight_sub",
+      "name": "Right Sub Highlight",
+      "nameZh": "右眼次高光",
+      "group": "face",
+      "zIndex": 19,
+      "pivot": [
+        397.53,
+        204.36
+      ],
+      "bounds": {
+        "x": 376,
+        "y": 197,
+        "w": 44,
+        "h": 28
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/yuelongyun/parts/eye_R_highlight_sub.png",
+      "visible": true,
+      "opacity": 1.0,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_L_highlight_sub",
+      "name": "Left Sub Highlight",
+      "nameZh": "左眼次高光",
+      "group": "face",
+      "zIndex": 20,
+      "pivot": [
+        465.78,
+        204.13
+      ],
+      "bounds": {
+        "x": 463,
+        "y": 197,
+        "w": 26,
+        "h": 28
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/yuelongyun/parts/eye_L_highlight_sub.png",
+      "visible": true,
+      "opacity": 1.0,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_R_highlight_main",
+      "name": "Right Main Highlight",
+      "nameZh": "右眼主高光",
+      "group": "face",
+      "zIndex": 21,
+      "pivot": [
+        397.53,
+        204.36
+      ],
+      "bounds": {
+        "x": 378,
+        "y": 188,
+        "w": 39,
+        "h": 25
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/yuelongyun/parts/eye_R_highlight_main.png",
+      "visible": true,
+      "opacity": 1.0,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_L_highlight_main",
+      "name": "Left Main Highlight",
+      "nameZh": "左眼主高光",
+      "group": "face",
+      "zIndex": 22,
+      "pivot": [
+        465.78,
+        204.13
+      ],
+      "bounds": {
+        "x": 444,
+        "y": 188,
+        "w": 44,
+        "h": 25
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/yuelongyun/parts/eye_L_highlight_main.png",
+      "visible": true,
+      "opacity": 1.0,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_R_starry",
+      "name": "Right Starry Overlay",
+      "nameZh": "右眼星星眼",
+      "group": "face",
+      "zIndex": 23,
+      "pivot": [
+        397.53,
+        204.36
+      ],
+      "bounds": {
+        "x": 377,
+        "y": 179,
+        "w": 46,
+        "h": 55
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/yuelongyun/parts/eye_R_starry.png",
+      "visible": true,
+      "opacity": 1.0,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_L_starry",
+      "name": "Left Starry Overlay",
+      "nameZh": "左眼星星眼",
+      "group": "face",
+      "zIndex": 24,
+      "pivot": [
+        465.78,
+        204.13
+      ],
+      "bounds": {
+        "x": 441,
+        "y": 179,
+        "w": 46,
+        "h": 54
+      },
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/yuelongyun/parts/eye_L_starry.png",
+      "visible": true,
+      "opacity": 1.0,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_R_lashes_lower",
+      "name": "Right Lower Lashes",
+      "nameZh": "右眼下睫毛",
+      "group": "face",
+      "zIndex": 25,
+      "pivot": [
+        397.53,
+        204.36
+      ],
+      "bounds": {
+        "x": 370,
+        "y": 197,
+        "w": 45,
+        "h": 30
+      },
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/yuelongyun/parts/eye_R_lashes_lower.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "eye_L_lashes_lower",
+      "name": "Left Lower Lashes",
+      "nameZh": "左眼下睫毛",
+      "group": "face",
+      "zIndex": 26,
+      "pivot": [
+        465.78,
+        204.13
+      ],
+      "bounds": {
+        "x": 448,
+        "y": 208,
+        "w": 31,
+        "h": 19
+      },
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/yuelongyun/parts/eye_L_lashes_lower.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "eye_R_lashes_upper",
+      "name": "Right Upper Lashes",
+      "nameZh": "右眼上睫毛",
+      "group": "face",
+      "zIndex": 27,
+      "pivot": [
+        397.53,
+        204.36
+      ],
+      "bounds": {
+        "x": 370,
+        "y": 182,
+        "w": 50,
+        "h": 31
+      },
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/yuelongyun/parts/eye_R_lashes_upper.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "eye_L_lashes_upper",
+      "name": "Left Upper Lashes",
+      "nameZh": "左眼上睫毛",
+      "group": "face",
+      "zIndex": 28,
+      "pivot": [
+        465.78,
+        204.13
+      ],
+      "bounds": {
+        "x": 445,
+        "y": 181,
+        "w": 47,
+        "h": 28
+      },
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/yuelongyun/parts/eye_L_lashes_upper.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "eye_R_crease",
+      "name": "Right Eyelid Crease",
+      "nameZh": "右眼双眼皮",
+      "group": "face",
+      "zIndex": 29,
+      "pivot": [
+        397.53,
+        204.36
+      ],
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 9,
+        "h": 9
+      },
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/yuelongyun/parts/eye_R_crease.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "eye_L_crease",
+      "name": "Left Eyelid Crease",
+      "nameZh": "左眼双眼皮",
+      "group": "face",
+      "zIndex": 30,
+      "pivot": [
+        465.78,
+        204.13
+      ],
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 9,
+        "h": 9
+      },
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/yuelongyun/parts/eye_L_crease.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "eye_R_closed",
+      "name": "Right Closed Eye",
+      "nameZh": "右眼闭眼",
+      "group": "face",
+      "zIndex": 31,
+      "pivot": [
+        397.53,
+        204.36
+      ],
+      "bounds": {
+        "x": 371,
+        "y": 196,
+        "w": 47,
+        "h": 25
+      },
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/yuelongyun/parts/eye_R_closed.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "eye_L_closed",
+      "name": "Left Closed Eye",
+      "nameZh": "左眼闭眼",
+      "group": "face",
+      "zIndex": 32,
+      "pivot": [
+        465.78,
+        204.13
+      ],
+      "bounds": {
+        "x": 446,
+        "y": 196,
+        "w": 47,
+        "h": 25
+      },
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/yuelongyun/parts/eye_L_closed.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "glasses",
+      "name": "Under-Rim Glasses",
+      "nameZh": "招牌下框眼镜",
+      "group": "accessory",
+      "zIndex": 33,
+      "pivot": [
+        432.0,
+        218.88
+      ],
+      "bounds": {
+        "x": 364,
+        "y": 194,
+        "w": 136,
+        "h": 51
+      },
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/yuelongyun/parts/glasses.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "mouth_cavity",
+      "name": "Mouth Cavity Mask",
+      "nameZh": "口腔内壁（蒙版）",
+      "group": "face",
+      "zIndex": 34,
+      "pivot": [
+        432.0,
+        248.83
+      ],
+      "bounds": {
+        "x": 411,
+        "y": 233,
+        "w": 42,
+        "h": 34
+      },
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./characters/yuelongyun/parts/mouth_cavity.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "mouth_tongue",
+      "name": "Tongue",
+      "nameZh": "舌头",
+      "group": "face",
+      "zIndex": 35,
+      "pivot": [
+        432.0,
+        251.14
+      ],
+      "bounds": {
+        "x": 413,
+        "y": 240,
+        "w": 38,
+        "h": 26
+      },
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/yuelongyun/parts/mouth_tongue.png",
+      "visible": true,
+      "opacity": 1.0,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_teeth",
+      "name": "Upper Teeth",
+      "nameZh": "上排牙齿",
+      "group": "face",
+      "zIndex": 36,
+      "pivot": [
+        432.0,
+        245.38
+      ],
+      "bounds": {
+        "x": 417,
+        "y": 233,
+        "w": 30,
+        "h": 17
+      },
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/yuelongyun/parts/mouth_teeth.png",
+      "visible": true,
+      "opacity": 1.0,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_lip_open",
+      "name": "Open Mouth Outline",
+      "nameZh": "张口唇线",
+      "group": "face",
+      "zIndex": 37,
+      "pivot": [
+        432.0,
+        248.83
+      ],
+      "bounds": {
+        "x": 411,
+        "y": 233,
+        "w": 42,
+        "h": 33
+      },
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./characters/yuelongyun/parts/mouth_lip_open.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "mouth_pout",
+      "name": "Pout O/U Mouth",
+      "nameZh": "嘟嘴 O/U 嘴型",
+      "group": "face",
+      "zIndex": 38,
+      "pivot": [
+        432.0,
+        248.83
+      ],
+      "bounds": {
+        "x": 414,
+        "y": 230,
+        "w": 37,
+        "h": 37
+      },
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/yuelongyun/parts/mouth_pout.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "mouth_closed",
+      "name": "Closed Smile Mouth",
+      "nameZh": "闭口微笑唇线",
+      "group": "face",
+      "zIndex": 39,
+      "pivot": [
+        432.0,
+        247.68
+      ],
+      "bounds": {
+        "x": 411,
+        "y": 238,
+        "w": 42,
+        "h": 20
+      },
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/yuelongyun/parts/mouth_closed.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "brow_R",
+      "name": "Right Brow",
+      "nameZh": "右眉（透眉）",
+      "group": "face",
+      "zIndex": 40,
+      "pivot": [
+        397.44,
+        172.8
+      ],
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 9,
+        "h": 9
+      },
+      "meshCols": 8,
+      "meshRows": 2,
+      "src": "./characters/yuelongyun/parts/brow_R.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "brow_L",
+      "name": "Left Brow",
+      "nameZh": "左眉（透眉）",
+      "group": "face",
+      "zIndex": 41,
+      "pivot": [
+        466.56,
+        172.8
+      ],
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "w": 9,
+        "h": 9
+      },
+      "meshCols": 8,
+      "meshRows": 2,
+      "src": "./characters/yuelongyun/parts/brow_L.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "hair_side_R",
+      "name": "Right Side Locks",
+      "nameZh": "右侧发（二段物理）",
+      "group": "hair",
+      "zIndex": 42,
+      "pivot": [
+        362.88,
+        161.28
+      ],
+      "bounds": {
+        "x": 248,
+        "y": 119,
+        "w": 152,
+        "h": 365
+      },
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/yuelongyun/parts/hair_side_R.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "hair_side_L",
+      "name": "Left Side Locks",
+      "nameZh": "左侧发（二段物理）",
+      "group": "hair",
+      "zIndex": 43,
+      "pivot": [
+        501.12,
+        161.28
+      ],
+      "bounds": {
+        "x": 463,
+        "y": 119,
+        "w": 152,
+        "h": 365
+      },
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/yuelongyun/parts/hair_side_L.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "hair_bangs",
+      "name": "Front Bangs & Hairpins",
+      "nameZh": "前刘海与双红新月发夹",
+      "group": "hair",
+      "zIndex": 44,
+      "pivot": [
+        432.0,
+        115.2
+      ],
+      "bounds": {
+        "x": 334,
+        "y": 70,
+        "w": 201,
+        "h": 239
+      },
+      "meshCols": 14,
+      "meshRows": 12,
+      "src": "./characters/yuelongyun/parts/hair_bangs.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "ahoge",
+      "name": "Curved Ahoge",
+      "nameZh": "招牌左弯呆毛（高弹物理）",
+      "group": "hair",
+      "zIndex": 45,
+      "pivot": [
+        427.68,
+        86.4
+      ],
+      "bounds": {
+        "x": 363,
+        "y": 44,
+        "w": 91,
+        "h": 54
+      },
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/yuelongyun/parts/ahoge.png",
+      "visible": true,
+      "opacity": 1.0
+    }
+  ]
+}
