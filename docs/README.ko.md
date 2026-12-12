@@ -7,7 +7,7 @@
   <strong>한국어</strong>
 </p>
 
-# LangCore Live2D Studio
+# EYB Live2D Studio
 
 설정화 한 장을 47개 레이어로 나눴습니다. 카메라를 켜고 고개를 돌리거나 눈을 깜빡이면 어핵짱이 따라 움직여요.
 
