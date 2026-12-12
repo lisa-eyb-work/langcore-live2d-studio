@@ -11,6 +11,7 @@ import {
   sampleSemanticStateMotion,
 } from './agentTimeline.ts';
 import type { ParamId, ParamValues } from '../types/live2d.ts';
+import { isAgentDriverBridgeAvailable } from '../bridge/bridgeRuntime.ts';
 import type {
   AgentClientCapabilities,
   AgentClientRole,
@@ -227,7 +228,7 @@ export class AgentDriverEngine {
 
   public connect(explicitWsUrl?: string): void {
     if (this.disposed) return;
-    if (!explicitWsUrl && !import.meta.env?.DEV) return;
+    if (!explicitWsUrl && !isAgentDriverBridgeAvailable()) return;
     if (this.ws && (this.ws.readyState === WebSocket.OPEN || this.ws.readyState === WebSocket.CONNECTING)) {
       return;
     }

@@ -288,6 +288,15 @@ Build a 100% self-contained static bundle (`base: './'`, zero external CDN depen
 npm run build
 ```
 
+Run the built studio from a plain Node server, with the desktop-pet, agent-driver, presence and iPhone face-tracking bridges all live and no dev tooling in the loop:
+
+```bash
+npm run start          # serves dist/ on http://127.0.0.1:4173
+npm run start:build    # build first, then serve
+```
+
+The server keeps every local bridge behind a per-run session token (`LANG_CORE_TOKEN`), sends WebSocket heartbeats and reaps dead sockets, and the page reconnects on its own if the connection drops. See [`docs/PRODUCTION-SERVER-AR.md`](docs/PRODUCTION-SERVER-AR.md) for ports, LAN access and troubleshooting.
+
 Deploy directly to Cloudflare Workers Static Assets:
 
 ```bash
