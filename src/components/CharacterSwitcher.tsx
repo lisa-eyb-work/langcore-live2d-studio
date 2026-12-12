@@ -65,6 +65,25 @@ export const CharacterSwitcher: React.FC<CharacterSwitcherProps> = React.memo(
                 boxShadow: active ? 'var(--hig-shadow-sm)' : 'none',
               }}
             >
+              {pack.avatar.candidates[0] && (
+                <img
+                  src={pack.avatar.candidates[0]}
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                  className="rounded-full object-contain shrink-0"
+                  style={{
+                    width: pack.avatar.badgeStyle === 'icon' ? 18 : 16,
+                    height: pack.avatar.badgeStyle === 'icon' ? 18 : 16,
+                    border: `1px solid ${pack.accent}55`,
+                    background: 'var(--md-sys-color-surface-container-high)',
+                  }}
+                  onError={(e) => {
+                    // A missing candidate must never leave a broken-image chip.
+                    e.currentTarget.style.display = 'none';
+                  }}
+                />
+              )}
               <span className="font-semibold">{copy.name}</span>
               {active && loading && (
                 <span

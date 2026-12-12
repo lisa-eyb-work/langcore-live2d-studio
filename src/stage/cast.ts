@@ -1,4 +1,10 @@
 import { findCharacterPack } from '../characters/registry';
+import {
+  CAST_STORAGE_KEY,
+  castStorageKey,
+  readScoped,
+  writeScoped,
+} from '../state/scopedStorage.ts';
 import type { CharacterId } from '../characters/types';
 import type { ParamId, ParamValues, RenderOptions } from '../types/live2d';
 
@@ -204,7 +210,12 @@ export function applyLookShift(params: ParamValues, shift: number): void {
 // "_" is the main character; flags: l = linked, m = mirror, f = front.
 // ---------------------------------------------------------------------------
 
-const CAST_STORAGE_KEY = 'live2d-studio-stage-cast';
+/**
+ * The stage arrangement is stored per main character: the main actor's
+ * offset/scale and the guests belong to the character you arranged them for.
+ * The `cast=` URL keeps its format, so share links and OBS sources still work.
+ */
+export { CAST_STORAGE_KEY, castStorageKey } from '../state/scopedStorage.ts';
 
 function encodeLayout(id: string, a: StageActorLayout, front: boolean): string {
   const flags = `${a.linked ? 'l' : ''}${a.mirror ? 'm' : ''}${front ? 'f' : ''}`;
@@ -261,17 +272,25 @@ export function decodeCast(raw: string | null | undefined): StageCast | null {
   return cast;
 }
 
-export function loadStoredCast(): StageCast | null {
+export function loadStoredCast(characterId?: string): StageCast | null {
   try {
+    if (characterId) {
+      const scoped = readScoped(window.localStorage, CAST_STORAGE_KEY, characterId);
+      if (scoped !== null) return decodeCast(scoped);
+    }
     return decodeCast(window.localStorage.getItem(CAST_STORAGE_KEY));
   } catch {
     return null;
   }
 }
 
-export function storeCast(cast: StageCast): void {
+export function storeCast(cast: StageCast, characterId?: string): void {
   try {
-    if (cast.guests.length === 0) window.localStorage.removeItem(CAST_STORAGE_KEY);
+    if (cast.guests.length === 0) {
+      window.localStorage.removeItem(characterId ? castStorageKey(characterId) : CAST_STORAGE_KEY);
+      return;
+    }
+    if (characterId) writeScoped(window.localStorage, CAST_STORAGE_KEY, characterId, encodeCast(cast));
     else window.localStorage.setItem(CAST_STORAGE_KEY, encodeCast(cast));
   } catch {
     // ignore storage errors

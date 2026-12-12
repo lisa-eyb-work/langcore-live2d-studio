@@ -136,6 +136,8 @@ import { ACCESSORY_COPY } from './accessories/accessoryI18n';
 import {
   MAX_WORN_ACCESSORIES,
   WORN_STORAGE_KEY,
+  readWornForCharacter,
+  writeWornForCharacter,
   accessoryPartGeometry,
   accessoryPartId,
   augmentRigManifest,
@@ -220,6 +222,15 @@ const TRACKING_SOURCE_STORAGE_KEY = 'live2d-studio-tracking-source';
 const MIC_DEVICE_STORAGE_KEY = 'live2d-studio-mic-device';
 const MOUTH_LANGUAGE_STORAGE_KEY = 'live2d-studio-mouth-language';
 const MIC_CALIBRATION_STORAGE_KEY = 'live2d-studio-mic-calibration';
+const CHARACTER_STORAGE_KEY = 'live2d-studio-character';
+
+function readSavedCharacterId(): string | null {
+  try {
+    return window.localStorage.getItem(CHARACTER_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
 const MIC_CALIBRATION_MS = 7000;
 
 type MouthLanguage = 'auto' | 'ar' | 'aiueo';
@@ -465,9 +476,9 @@ function parseInitialQuery() {
   };
 }
 
-function loadStoredWornAccessories(): WornAccessory[] {
+function loadStoredWornAccessories(characterId: string): WornAccessory[] {
   try {
-    return parseWorn(window.localStorage.getItem(WORN_STORAGE_KEY));
+    return parseWorn(readWornForCharacter(characterId));
   } catch {
     return [];
   }
@@ -513,9 +524,14 @@ export function App() {
   musicChoiceRef.current = musicChoice;
 
   // Session state machine: targetCharacterId is the requested pack; shownCharacterId tracks loaded rig
-  const [targetCharacterId, setTargetCharacterId] = useState<CharacterId>(
-    initialQueryRef.current.charId
-  );
+  const [targetCharacterId, setTargetCharacterId] = useState<CharacterId>(() => {
+    const query = initialQueryRef.current;
+    // A ?char= link always wins, so copied OBS sources and share links stay exact.
+    if (query.rawCharParam) return query.charId;
+    const saved = readSavedCharacterId();
+    return (saved && findCharacterPack(saved)?.id) || query.charId;
+  });
+  const initialCharacterIdRef = useRef(targetCharacterId);
   const [shownCharacterId, setShownCharacterId] = useState<CharacterId | null>(null);
   const [contextRestoreTick, setContextRestoreTick] = useState(0);
 
@@ -645,7 +661,7 @@ export function App() {
   const [stageCast, setStageCast] = useState<StageCast>(
     () =>
       initialQueryRef.current.cast ??
-      (initialQueryRef.current.obsMode ? null : loadStoredCast()) ??
+      (initialQueryRef.current.obsMode ? null : loadStoredCast(initialCharacterIdRef.current)) ??
       createSoloCast()
   );
   const stageCastRef = useRef(stageCast);
@@ -661,7 +677,26 @@ export function App() {
       return '';
     }
   });
-  const [wornAccessories, setWornAccessories] = useState<WornAccessory[]>(loadStoredWornAccessories);
+  const [wornAccessories, setWornAccessories] = useState<WornAccessory[]>(() =>
+    loadStoredWornAccessories(initialCharacterIdRef.current)
+  );
+  // Which character the current worn list belongs to (accessories are per character).
+  const wornOwnerRef = useRef<CharacterId>(initialCharacterIdRef.current);
+
+  // Remember the chosen character and keep ?char= in the address bar in sync,
+  // so a reload, a copied link and an OBS source all resolve to the same model.
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(CHARACTER_STORAGE_KEY, targetCharacterId);
+    } catch {
+      // storage blocked: the choice lasts for this visit only
+    }
+    if (typeof window === 'undefined') return;
+    const url = new URL(window.location.href);
+    if (url.searchParams.get('char') === targetCharacterId) return;
+    url.searchParams.set('char', targetCharacterId);
+    window.history.replaceState(window.history.state, '', url.toString());
+  }, [targetCharacterId]);
   const wornAccessoriesRef = useRef(wornAccessories);
   wornAccessoriesRef.current = wornAccessories;
   const [loadedPackages, setLoadedPackages] = useState<LoadedGitHubPackage[]>([]);
@@ -708,7 +743,7 @@ export function App() {
     panY: 0,
   }));
   useEffect(() => {
-    if (!isObsMode) storeCast(stageCast);
+    if (!isObsMode) storeCast(stageCast, targetCharacterId);
   }, [isObsMode, stageCast]);
   // Phones open on a face close-up; pull back once so a newly formed cast fits the frame.
   const castGuestCount = stageCast.guests.length;
@@ -1333,11 +1368,7 @@ export function App() {
     wornBlobUrlsRef.current = live;
 
     if (!isObsMode) {
-      try {
-        window.localStorage.setItem(WORN_STORAGE_KEY, serializeWorn(wornAccessories));
-      } catch {
-        /* storage blocked: accessories last for this visit only */
-      }
+      writeWornForCharacter(wornOwnerRef.current, serializeWorn(wornAccessories));
     }
   }, [isObsMode, rendererRef, wornAccessories]);
 
@@ -1462,7 +1493,8 @@ export function App() {
   useEffect(() => {
     if (!isObsMode) return;
     const onStorage = (e: StorageEvent) => {
-      if (e.key === WORN_STORAGE_KEY) setWornAccessories(parseWorn(e.newValue));
+      if (e.key === WORN_STORAGE_KEY || e.key === `${WORN_STORAGE_KEY}:${wornOwnerRef.current}`)
+        setWornAccessories(parseWorn(e.newValue));
     };
     window.addEventListener('storage', onStorage);
     return () => window.removeEventListener('storage', onStorage);
@@ -2048,6 +2080,12 @@ export function App() {
   const handleSelectCharacter = useCallback(
     (id: CharacterId) => {
       if (id === targetCharacterId) return;
+      // Worn accessories and the stage arrangement belong to the character you made them for.
+      wornOwnerRef.current = id;
+      setWornAccessories(loadStoredWornAccessories(id));
+      if (!initialQueryRef.current.cast) {
+        setStageCast(loadStoredCast(id) ?? createSoloCast());
+      }
       setTargetCharacterId(id);
       pushSharedControl({ characterId: id });
       const nextCopy = resolvePackCopy(getCharacterPack(id), locale);

@@ -15,9 +15,26 @@ import {
   type AccessoryPlacement,
 } from './accessoryProtocol.ts';
 import { isAllowedRemoteAccessoryUrl } from './githubAccessoryRepo.ts';
+import { WORN_STORAGE_KEY, readScoped, writeScoped } from '../state/scopedStorage.ts';
 
 export const MAX_WORN_ACCESSORIES = 6;
-export const WORN_STORAGE_KEY = 'live2d-studio-worn-accessories';
+export { WORN_STORAGE_KEY, wornStorageKey } from '../state/scopedStorage.ts';
+
+export function readWornForCharacter(characterId: string): string | null {
+  try {
+    return readScoped(window.localStorage, WORN_STORAGE_KEY, characterId);
+  } catch {
+    return null;
+  }
+}
+
+export function writeWornForCharacter(characterId: string, raw: string): void {
+  try {
+    writeScoped(window.localStorage, WORN_STORAGE_KEY, characterId, raw);
+  } catch {
+    // storage blocked: accessories last for this visit only
+  }
+}
 
 export interface WornAccessory {
   /** Unique per worn accessory: the library id, or a short local key for an unpublished draft. */
