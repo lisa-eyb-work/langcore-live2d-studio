@@ -341,6 +341,43 @@ Huge thanks to the community contributors shipping features, fixes, and docs to 
 
 ---
 
+## المشروع الأصلي · Upstream
+
+هذا المستودع **نسخة معدّلة (fork)** من مشروع
+[**Misakago/langcore-live2d-studio**](https://github.com/Misakago/langcore-live2d-studio)،
+من تطوير [**@Misakago**](https://github.com/Misakago). المشروع الأصلي وكاتبه هما صاحب الفضل
+في هذا العمل، وكل ما هنا مبني على شغلهم.
+
+This repository is a **modified fork** of
+[**Misakago/langcore-live2d-studio**](https://github.com/Misakago/langcore-live2d-studio),
+written by [**@Misakago**](https://github.com/Misakago). The original project and its author
+are credited first and above everything else here.
+
+---
+
+## الفريق · Team
+
+هذه النسخة تُبنى وتُصان داخل **EYB Tech**.
+
+- **أحمد عبدالله** — [@EYB-Tech](https://github.com/EYB-Tech) — المنتج والتشغيل والبث.
+- **ليزا** — [@lisa-eyb-work](https://github.com/lisa-eyb-work) — التطوير والترجمة والاختبار.
+
+الموقع: [eybtech.com](https://eybtech.com)
+
+This fork is built and maintained at **EYB Tech**.
+
+- **Ahmed Abdullah** — [@EYB-Tech](https://github.com/EYB-Tech) — product, operations and streaming.
+- **Lisa** — [@lisa-eyb-work](https://github.com/lisa-eyb-work) — development, translation and testing.
+
+Website: [eybtech.com](https://eybtech.com)
+
+The EYB Tech name and logo are trademarks of EYB Tech and are not covered by this
+project's AGPL-3.0 licence (see [`public/brand/README.md`](./public/brand/README.md)).
+The upstream attribution and licence notices below stay exactly as they are; this
+credit is in addition to them, never instead of them.
+
+---
+
 ## About this fork
 
 This repository is a **modified fork** of

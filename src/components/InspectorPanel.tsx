@@ -23,6 +23,7 @@ import { HeadDirectionPad } from './HeadDirectionPad';
 import type { HeadAngles } from './headDirections';
 import { useI18n } from '../i18n/translations';
 import { Head9AxisToggle, LayerEditor, PhysicsEditor } from './StudioEditors';
+import { EybCredit } from './EybCredit';
 import { SpeechPanel, useSpeechDict } from './SpeechPanel';
 import { useStudioExtras } from './studioI18nExtras';
 import { filterParamDefinitionsForCapabilities } from './studioPanelModel';
@@ -317,6 +318,13 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = React.memo(
             )}
 
             {tab === 'speech' && <SpeechPanel />}
+          </div>
+
+          <div
+            className="px-3 py-1.5 border-t flex items-center justify-center shrink-0"
+            style={{ borderColor: 'var(--hig-separator)' }}
+          >
+            <EybCredit compact />
           </div>
         </aside>
 

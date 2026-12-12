@@ -82,6 +82,8 @@ import {
 } from './engine/cursorGaze';
 import { AudioLipSyncAnalyzer, WebcamFaceTracker, type MicInputDevice } from './engine/faceTracker';
 import type { VoiceCalibration } from './engine/arabicViseme';
+import { frameBudgetMs, parseStreamMode } from './stage/streamMode';
+import { StreamModeDialog } from './components/StreamModeDialog';
 import { DeviceGyroTracker } from './engine/gyroTracker';
 import { IPhoneVtsTracker } from './engine/iphoneTracker';
 import {
@@ -491,7 +493,8 @@ function parseInitialQuery() {
     };
   }
   const sp = new URLSearchParams(window.location.search);
-  const obsMode = sp.get('obs') === '1' || sp.get('obs') === 'true';
+  const obsMode =
+    sp.get('obs') === '1' || sp.get('obs') === 'true' || sp.get('stream') === '1' || sp.get('stream') === 'true';
   const obsLockView = resolveObsViewLock(window.location.search);
   const holoCard =
     !obsMode && (sp.get('card') === '1' || sp.get('card') === 'true' || sp.get('holo') === '1');
@@ -573,6 +576,10 @@ export function App() {
   const [sourceOpen, setSourceOpen] = useState(() =>
     Boolean(import.meta.env.VITE_SOURCE_ZIP) && new URLSearchParams(window.location.search).get('download') === 'source'
   );
+  const streamConfig = useLazyRef(() => parseStreamMode(window.location.search)).current;
+  const isStreamMode = streamConfig.enabled;
+  const streamFrameBudget = useRef(frameBudgetMs(streamConfig.fps));
+  const [streamDialogOpen, setStreamDialogOpen] = useState(false);
   const [groupOpen, setGroupOpen] = useState(false);
   const handleOpenGroup = useCallback(() => setGroupOpen(true), []);
   const [toolsOpen, setToolsOpen] = useState(false);
@@ -2170,7 +2177,11 @@ export function App() {
     let lastDetectedState = false;
     let hadLiveTelemetry = false;
 
+    let lastRenderedAt = 0;
     const stepFrame = (now: number, isBackgroundTick = false) => {
+      // Stream mode holds a steady frame rate so OBS never sees a jittery source.
+      if (streamFrameBudget.current > 0 && now - lastRenderedAt < streamFrameBudget.current) return;
+      lastRenderedAt = now;
       const dt = Math.max(0, Math.min((now - lastTime) / 1000, 0.05));
       lastTime = Math.max(lastTime, now);
 
@@ -5518,6 +5529,7 @@ export function App() {
             onUploadMusic={handlePickMusic}
             onSnapshot={handleSnapshot}
             onCopyShareUrl={handleCopyShareUrl}
+            onOpenStreamDialog={() => setStreamDialogOpen(true)}
             holoCardOpen={holoCardOpen}
             onToggleHoloCard={handleToggleHoloCard}
             sarCardOpen={sarCardOpen}
@@ -5709,7 +5721,16 @@ export function App() {
         data-mobile-sheet={isMobile && !chromeHidden && (mobileSheet || castPanelOpen || accessoryPanelOpen) ? true : undefined}
         ref={stageRef}
         className={`${safariBleed.active ? 'absolute inset-0' : 'fixed inset-0'} z-0 flex items-center justify-center touch-none cursor-grab active:cursor-grabbing ${stageBgClass}`}
-        style={stageBgStyle}
+        style={
+          isStreamMode
+            ? {
+                ...stageBgStyle,
+                width: streamConfig.width,
+                height: streamConfig.height,
+                margin: 'auto',
+              }
+            : stageBgStyle
+        }
         onMouseDown={handleStageMouseDown}
         onMouseMove={handleStageMouseMove}
         onMouseUp={handleStageMouseUp}
@@ -6537,6 +6558,14 @@ export function App() {
 
       {/* Keyboard Shortcuts Reference Modal (?) */}
       {!isObsMode && <ShortcutHelpModal open={shortcutsOpen} onClose={handleCloseShortcuts} />}
+
+      {streamDialogOpen && (
+        <StreamModeDialog
+          open={streamDialogOpen}
+          onClose={() => setStreamDialogOpen(false)}
+          onToast={showToast}
+        />
+      )}
       {!isObsMode && <CubismExportDialog result={cubismExportResult} onClose={handleCloseCubismExport} />}
       {!isObsMode && (
         <PrivacyConfirmDialog

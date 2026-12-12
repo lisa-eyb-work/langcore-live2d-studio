@@ -14,6 +14,7 @@ import {
   SlidersHorizontal,
   Sparkles,
   Users,
+  MonitorPlay,
   Ribbon,
   Video,
   WandSparkles,
@@ -58,6 +59,7 @@ interface TopToolbarProps {
   onUploadMusic: () => void;
   onSnapshot: () => void;
   onCopyShareUrl: () => void;
+  onOpenStreamDialog: () => void;
   holoCardOpen?: boolean;
   onToggleHoloCard?: () => void;
   /** LangCore SAR 3D card overlay (src/sarCard). */
@@ -200,6 +202,7 @@ export const TopToolbar: React.FC<TopToolbarProps> = React.memo(
     onUploadMusic,
     onSnapshot,
     onCopyShareUrl,
+    onOpenStreamDialog,
     holoCardOpen = false,
     onToggleHoloCard,
     sarCardOpen = false,
@@ -355,6 +358,36 @@ export const TopToolbar: React.FC<TopToolbarProps> = React.memo(
             items={musicItems}
           />
 
+          <button
+            type="button"
+            onClick={onCopyShareUrl}
+            className="md3-interactive flex items-center gap-1.5 h-8.5 px-3 rounded-full text-[12px] font-medium cursor-pointer"
+            style={{
+              background: 'var(--md-sys-color-surface-container)',
+              color: 'var(--md-sys-color-on-surface-variant)',
+              border: '1px solid var(--md-sys-color-outline-variant)',
+            }}
+            title={t.shareLink}
+            aria-label={t.shareLink}
+          >
+            <Link2 className="w-3.5 h-3.5" />
+            <span className="hidden min-[1440px]:inline">{t.shareLink}</span>
+          </button>
+          <button
+            type="button"
+            onClick={onOpenStreamDialog}
+            className="md3-interactive flex items-center gap-1.5 h-8.5 px-3 rounded-full text-[12px] font-medium cursor-pointer whitespace-nowrap"
+            style={{
+              background: 'var(--md-sys-color-surface-container)',
+              color: 'var(--md-sys-color-on-surface-variant)',
+              border: '1px solid var(--md-sys-color-outline-variant)',
+            }}
+            title={t.streamMode}
+            aria-label={t.streamMode}
+          >
+            <MonitorPlay className="w-3.5 h-3.5" />
+            <span className="hidden min-[1440px]:inline">{t.streamMode}</span>
+          </button>
           {onToggleHoloCard && (
             <button
               type="button"
