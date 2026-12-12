@@ -1,0 +1,1242 @@
+{
+  "schema": 2,
+  "modelName": "克劳德 Claude-chan · 维多利亚学者 Live2D (2K HD)",
+  "version": "2.0.0",
+  "canvasWidth": 1752,
+  "canvasHeight": 2336,
+  "headPivot": [
+    876.0,
+    385.44
+  ],
+  "neckPivot": [
+    876.0,
+    415.81
+  ],
+  "bodyPivot": [
+    876.0,
+    2055.68
+  ],
+  "eyeLCenter": [
+    925.06,
+    301.58
+  ],
+  "eyeRCenter": [
+    826.59,
+    302.75
+  ],
+  "mouthCenter": [
+    875.65,
+    370.02
+  ],
+  "bust": false,
+  "parts": [
+    {
+      "id": "back_hair",
+      "name": "Back Hair",
+      "nameZh": "后发长发",
+      "group": "hair",
+      "zIndex": 10,
+      "pivot": [
+        876.0,
+        186.88
+      ],
+      "bounds": {
+        "x": 321,
+        "y": 97,
+        "w": 1087,
+        "h": 1218
+      },
+      "meshCols": 18,
+      "meshRows": 22,
+      "src": "./characters/claude-liuzi/parts/back_hair.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "neck_base",
+      "name": "Neck",
+      "nameZh": "颈部",
+      "group": "body",
+      "zIndex": 12,
+      "pivot": [
+        876.0,
+        415.81
+      ],
+      "bounds": {
+        "x": 789,
+        "y": 366,
+        "w": 173,
+        "h": 157
+      },
+      "meshCols": 10,
+      "meshRows": 16,
+      "src": "./characters/claude-liuzi/parts/neck_base.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "neck_shadow",
+      "name": "Neck Shadow",
+      "nameZh": "颈部下颌阴影",
+      "group": "body",
+      "zIndex": 13,
+      "pivot": [
+        876.0,
+        415.81
+      ],
+      "bounds": {
+        "x": 835,
+        "y": 383,
+        "w": 82,
+        "h": 56
+      },
+      "meshCols": 10,
+      "meshRows": 12,
+      "src": "./characters/claude-liuzi/parts/neck_shadow.png",
+      "visible": true,
+      "opacity": 1.0,
+      "clipBy": "neck_base"
+    },
+    {
+      "id": "body_inner",
+      "name": "Body & Boots",
+      "nameZh": "躯干与短靴",
+      "group": "body",
+      "zIndex": 14,
+      "pivot": [
+        876.0,
+        1261.44
+      ],
+      "bounds": {
+        "x": 716,
+        "y": 397,
+        "w": 320,
+        "h": 1904
+      },
+      "meshCols": 16,
+      "meshRows": 20,
+      "src": "./characters/claude-liuzi/parts/body_inner.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "skirt_pleated",
+      "name": "Cream Inner Skirt",
+      "nameZh": "奶油白刺绣内裙",
+      "group": "body",
+      "zIndex": 16,
+      "pivot": [
+        876.0,
+        981.12
+      ],
+      "bounds": {
+        "x": 264,
+        "y": 821,
+        "w": 1488,
+        "h": 1515
+      },
+      "meshCols": 18,
+      "meshRows": 20,
+      "src": "./characters/claude-liuzi/parts/skirt_pleated.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "coattail_back_R",
+      "name": "Black Skirt Panel R",
+      "nameZh": "右侧黑金星芒裙层",
+      "group": "body",
+      "zIndex": 17,
+      "pivot": [
+        770.88,
+        957.76
+      ],
+      "bounds": {
+        "x": 291,
+        "y": 862,
+        "w": 516,
+        "h": 1120
+      },
+      "meshCols": 12,
+      "meshRows": 18,
+      "src": "./characters/claude-liuzi/parts/coattail_back_R.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "coattail_back_L",
+      "name": "Black Skirt Panel L",
+      "nameZh": "左侧黑金星芒裙层",
+      "group": "body",
+      "zIndex": 18,
+      "pivot": [
+        981.12,
+        957.76
+      ],
+      "bounds": {
+        "x": 945,
+        "y": 862,
+        "w": 517,
+        "h": 1124
+      },
+      "meshCols": 12,
+      "meshRows": 18,
+      "src": "./characters/claude-liuzi/parts/coattail_back_L.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "coattail_outer_L",
+      "name": "Terracotta Skirt Lining",
+      "nameZh": "赤陶橘色内衬层",
+      "group": "body",
+      "zIndex": 19,
+      "pivot": [
+        963.6,
+        957.76
+      ],
+      "bounds": {
+        "x": 917,
+        "y": 859,
+        "w": 545,
+        "h": 1127
+      },
+      "meshCols": 12,
+      "meshRows": 18,
+      "src": "./characters/claude-liuzi/parts/coattail_outer_L.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "coattail_outer_R",
+      "name": "White Overskirt R",
+      "nameZh": "右侧开叉外裙片",
+      "group": "body",
+      "zIndex": 20,
+      "pivot": [
+        788.4,
+        957.76
+      ],
+      "bounds": {
+        "x": 274,
+        "y": 851,
+        "w": 608,
+        "h": 879
+      },
+      "meshCols": 12,
+      "meshRows": 18,
+      "src": "./characters/claude-liuzi/parts/coattail_outer_R.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "coattail_L",
+      "name": "White Overskirt L",
+      "nameZh": "左侧开叉外裙片",
+      "group": "body",
+      "zIndex": 21,
+      "pivot": [
+        963.6,
+        957.76
+      ],
+      "bounds": {
+        "x": 870,
+        "y": 850,
+        "w": 608,
+        "h": 879
+      },
+      "meshCols": 12,
+      "meshRows": 18,
+      "src": "./characters/claude-liuzi/parts/coattail_L.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "arm_R",
+      "name": "Right Arm",
+      "nameZh": "右臂与绑带袖",
+      "group": "body",
+      "zIndex": 23,
+      "pivot": [
+        709.56,
+        572.32
+      ],
+      "bounds": {
+        "x": 443,
+        "y": 462,
+        "w": 335,
+        "h": 809
+      },
+      "meshCols": 12,
+      "meshRows": 18,
+      "src": "./characters/claude-liuzi/parts/arm_R.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "arm_L",
+      "name": "Left Arm",
+      "nameZh": "左臂与绑带袖",
+      "group": "body",
+      "zIndex": 24,
+      "pivot": [
+        1042.44,
+        572.32
+      ],
+      "bounds": {
+        "x": 977,
+        "y": 464,
+        "w": 332,
+        "h": 807
+      },
+      "meshCols": 12,
+      "meshRows": 18,
+      "src": "./characters/claude-liuzi/parts/arm_L.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "jacket_torso",
+      "name": "Capelet & Corset",
+      "nameZh": "星芒披肩与腰封",
+      "group": "body",
+      "zIndex": 26,
+      "pivot": [
+        876.0,
+        700.8
+      ],
+      "bounds": {
+        "x": 596,
+        "y": 432,
+        "w": 560,
+        "h": 530
+      },
+      "meshCols": 16,
+      "meshRows": 18,
+      "src": "./characters/claude-liuzi/parts/jacket_torso.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "chest_bow",
+      "name": "Starburst Tie & Jabot",
+      "nameZh": "星芒领结与荷叶襟",
+      "group": "accessory",
+      "zIndex": 28,
+      "pivot": [
+        876.0,
+        513.92
+      ],
+      "bounds": {
+        "x": 808,
+        "y": 434,
+        "w": 136,
+        "h": 329
+      },
+      "meshCols": 10,
+      "meshRows": 12,
+      "src": "./characters/claude-liuzi/parts/chest_bow.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "waist_ribbon",
+      "name": "Terracotta Waist Sash",
+      "nameZh": "前中橘黑流苏飘带",
+      "group": "accessory",
+      "zIndex": 30,
+      "pivot": [
+        946.08,
+        911.04
+      ],
+      "bounds": {
+        "x": 902,
+        "y": 838,
+        "w": 165,
+        "h": 666
+      },
+      "meshCols": 10,
+      "meshRows": 18,
+      "src": "./characters/claude-liuzi/parts/waist_ribbon.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "pendant_R",
+      "name": "Skirt Tassel Bow R",
+      "nameZh": "右侧裙摆星芒蝴蝶结",
+      "group": "accessory",
+      "zIndex": 31,
+      "pivot": [
+        618.46,
+        1289.47
+      ],
+      "bounds": {
+        "x": 500,
+        "y": 899,
+        "w": 275,
+        "h": 813
+      },
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/claude-liuzi/parts/pendant_R.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "pendant_L",
+      "name": "Skirt Tassel Bow L",
+      "nameZh": "左侧裙摆星芒蝴蝶结",
+      "group": "accessory",
+      "zIndex": 32,
+      "pivot": [
+        1082.74,
+        1312.83
+      ],
+      "bounds": {
+        "x": 977,
+        "y": 868,
+        "w": 277,
+        "h": 666
+      },
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/claude-liuzi/parts/pendant_L.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "hair_side_R_back",
+      "name": "Long Side Lock R Lower",
+      "nameZh": "右侧超长鬓角下段",
+      "group": "hair",
+      "zIndex": 36,
+      "pivot": [
+        762.12,
+        175.2
+      ],
+      "bounds": {
+        "x": 673,
+        "y": 342,
+        "w": 140,
+        "h": 614
+      },
+      "meshCols": 10,
+      "meshRows": 24,
+      "src": "./characters/claude-liuzi/parts/hair_side_R_back.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "hair_side_L_back",
+      "name": "Long Side Lock L Lower",
+      "nameZh": "左侧超长鬓角下段",
+      "group": "hair",
+      "zIndex": 37,
+      "pivot": [
+        989.88,
+        175.2
+      ],
+      "bounds": {
+        "x": 905,
+        "y": 312,
+        "w": 179,
+        "h": 650
+      },
+      "meshCols": 10,
+      "meshRows": 24,
+      "src": "./characters/claude-liuzi/parts/hair_side_L_back.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "ear_R",
+      "name": "Right Ear",
+      "nameZh": "右耳",
+      "group": "head",
+      "zIndex": 42,
+      "pivot": [
+        789.98,
+        338.02
+      ],
+      "bounds": {
+        "x": 768.21,
+        "y": 289.8,
+        "w": 43.63,
+        "h": 63.88
+      },
+      "meshCols": 8,
+      "meshRows": 8,
+      "src": "./characters/claude-liuzi/parts/ear_R.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "ear_L",
+      "name": "Left Ear",
+      "nameZh": "左耳",
+      "group": "head",
+      "zIndex": 43,
+      "pivot": [
+        960.97,
+        338.02
+      ],
+      "bounds": {
+        "x": 941.87,
+        "y": 287.52,
+        "w": 45.91,
+        "h": 67.01
+      },
+      "meshCols": 8,
+      "meshRows": 8,
+      "src": "./characters/claude-liuzi/parts/ear_L.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "face_base",
+      "name": "Face Base",
+      "nameZh": "脸部皮肤底模",
+      "group": "face",
+      "zIndex": 50,
+      "pivot": [
+        876.0,
+        308.35
+      ],
+      "bounds": {
+        "x": 775.91,
+        "y": 160.34,
+        "w": 198.47,
+        "h": 254.07
+      },
+      "meshCols": 16,
+      "meshRows": 16,
+      "src": "./characters/claude-liuzi/parts/face_base.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "nose",
+      "name": "Nose",
+      "nameZh": "鼻线与高光",
+      "group": "face",
+      "zIndex": 51,
+      "pivot": [
+        876.0,
+        320.03
+      ],
+      "bounds": {
+        "x": 870.3,
+        "y": 322.02,
+        "w": 17.68,
+        "h": 27.38
+      },
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/claude-liuzi/parts/nose.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "eye_R_sclera",
+      "name": "Right Sclera",
+      "nameZh": "右眼白蒙版",
+      "group": "face",
+      "zIndex": 54,
+      "pivot": [
+        826.59,
+        306.95
+      ],
+      "bounds": {
+        "x": 796.44,
+        "y": 281.53,
+        "w": 60.45,
+        "h": 42.49
+      },
+      "meshCols": 12,
+      "meshRows": 10,
+      "src": "./characters/claude-liuzi/parts/eye_R_sclera.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "eye_R_iris",
+      "name": "Right Iris",
+      "nameZh": "右眼琥珀虹膜",
+      "group": "face",
+      "zIndex": 55,
+      "pivot": [
+        826.59,
+        306.95
+      ],
+      "bounds": {
+        "x": 796.44,
+        "y": 281.53,
+        "w": 60.45,
+        "h": 42.49
+      },
+      "meshCols": 10,
+      "meshRows": 10,
+      "src": "./characters/claude-liuzi/parts/eye_R_iris.png",
+      "visible": true,
+      "opacity": 1.0,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_highlight_main",
+      "name": "Right Main Highlight",
+      "nameZh": "右眼主高光",
+      "group": "face",
+      "zIndex": 56,
+      "pivot": [
+        826.59,
+        306.95
+      ],
+      "bounds": {
+        "x": 796.44,
+        "y": 281.53,
+        "w": 60.45,
+        "h": 42.49
+      },
+      "meshCols": 8,
+      "meshRows": 8,
+      "src": "./characters/claude-liuzi/parts/eye_R_highlight_main.png",
+      "visible": true,
+      "opacity": 1.0,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_highlight_sub",
+      "name": "Right Sub Highlight",
+      "nameZh": "右眼次高光",
+      "group": "face",
+      "zIndex": 57,
+      "pivot": [
+        826.59,
+        306.95
+      ],
+      "bounds": {
+        "x": 796.44,
+        "y": 281.53,
+        "w": 60.45,
+        "h": 42.49
+      },
+      "meshCols": 8,
+      "meshRows": 8,
+      "src": "./characters/claude-liuzi/parts/eye_R_highlight_sub.png",
+      "visible": true,
+      "opacity": 1.0,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_lashes_lower",
+      "name": "Right Lower Lashes",
+      "nameZh": "右眼下睫毛",
+      "group": "face",
+      "zIndex": 58,
+      "pivot": [
+        826.59,
+        306.95
+      ],
+      "bounds": {
+        "x": 802.14,
+        "y": 303.77,
+        "w": 44.48,
+        "h": 17.68
+      },
+      "meshCols": 10,
+      "meshRows": 6,
+      "src": "./characters/claude-liuzi/parts/eye_R_lashes_lower.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "eye_R_lashes_upper",
+      "name": "Right Upper Lashes",
+      "nameZh": "右眼上睫毛与眼影",
+      "group": "face",
+      "zIndex": 59,
+      "pivot": [
+        826.59,
+        306.95
+      ],
+      "bounds": {
+        "x": 782.75,
+        "y": 277.25,
+        "w": 75.85,
+        "h": 36.79
+      },
+      "meshCols": 12,
+      "meshRows": 8,
+      "src": "./characters/claude-liuzi/parts/eye_R_lashes_upper.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "eye_R_crease",
+      "name": "Right Eyelid Crease",
+      "nameZh": "右眼双眼皮",
+      "group": "face",
+      "zIndex": 60,
+      "pivot": [
+        826.59,
+        306.95
+      ],
+      "bounds": {
+        "x": 796.73,
+        "y": 280.1,
+        "w": 61.02,
+        "h": 17.96
+      },
+      "meshCols": 10,
+      "meshRows": 6,
+      "src": "./characters/claude-liuzi/parts/eye_R_crease.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "eye_R_closed",
+      "name": "Right Closed Eye",
+      "nameZh": "右眼优雅闭眼",
+      "group": "face",
+      "zIndex": 61,
+      "pivot": [
+        826.59,
+        306.95
+      ],
+      "bounds": {
+        "x": 785.04,
+        "y": 283.23,
+        "w": 72.71,
+        "h": 39.35
+      },
+      "meshCols": 12,
+      "meshRows": 8,
+      "src": "./characters/claude-liuzi/parts/eye_R_closed.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "eye_L_sclera",
+      "name": "Left Sclera",
+      "nameZh": "左眼白蒙版",
+      "group": "face",
+      "zIndex": 64,
+      "pivot": [
+        925.06,
+        306.25
+      ],
+      "bounds": {
+        "x": 895.96,
+        "y": 280.67,
+        "w": 58.17,
+        "h": 41.63
+      },
+      "meshCols": 12,
+      "meshRows": 10,
+      "src": "./characters/claude-liuzi/parts/eye_L_sclera.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "eye_L_iris",
+      "name": "Left Iris",
+      "nameZh": "左眼琥珀虹膜",
+      "group": "face",
+      "zIndex": 65,
+      "pivot": [
+        925.06,
+        306.25
+      ],
+      "bounds": {
+        "x": 895.96,
+        "y": 280.67,
+        "w": 58.17,
+        "h": 41.63
+      },
+      "meshCols": 10,
+      "meshRows": 10,
+      "src": "./characters/claude-liuzi/parts/eye_L_iris.png",
+      "visible": true,
+      "opacity": 1.0,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_highlight_main",
+      "name": "Left Main Highlight",
+      "nameZh": "左眼主高光",
+      "group": "face",
+      "zIndex": 66,
+      "pivot": [
+        925.06,
+        306.25
+      ],
+      "bounds": {
+        "x": 895.96,
+        "y": 280.67,
+        "w": 58.17,
+        "h": 41.63
+      },
+      "meshCols": 8,
+      "meshRows": 8,
+      "src": "./characters/claude-liuzi/parts/eye_L_highlight_main.png",
+      "visible": true,
+      "opacity": 1.0,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_highlight_sub",
+      "name": "Left Sub Highlight",
+      "nameZh": "左眼次高光",
+      "group": "face",
+      "zIndex": 67,
+      "pivot": [
+        925.06,
+        306.25
+      ],
+      "bounds": {
+        "x": 895.96,
+        "y": 280.67,
+        "w": 58.17,
+        "h": 41.63
+      },
+      "meshCols": 8,
+      "meshRows": 8,
+      "src": "./characters/claude-liuzi/parts/eye_L_highlight_sub.png",
+      "visible": true,
+      "opacity": 1.0,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_lashes_lower",
+      "name": "Left Lower Lashes",
+      "nameZh": "左眼下睫毛",
+      "group": "face",
+      "zIndex": 68,
+      "pivot": [
+        925.06,
+        306.25
+      ],
+      "bounds": {
+        "x": 905.66,
+        "y": 302.63,
+        "w": 43.06,
+        "h": 19.11
+      },
+      "meshCols": 10,
+      "meshRows": 6,
+      "src": "./characters/claude-liuzi/parts/eye_L_lashes_lower.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "eye_L_lashes_upper",
+      "name": "Left Upper Lashes",
+      "nameZh": "左眼上睫毛与眼影",
+      "group": "face",
+      "zIndex": 69,
+      "pivot": [
+        925.06,
+        306.25
+      ],
+      "bounds": {
+        "x": 893.39,
+        "y": 272.4,
+        "w": 75.0,
+        "h": 46.77
+      },
+      "meshCols": 12,
+      "meshRows": 8,
+      "src": "./characters/claude-liuzi/parts/eye_L_lashes_upper.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "eye_L_crease",
+      "name": "Left Eyelid Crease",
+      "nameZh": "左眼双眼皮",
+      "group": "face",
+      "zIndex": 70,
+      "pivot": [
+        925.06,
+        306.25
+      ],
+      "bounds": {
+        "x": 892.25,
+        "y": 278.96,
+        "w": 60.45,
+        "h": 21.39
+      },
+      "meshCols": 10,
+      "meshRows": 6,
+      "src": "./characters/claude-liuzi/parts/eye_L_crease.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "eye_L_closed",
+      "name": "Left Closed Eye",
+      "nameZh": "左眼优雅闭眼",
+      "group": "face",
+      "zIndex": 71,
+      "pivot": [
+        925.06,
+        306.25
+      ],
+      "bounds": {
+        "x": 893.39,
+        "y": 288.65,
+        "w": 73.0,
+        "h": 29.37
+      },
+      "meshCols": 12,
+      "meshRows": 8,
+      "src": "./characters/claude-liuzi/parts/eye_L_closed.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "mouth_closed",
+      "name": "Closed Mouth",
+      "nameZh": "清冷微抿唇线",
+      "group": "face",
+      "zIndex": 73,
+      "pivot": [
+        875.65,
+        370.02
+      ],
+      "bounds": {
+        "x": 859.75,
+        "y": 362.8,
+        "w": 31.65,
+        "h": 14.54
+      },
+      "meshCols": 10,
+      "meshRows": 6,
+      "src": "./characters/claude-liuzi/parts/mouth_closed.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "mouth_cavity",
+      "name": "Mouth Cavity Mask",
+      "nameZh": "口腔内壁蒙版",
+      "group": "face",
+      "zIndex": 74,
+      "pivot": [
+        875.65,
+        370.02
+      ],
+      "bounds": {
+        "x": 852.52,
+        "y": 358.41,
+        "w": 46.1,
+        "h": 23.32
+      },
+      "meshCols": 10,
+      "meshRows": 10,
+      "src": "./characters/claude-liuzi/parts/mouth_cavity.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "mouth_tongue",
+      "name": "Mouth Tongue",
+      "nameZh": "舌头",
+      "group": "face",
+      "zIndex": 75,
+      "pivot": [
+        875.65,
+        370.02
+      ],
+      "bounds": {
+        "x": 852.52,
+        "y": 358.41,
+        "w": 46.1,
+        "h": 23.32
+      },
+      "meshCols": 10,
+      "meshRows": 10,
+      "src": "./characters/claude-liuzi/parts/mouth_tongue.png",
+      "visible": true,
+      "opacity": 1.0,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_teeth",
+      "name": "Upper Teeth",
+      "nameZh": "上排牙齿",
+      "group": "face",
+      "zIndex": 76,
+      "pivot": [
+        875.65,
+        370.02
+      ],
+      "bounds": {
+        "x": 852.52,
+        "y": 358.41,
+        "w": 46.1,
+        "h": 23.32
+      },
+      "meshCols": 10,
+      "meshRows": 10,
+      "src": "./characters/claude-liuzi/parts/mouth_teeth.png",
+      "visible": true,
+      "opacity": 1.0,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_lip_open",
+      "name": "Open Mouth Lips",
+      "nameZh": "微启唇线",
+      "group": "face",
+      "zIndex": 77,
+      "pivot": [
+        875.65,
+        370.02
+      ],
+      "bounds": {
+        "x": 852.52,
+        "y": 358.41,
+        "w": 46.1,
+        "h": 23.32
+      },
+      "meshCols": 10,
+      "meshRows": 10,
+      "src": "./characters/claude-liuzi/parts/mouth_lip_open.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "brow_R",
+      "name": "Right Brow",
+      "nameZh": "右眉",
+      "group": "face",
+      "zIndex": 81,
+      "pivot": [
+        826.59,
+        267.71
+      ],
+      "bounds": {
+        "x": 787.32,
+        "y": 262.42,
+        "w": 70.43,
+        "h": 15.11
+      },
+      "meshCols": 10,
+      "meshRows": 6,
+      "src": "./characters/claude-liuzi/parts/brow_R.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "brow_L",
+      "name": "Left Brow",
+      "nameZh": "左眉",
+      "group": "face",
+      "zIndex": 82,
+      "pivot": [
+        925.06,
+        266.54
+      ],
+      "bounds": {
+        "x": 890.83,
+        "y": 261.85,
+        "w": 72.43,
+        "h": 14.83
+      },
+      "meshCols": 10,
+      "meshRows": 6,
+      "src": "./characters/claude-liuzi/parts/brow_L.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "face_hair_shadow",
+      "name": "Bangs Cast Shadow",
+      "nameZh": "刘海脸部落影",
+      "group": "face",
+      "zIndex": 84,
+      "pivot": [
+        876.0,
+        256.96
+      ],
+      "bounds": {
+        "x": 788.17,
+        "y": 187.43,
+        "w": 170.81,
+        "h": 134.02
+      },
+      "meshCols": 12,
+      "meshRows": 10,
+      "src": "./characters/claude-liuzi/parts/face_hair_shadow.png",
+      "visible": true,
+      "opacity": 1.0,
+      "clipBy": "face_base"
+    },
+    {
+      "id": "hair_side_R",
+      "name": "Side Hair R Upper",
+      "nameZh": "右侧鬓角上段",
+      "group": "hair",
+      "zIndex": 87,
+      "pivot": [
+        762.12,
+        175.2
+      ],
+      "bounds": {
+        "x": 707.19,
+        "y": 99.88,
+        "w": 175.66,
+        "h": 449.41
+      },
+      "meshCols": 12,
+      "meshRows": 16,
+      "src": "./characters/claude-liuzi/parts/hair_side_R.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "hair_side_L",
+      "name": "Side Hair L Upper",
+      "nameZh": "左侧鬓角上段",
+      "group": "hair",
+      "zIndex": 88,
+      "pivot": [
+        989.88,
+        175.2
+      ],
+      "bounds": {
+        "x": 871.72,
+        "y": 100.17,
+        "w": 155.7,
+        "h": 522.98
+      },
+      "meshCols": 12,
+      "meshRows": 16,
+      "src": "./characters/claude-liuzi/parts/hair_side_L.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "earring_L",
+      "name": "Gold Drop Earring L",
+      "nameZh": "左侧细金吊坠耳环",
+      "group": "accessory",
+      "zIndex": 89,
+      "pivot": [
+        960.97,
+        338.02
+      ],
+      "bounds": {
+        "x": 949.0,
+        "y": 333.43,
+        "w": 22.81,
+        "h": 72.14
+      },
+      "meshCols": 8,
+      "meshRows": 10,
+      "src": "./characters/claude-liuzi/parts/earring_L.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "hair_bangs_R",
+      "name": "Front Bangs R",
+      "nameZh": "右侧前发刘海",
+      "group": "hair",
+      "zIndex": 91,
+      "pivot": [
+        832.2,
+        121.47
+      ],
+      "bounds": {
+        "x": 751.39,
+        "y": 114.43,
+        "w": 158.55,
+        "h": 274.89
+      },
+      "meshCols": 12,
+      "meshRows": 14,
+      "src": "./characters/claude-liuzi/parts/hair_bangs_R.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "hair_bangs_L",
+      "name": "Front Bangs L",
+      "nameZh": "左侧前发刘海",
+      "group": "hair",
+      "zIndex": 92,
+      "pivot": [
+        919.8,
+        121.47
+      ],
+      "bounds": {
+        "x": 831.8,
+        "y": 100.17,
+        "w": 173.09,
+        "h": 268.9
+      },
+      "meshCols": 12,
+      "meshRows": 14,
+      "src": "./characters/claude-liuzi/parts/hair_bangs_L.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "hair_bangs_center",
+      "name": "Center Bangs",
+      "nameZh": "中央前发刘海",
+      "group": "hair",
+      "zIndex": 93,
+      "pivot": [
+        876.0,
+        116.8
+      ],
+      "bounds": {
+        "x": 831.8,
+        "y": 139.23,
+        "w": 82.41,
+        "h": 179.08
+      },
+      "meshCols": 12,
+      "meshRows": 14,
+      "src": "./characters/claude-liuzi/parts/hair_bangs_center.png",
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "id": "hat_ribbon",
+      "name": "Starburst Hair Clip",
+      "nameZh": "星芒太阳花发饰",
+      "group": "accessory",
+      "zIndex": 95,
+      "pivot": [
+        984.62,
+        221.92
+      ],
+      "bounds": {
+        "x": 951.57,
+        "y": 158.05,
+        "w": 106.65,
+        "h": 290.29
+      },
+      "meshCols": 12,
+      "meshRows": 14,
+      "src": "./characters/claude-liuzi/parts/hat_ribbon.png",
+      "visible": true,
+      "opacity": 1.0
+    }
+  ],
+  "shadowColor": [
+    0.26,
+    0.17,
+    0.15
+  ],
+  "emissiveColor": [
+    0.92,
+    0.48,
+    0.22
+  ]
+}

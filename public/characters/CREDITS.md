@@ -59,9 +59,28 @@ Every pack below comes from the upstream project
 | Mistral-chan | `ai-mistral` | ZipZipPipe | https://www.pixiv.net/artworks/148186519 | ZipZipPipe open-sharing statement (non-commercial) | [LICENSE.md](./ai-mistral/LICENSE.md) |
 | Seedance-chan | `ai-seed` | ZipZipPipe | https://www.pixiv.net/artworks/148186519 | ZipZipPipe open-sharing statement (non-commercial) | [LICENSE.md](./ai-seed/LICENSE.md) |
 
+## Added from GitHub packages
+
+These three came in later, as standalone GitHub packages rather than from the upstream
+repository, and keep their own source and licence.
+
+| Character | Folder id | Author / credit | Source | Licence | Full text |
+| --- | --- | --- | --- | --- | --- |
+| Claude · liuzi | `claude-liuzi` | liuzi226308-ai (pack). The pack's own licence states the character is a fan re-creation, with rights held by the original artist and the related trademark owners. | [liuzi226308-ai/langcore-live2d-workshop-pack](https://github.com/liuzi226308-ai/langcore-live2d-workshop-pack) `characters/claude` | CC-BY-NC-ND-4.0 | [LICENSE.md](./claude-liuzi/LICENSE.md) |
+| LangCore Octocat | `octocat-langcore` | Misakago (LangCore) | [Misakago/langcore-live2d-package-template](https://github.com/Misakago/langcore-live2d-package-template) `characters/octocat-langcore` | CC-BY-NC-ND-4.0 | [LICENSE.md](./octocat-langcore/LICENSE.md) |
+| Yue Longyun | `yuelongyun` | liuzi226308-ai | [liuzi226308-ai/langcore-live2d-workshop-pack](https://github.com/liuzi226308-ai/langcore-live2d-workshop-pack) `characters/yuelongyun` | CC-BY-NC-ND-4.0 | [LICENSE.md](./yuelongyun/LICENSE.md) |
+
+The `octocat-langcore` source repository ships no separate licence file. Its notice here was
+written from the licence declared in that repository's `langcore.json` and says so in the file.
+
 ## Notes
 
 - `murasame` is marked `disabled` in its upstream `pack.json` (the pack is archived).
   This build's registry does not read that field, so it still appears in the picker.
 - `langcore` and `dafeiyu` were already in this fork; they are refreshed here from
   upstream so all packs share one source of truth.
+- Two different Claude-chan packs ship here. `ai-claude` is ZipZipPipe's 41-layer pack from
+  upstream; `claude-liuzi` is liuzi226308-ai's separate 54-layer split of the same character
+  impression. Same character, two packs, two licences, and neither one replaces the other.
+- `claude-liuzi`, `octocat-langcore` and `yuelongyun` are ordered after the rest in the picker
+  so they are easy to find as the newest additions.
