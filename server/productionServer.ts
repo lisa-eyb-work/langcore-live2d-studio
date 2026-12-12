@@ -36,7 +36,9 @@ import {
 const require = createRequire(import.meta.url);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = path.resolve(__dirname, '..');
-const DIST_ROOT = path.join(PROJECT_ROOT, 'dist');
+const DIST_ROOT = process.env.LANG_CORE_DIST
+  ? path.resolve(process.env.LANG_CORE_DIST)
+  : path.join(PROJECT_ROOT, 'dist');
 const ELECTRON_ENTRY = path.join(PROJECT_ROOT, 'electron', 'pet-main.cjs');
 const VERSION = process.env.npm_package_version ?? '1.0.0';
 
