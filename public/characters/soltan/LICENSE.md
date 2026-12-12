@@ -24,7 +24,8 @@
 ## النطاق
 
 - كود هذا المستودع تحت [GNU AGPL-3.0](../../../LICENSE)، وأصول شخصية LangCore المدمجة وأصول الحزم الأخرى تحت [CC BY-NC-ND 4.0](../../../docs/ASSETS_LICENSE.md) كما هو موضّح فيه. هذا الملف لا يغيّر أيًّا من ذلك ولا يوسّعه.
-- عند إضافة حزمة سلطان إلى الاستوديو، يُضبط الحقل `license` في `src/characters/soltan/pack.json` على `CC-BY-NC-ND-4.0` ليطابق هذا الملف.
+- الملف الوحيد الذي لا يوضع في `public/characters/soltan/` هو ملف تعريف الحزمة `pack.json`: مكانه `src/characters/soltan/pack.json`، لأن `src/characters/registry.ts` يقرأ الحزم بـ `import.meta.glob('./*/pack.json')`، وكذلك حزمة `dafeiyu` نفسها.
+- عند إضافة حزمة سلطان، يُضبط في `pack.json` حقلان: `assetBase` على `./characters/soltan` (جذر `public/`، وهو ما يوجّه الأصول إلى `public/characters/soltan/**`)، و`license` على `CC-BY-NC-ND-4.0` ليطابق هذا الملف.
 
 ---
 
@@ -54,4 +55,5 @@ So that it is not read as more than it is:
 ## Scope
 
 - This repository's code is under [GNU AGPL-3.0](../../../LICENSE). The built-in LangCore character assets and other packs are under [CC BY-NC-ND 4.0](../../../docs/ASSETS_LICENSE.md) as described there. This file changes neither and widens neither.
-- When the Soltan pack is added to the studio, the `license` field in `src/characters/soltan/pack.json` must be set to `CC-BY-NC-ND-4.0` to match this file.
+- The one file that does not live under `public/characters/soltan/` is the pack manifest `pack.json`: it belongs at `src/characters/soltan/pack.json`, because `src/characters/registry.ts` loads packs with `import.meta.glob('./*/pack.json')`, as the `dafeiyu` pack does.
+- When the Soltan pack is added, two fields in that `pack.json` must be set: `assetBase` to `./characters/soltan` (the `public/` root, which is what points the assets at `public/characters/soltan/**`), and `license` to `CC-BY-NC-ND-4.0` to match this file.
