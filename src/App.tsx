@@ -187,9 +187,12 @@ import {
   resolveRepoAccessoryName,
 } from './accessories/githubAccessoryRepo';
 import { ACCESSORY_COPY } from './accessories/accessoryI18n';
+import { CHARACTER_STORAGE_KEY } from './state/scopedStorage';
 import {
   MAX_WORN_ACCESSORIES,
   WORN_STORAGE_KEY,
+  readWornForCharacter,
+  writeWornForCharacter,
   accessoryPartGeometry,
   accessoryPartId,
   augmentRigManifest,
@@ -546,9 +549,17 @@ function parseInitialQuery() {
   };
 }
 
-function loadStoredWornAccessories(): WornAccessory[] {
+function readSavedCharacterId(): string | null {
   try {
-    return parseWorn(window.localStorage.getItem(WORN_STORAGE_KEY));
+    return window.localStorage.getItem(CHARACTER_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function loadStoredWornAccessories(characterId: string): WornAccessory[] {
+  try {
+    return parseWorn(readWornForCharacter(characterId));
   } catch {
     return [];
   }
@@ -593,11 +604,31 @@ export function App() {
   const backgroundLoadRef = useRef(0);
 
   // Session state machine: targetCharacterId is the requested pack; shownCharacterId tracks loaded rig
-  const [targetCharacterId, setTargetCharacterId] = useState<CharacterId>(
-    initialQueryRef.current.charId
-  );
+  const [targetCharacterId, setTargetCharacterId] = useState<CharacterId>(() => {
+    const query = initialQueryRef.current;
+    // A ?char= link always wins, so copied OBS sources and share links stay exact.
+    if (query.rawCharParam) return query.charId;
+    const saved = readSavedCharacterId();
+    return (saved && findCharacterPack(saved)?.id) || query.charId;
+  });
+  const initialCharacterIdRef = useRef<CharacterId>(targetCharacterId);
   const resumeLoadedRig = useRef<CharacterId | null>(null);
   const pendingSwitch = useRef<CharacterId | null>(null);
+
+  // Remember the chosen character and keep ?char= in the address bar in sync,
+  // so a reload, a copied link and an OBS source all resolve to the same model.
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(CHARACTER_STORAGE_KEY, targetCharacterId);
+    } catch {
+      // storage blocked: the choice lasts for this visit only
+    }
+    if (typeof window === 'undefined') return;
+    const url = new URL(window.location.href);
+    if (url.searchParams.get('char') === targetCharacterId) return;
+    url.searchParams.set('char', targetCharacterId);
+    window.history.replaceState(window.history.state, '', url.toString());
+  }, [targetCharacterId]);
   const [shownCharacterId, setShownCharacterId] = useState<CharacterId | null>(null);
   const [contextRestoreTick, setContextRestoreTick] = useState(0);
 
@@ -768,7 +799,11 @@ export function App() {
       return '';
     }
   });
-  const [wornAccessories, setWornAccessories] = useState<WornAccessory[]>(loadStoredWornAccessories);
+  const [wornAccessories, setWornAccessories] = useState<WornAccessory[]>(() =>
+    loadStoredWornAccessories(initialCharacterIdRef.current)
+  );
+  // Which character the current worn list belongs to (accessories are per character).
+  const wornOwnerRef = useRef<CharacterId>(initialCharacterIdRef.current);
   const wornAccessoriesRef = useRef(wornAccessories);
   wornAccessoriesRef.current = wornAccessories;
   const [loadedPackages, setLoadedPackages] = useState<LoadedGitHubPackage[]>([]);
@@ -1808,7 +1843,7 @@ export function App() {
 
     if (!isObsMode) {
       try {
-        window.localStorage.setItem(WORN_STORAGE_KEY, serializeWorn(wornAccessories));
+        writeWornForCharacter(wornOwnerRef.current, serializeWorn(wornAccessories));
       } catch {
         /* storage blocked: accessories last for this visit only */
       }
@@ -2002,7 +2037,7 @@ export function App() {
     if (!isObsMode) return;
     const onStorage = (e: StorageEvent) => {
       if (obsStudioConnectedRef.current) return;
-      if (e.key === WORN_STORAGE_KEY) setWornAccessories(parseWorn(e.newValue));
+      if (e.key === WORN_STORAGE_KEY || e.key === `${WORN_STORAGE_KEY}:${wornOwnerRef.current}`) setWornAccessories(parseWorn(e.newValue));
     };
     window.addEventListener('storage', onStorage);
     return () => window.removeEventListener('storage', onStorage);
