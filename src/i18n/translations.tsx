@@ -173,6 +173,18 @@ export interface TranslationDict {
   micCalibrate: string;
   micCalibrating: string;
   toastMicCalibrated: string;
+  streamMode: string;
+  streamTitle: string;
+  streamBody: string;
+  streamVertical: string;
+  streamHorizontal: string;
+  streamCopy: string;
+  streamCopied: string;
+  streamOpen: string;
+  streamHint: string;
+  streamClose: string;
+  creditNames: string;
+  copyFailed: string;
   sensitivity: string;
   landmarks: string;
   smoothing: string;
@@ -483,6 +495,20 @@ const ZH_CN: TranslationDict = {
   micCalibrate: '校准声音',
   micCalibrating: '请开始说话…',
   toastMicCalibrated: '口型已按你的声音校准',
+
+  streamMode: '直播模式',
+  streamTitle: '直播模式',
+  streamBody: '在 OBS 的浏览器源中打开下面任一链接。舞台透明、没有控件、尺寸固定。',
+  streamVertical: '竖屏',
+  streamHorizontal: '横屏',
+  streamCopy: '复制链接',
+  streamCopied: '已复制',
+  streamOpen: '打开',
+  streamHint: '把浏览器源尺寸设成与布局一致。完整说明见 docs/OBS-AR.md。',
+  streamClose: '关闭',
+
+  creditNames: '艾哈迈德·阿卜杜拉 · Lisa',
+  copyFailed: '复制失败',
   sensitivity: '灵敏度',
   landmarks: '点云',
   smoothing: '平滑度',
@@ -841,6 +867,20 @@ const ZH_TW: TranslationDict = {
   micCalibrate: '校準聲音',
   micCalibrating: '請開始說話…',
   toastMicCalibrated: '口型已依你的聲音校準',
+
+  streamMode: '直播模式',
+  streamTitle: '直播模式',
+  streamBody: '在 OBS 的瀏覽器來源中開啟下面任一連結。舞台透明、沒有控件、尺寸固定。',
+  streamVertical: '直式',
+  streamHorizontal: '橫式',
+  streamCopy: '複製連結',
+  streamCopied: '已複製',
+  streamOpen: '開啟',
+  streamHint: '把瀏覽器來源尺寸設成與版面一致。完整說明見 docs/OBS-AR.md。',
+  streamClose: '關閉',
+
+  creditNames: '艾哈邁德·阿卜杜拉 · Lisa',
+  copyFailed: '複製失敗',
   sensitivity: '靈敏度',
   landmarks: '點雲',
   smoothing: '平滑度',
@@ -1199,6 +1239,20 @@ const EN: TranslationDict = {
   micCalibrate: 'Calibrate voice',
   micCalibrating: 'Speak now…',
   toastMicCalibrated: 'Mouth calibrated to your voice',
+
+  streamMode: 'Stream mode',
+  streamTitle: 'Stream mode',
+  streamBody: 'Open one of these links in an OBS Browser Source. The stage is transparent, has no controls, and stays at a fixed size.',
+  streamVertical: 'Vertical',
+  streamHorizontal: 'Horizontal',
+  streamCopy: 'Copy link',
+  streamCopied: 'Copied',
+  streamOpen: 'Open',
+  streamHint: 'Set the Browser Source to the same size as the layout. The full guide is in docs/OBS-AR.md.',
+  streamClose: 'Close',
+
+  creditNames: 'Ahmed Abdullah · Lisa',
+  copyFailed: 'Copy failed',
   sensitivity: 'Sensitivity',
   landmarks: 'Points',
   smoothing: 'Smoothing',
@@ -1557,6 +1611,20 @@ const JA: TranslationDict = {
   micCalibrate: '音声を調整',
   micCalibrating: '今話してください…',
   toastMicCalibrated: '口型をあなたの声に合わせました',
+
+  streamMode: '配信モード',
+  streamTitle: '配信モード',
+  streamBody: 'OBS のブラウザソースで下のリンクを開いてください。ステージは透明・操作 UI なし・固定サイズです。',
+  streamVertical: '縦',
+  streamHorizontal: '横',
+  streamCopy: 'リンクをコピー',
+  streamCopied: 'コピーしました',
+  streamOpen: '開く',
+  streamHint: 'ブラウザソースのサイズをレイアウトと同じにしてください。詳しくは docs/OBS-AR.md。',
+  streamClose: '閉じる',
+
+  creditNames: 'アハメド・アブドッラー · Lisa',
+  copyFailed: 'コピーに失敗しました',
   sensitivity: '感度',
   landmarks: '点群',
   smoothing: 'スムージング',
@@ -1915,6 +1983,20 @@ const KO: TranslationDict = {
   micCalibrate: '음성 보정',
   micCalibrating: '지금 말해 주세요…',
   toastMicCalibrated: '입 모양을 목소리에 맞췄습니다',
+
+  streamMode: '방송 모드',
+  streamTitle: '방송 모드',
+  streamBody: 'OBS 브라우저 소스에서 아래 링크 중 하나를 여세요. 무대는 투명하고 컨트롤이 없으며 크기가 고정됩니다.',
+  streamVertical: '세로',
+  streamHorizontal: '가로',
+  streamCopy: '링크 복사',
+  streamCopied: '복사됨',
+  streamOpen: '열기',
+  streamHint: '브라우저 소스 크기를 레이아웃과 같게 설정하세요. 자세한 안내는 docs/OBS-AR.md.',
+  streamClose: '닫기',
+
+  creditNames: '아흐메드 압둘라 · Lisa',
+  copyFailed: '복사 실패',
   sensitivity: '감도',
   landmarks: '포인트',
   smoothing: '부드러움',
@@ -2275,6 +2357,20 @@ const AR: TranslationDict = {
   micCalibrate: 'معايرة الصوت',
   micCalibrating: 'تكلّم الآن…',
   toastMicCalibrated: 'تم ضبط الفم على صوتك',
+
+  streamMode: 'وضع البث',
+  streamTitle: 'وضع البث',
+  streamBody: 'افتح أحد الرابطين داخل Browser Source في OBS. المسرح شفاف، بلا أي عناصر تحكم، وبمقاس ثابت.',
+  streamVertical: 'عمودي',
+  streamHorizontal: 'أفقي',
+  streamCopy: 'نسخ الرابط',
+  streamCopied: 'تم النسخ',
+  streamOpen: 'فتح',
+  streamHint: 'اضبط مقاس Browser Source على نفس مقاس التخطيط. الدليل الكامل في docs/OBS-AR.md.',
+  streamClose: 'إغلاق',
+
+  creditNames: 'أحمد عبدالله · ليزا',
+  copyFailed: 'فشل النسخ',
   sensitivity: 'الحساسية',
   landmarks: 'النقاط',
   smoothing: 'التنعيم',

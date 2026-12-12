@@ -227,6 +227,17 @@ html[lang="ar"] [data-inspector-tabs] > button {
   font-size: 11px;
 }
 
+/* EYB Tech credit: one-ink logo, white lockup on dark surfaces. */
+.eyb-credit .eyb-credit-logo-dark {
+  display: none;
+}
+[data-theme="dark"] .eyb-credit .eyb-credit-logo-light {
+  display: none;
+}
+[data-theme="dark"] .eyb-credit .eyb-credit-logo-dark {
+  display: inline-block;
+}
+
 /* Mirror glyphs that point in a reading direction. */
 html[dir="rtl"] .rtl-mirror {
   transform: scaleX(-1);

@@ -16,6 +16,7 @@ import {
   Sparkles,
   Sun,
   Users,
+  MonitorPlay,
   Ribbon,
   Video,
 } from 'lucide-react';
@@ -63,6 +64,7 @@ interface TopToolbarProps {
   onToggleTheme: () => void;
   onSnapshot: () => void;
   onCopyShareUrl: () => void;
+  onOpenStreamDialog: () => void;
   holoCardOpen?: boolean;
   onToggleHoloCard?: () => void;
   petBridgeAvailable?: boolean;
@@ -162,6 +164,7 @@ export const TopToolbar: React.FC<TopToolbarProps> = React.memo(
     onToggleTheme,
     onSnapshot,
     onCopyShareUrl,
+    onOpenStreamDialog,
     holoCardOpen = false,
     onToggleHoloCard,
     petBridgeAvailable = false,
@@ -339,6 +342,22 @@ export const TopToolbar: React.FC<TopToolbarProps> = React.memo(
           >
             <Link2 className="w-3.5 h-3.5" />
             <span className="hidden min-[1440px]:inline">{t.shareLink}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenStreamDialog}
+            className="md3-interactive flex items-center gap-1.5 h-8.5 px-3 rounded-full text-[12px] font-medium cursor-pointer whitespace-nowrap"
+            style={{
+              background: 'var(--md-sys-color-surface-container)',
+              color: 'var(--md-sys-color-on-surface-variant)',
+              border: '1px solid var(--md-sys-color-outline-variant)',
+            }}
+            title={t.streamMode}
+            aria-label={t.streamMode}
+          >
+            <MonitorPlay className="w-3.5 h-3.5" />
+            <span className="hidden min-[1440px]:inline">{t.streamMode}</span>
           </button>
 
           {onToggleHoloCard && (

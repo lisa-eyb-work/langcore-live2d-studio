@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Sparkles, X } from 'lucide-react';
 import { getOrCreatePresenceId } from '../bridge/presenceId';
 import { useI18n } from '../i18n/translations';
+import { EybCredit } from './EybCredit';
 
 export const LANGCORE_CN_URL = 'https://langcore.cn/?s=misaka';
 export const NOUMI_GLOBAL_URL = 'https://noumi.ai/?s=misaka';
@@ -313,6 +314,13 @@ export const BrandLinkWithGuide: React.FC<BrandLinkWithGuideProps> = React.memo(
             <span>{t.guideCta}</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
+
+          <div
+            className="mt-2 pt-2 border-t flex items-center justify-center"
+            style={{ borderColor: 'var(--hig-separator)' }}
+          >
+            <EybCredit compact />
+          </div>
         </div>
       )}
     </div>

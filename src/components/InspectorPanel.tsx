@@ -28,6 +28,7 @@ import {
 } from '../types/live2d';
 import { StudioSlider } from './StudioSlider';
 import { useI18n } from '../i18n/translations';
+import { EybCredit } from './EybCredit';
 import { CUBISM_EXPORT_COPY } from '../export/cubismPrompt';
 import { PartPreviewModal } from './PartPreviewModal';
 import { SpeechPanel, useSpeechDict } from './SpeechPanel';
@@ -837,6 +838,13 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = React.memo(
             )}
 
             {tab === 'speech' && <SpeechPanel />}
+          </div>
+
+          <div
+            className="px-3 py-1.5 border-t flex items-center justify-center shrink-0"
+            style={{ borderColor: 'var(--hig-separator)' }}
+          >
+            <EybCredit compact />
           </div>
         </aside>
 
