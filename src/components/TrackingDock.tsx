@@ -75,6 +75,10 @@ interface TrackingDockProps {
   onChangeMicDevice: (deviceId: string | null) => void;
   onRefreshMicDevices: () => void;
   getMicLevel: () => number;
+  mouthLanguage: 'auto' | 'ar' | 'aiueo';
+  onChangeMouthLanguage: (next: 'auto' | 'ar' | 'aiueo') => void;
+  micCalibrating: boolean;
+  onCalibrateMic: () => void;
   videoRef: React.RefObject<HTMLVideoElement | null>;
   overlayCanvasRef: React.RefObject<HTMLCanvasElement | null>;
   trackingSource: TrackingSource;
@@ -101,6 +105,10 @@ interface MicPanelProps {
   onChangeDevice: (deviceId: string | null) => void;
   onRefresh: () => void;
   getLevel: () => number;
+  mouthLanguage: 'auto' | 'ar' | 'aiueo';
+  onChangeMouthLanguage: (next: 'auto' | 'ar' | 'aiueo') => void;
+  calibrating: boolean;
+  onCalibrate: () => void;
 }
 
 /**
@@ -116,6 +124,10 @@ const MicPanel: React.FC<MicPanelProps> = ({
   onChangeDevice,
   onRefresh,
   getLevel,
+  mouthLanguage,
+  onChangeMouthLanguage,
+  calibrating,
+  onCalibrate,
 }) => {
   const { t } = useI18n();
   const barRef = useRef<HTMLDivElement | null>(null);
@@ -213,6 +225,42 @@ const MicPanel: React.FC<MicPanelProps> = ({
         </button>
       </div>
 
+      <div className="flex items-center gap-1">
+        <select
+          value={mouthLanguage}
+          onChange={(e) => onChangeMouthLanguage(e.target.value as 'auto' | 'ar' | 'aiueo')}
+          aria-label={t.mouthLanguage}
+          title={t.mouthLanguage}
+          className="flex-1 min-w-0 h-6 rounded-md px-1 text-[10.5px] cursor-pointer"
+          style={{
+            background: 'var(--md-sys-color-surface-container-high)',
+            color: 'var(--md-sys-color-on-surface)',
+            border: '1px solid var(--md-sys-color-outline-variant)',
+          }}
+        >
+          <option value="auto">{`${t.mouthLanguage}: ${t.mouthAuto}`}</option>
+          <option value="ar">{`${t.mouthLanguage}: ${t.mouthArabic}`}</option>
+          <option value="aiueo">{`${t.mouthLanguage}: ${t.mouthAiueo}`}</option>
+        </select>
+        <button
+          type="button"
+          onClick={onCalibrate}
+          aria-pressed={calibrating}
+          title={t.micCalibrate}
+          className="md3-interactive shrink-0 h-6 px-1.5 rounded-md text-[10px] font-semibold cursor-pointer"
+          style={{
+            background: calibrating
+              ? 'var(--md-sys-color-primary-container)'
+              : 'var(--md-sys-color-surface-container-high)',
+            color: calibrating
+              ? 'var(--md-sys-color-on-primary-container)'
+              : 'var(--md-sys-color-on-surface)',
+          }}
+        >
+          {calibrating ? t.micCalibrating : t.micCalibrate}
+        </button>
+      </div>
+
       <p className="text-[9px] leading-snug text-[var(--md-sys-color-on-surface-variant)]">
         {devices.length === 0 ? t.micNoDevices : t.micLocalOnly}
       </p>
@@ -251,6 +299,10 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
   onChangeMicDevice,
   onRefreshMicDevices,
   getMicLevel,
+  mouthLanguage,
+  onChangeMouthLanguage,
+  micCalibrating,
+  onCalibrateMic,
   videoRef,
   overlayCanvasRef,
   trackingSource,
@@ -830,6 +882,21 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
           </button>
         )}
 
+        {audioActive && (
+          <MicPanel
+            muted={micMuted}
+            onToggleMute={onToggleMicMute}
+            devices={micDevices}
+            deviceId={micDeviceId}
+            onChangeDevice={onChangeMicDevice}
+            onRefresh={onRefreshMicDevices}
+            getLevel={getMicLevel}
+            mouthLanguage={mouthLanguage}
+            onChangeMouthLanguage={onChangeMouthLanguage}
+            calibrating={micCalibrating}
+            onCalibrate={onCalibrateMic}
+          />
+        )}
         {/* 4-Button Utility Row: Privacy / Calibrate / Mirror / Audio */}
         <div className="grid grid-cols-4 gap-1">
           <button
@@ -918,6 +985,10 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
             onChangeDevice={onChangeMicDevice}
             onRefresh={onRefreshMicDevices}
             getLevel={getMicLevel}
+            mouthLanguage={mouthLanguage}
+            onChangeMouthLanguage={onChangeMouthLanguage}
+            calibrating={micCalibrating}
+            onCalibrate={onCalibrateMic}
           />
         )}
 

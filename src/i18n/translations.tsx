@@ -202,6 +202,13 @@ export interface TranslationDict {
   micRefresh: string;
   toastMicMuted: string;
   toastMicUnmuted: string;
+  mouthLanguage: string;
+  mouthAuto: string;
+  mouthArabic: string;
+  mouthAiueo: string;
+  micCalibrate: string;
+  micCalibrating: string;
+  toastMicCalibrated: string;
   sensitivity: string;
   landmarks: string;
   smoothing: string;
@@ -596,6 +603,14 @@ const ZH_CN: TranslationDict = {
   micRefresh: '刷新',
   toastMicMuted: '麦克风已静音',
   toastMicUnmuted: '麦克风已取消静音',
+
+  mouthLanguage: '口型语言',
+  mouthAuto: '自动',
+  mouthArabic: '阿拉伯语',
+  mouthAiueo: 'AIUEO',
+  micCalibrate: '校准声音',
+  micCalibrating: '请开始说话…',
+  toastMicCalibrated: '口型已按你的声音校准',
   sensitivity: '灵敏度',
   landmarks: '点云',
   smoothing: '平滑度',
@@ -1049,6 +1064,14 @@ const ZH_TW: TranslationDict = {
   micRefresh: '重新整理',
   toastMicMuted: '麥克風已靜音',
   toastMicUnmuted: '麥克風已取消靜音',
+
+  mouthLanguage: '口型語言',
+  mouthAuto: '自動',
+  mouthArabic: '阿拉伯語',
+  mouthAiueo: 'AIUEO',
+  micCalibrate: '校準聲音',
+  micCalibrating: '請開始說話…',
+  toastMicCalibrated: '口型已依你的聲音校準',
   sensitivity: '靈敏度',
   landmarks: '點雲',
   smoothing: '平滑度',
@@ -1502,6 +1525,14 @@ const EN: TranslationDict = {
   micRefresh: 'Refresh',
   toastMicMuted: 'Microphone muted',
   toastMicUnmuted: 'Microphone unmuted',
+
+  mouthLanguage: 'Mouth language',
+  mouthAuto: 'Auto',
+  mouthArabic: 'Arabic',
+  mouthAiueo: 'AIUEO',
+  micCalibrate: 'Calibrate voice',
+  micCalibrating: 'Speak now…',
+  toastMicCalibrated: 'Mouth calibrated to your voice',
   sensitivity: 'Sensitivity',
   landmarks: 'Points',
   smoothing: 'Smoothing',
@@ -1955,6 +1986,14 @@ const JA: TranslationDict = {
   micRefresh: '更新',
   toastMicMuted: 'マイクをミュートしました',
   toastMicUnmuted: 'マイクのミュートを解除しました',
+
+  mouthLanguage: '口型の言語',
+  mouthAuto: '自動',
+  mouthArabic: 'アラビア語',
+  mouthAiueo: 'AIUEO',
+  micCalibrate: '音声を調整',
+  micCalibrating: '今話してください…',
+  toastMicCalibrated: '口型をあなたの声に合わせました',
   sensitivity: '感度',
   landmarks: '点群',
   smoothing: 'スムージング',
@@ -2408,6 +2447,14 @@ const KO: TranslationDict = {
   micRefresh: '새로 고침',
   toastMicMuted: '마이크 음소거됨',
   toastMicUnmuted: '마이크 음소거 해제됨',
+
+  mouthLanguage: '입 모양 언어',
+  mouthAuto: '자동',
+  mouthArabic: '아랍어',
+  mouthAiueo: 'AIUEO',
+  micCalibrate: '음성 보정',
+  micCalibrating: '지금 말해 주세요…',
+  toastMicCalibrated: '입 모양을 목소리에 맞췄습니다',
   sensitivity: '감도',
   landmarks: '포인트',
   smoothing: '부드러움',
@@ -2814,6 +2861,14 @@ const AR: TranslationDict = {
   micRefresh: 'تحديث',
   toastMicMuted: 'تم كتم الميكروفون',
   toastMicUnmuted: 'تم إلغاء كتم الميكروفون',
+
+  mouthLanguage: 'لغة الفم',
+  mouthAuto: 'تلقائي',
+  mouthArabic: 'عربي',
+  mouthAiueo: 'AIUEO',
+  micCalibrate: 'معايرة الصوت',
+  micCalibrating: 'تكلّم الآن…',
+  toastMicCalibrated: 'تم ضبط الفم على صوتك',
   sensitivity: 'الحساسية',
   landmarks: 'النقاط',
   smoothing: 'التنعيم',
