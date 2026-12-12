@@ -422,6 +422,12 @@ Until this change the local bridges existed only inside the Vite dev server, so 
 - The server injects `window.__LANG_CORE_BRIDGE__` into the page, so the studio connects to the agent driver in production too.
 - Details, environment variables and troubleshooting: [`docs/PRODUCTION-SERVER-AR.md`](./docs/PRODUCTION-SERVER-AR.md).
 
+### 7. Soltan character assets licence
+
+The assets of Ahmed's own character, **Soltan**, live under `public/characters/soltan/**` and are licensed separately from the code: **CC BY-NC-ND 4.0**, in [`public/characters/soltan/LICENSE.md`](./public/characters/soltan/LICENSE.md). Anyone may share them with attribution; they may not be used commercially, and modified versions may not be distributed.
+
+That is a licence, not a technical protection: the files are open images anyone can download, and it does not stop someone from drawing a similar character. It changes neither the AGPL-3.0 code licence nor the licence of the built-in LangCore assets.
+
 ### Fixes
 
 | Problem | Fix | Commit |
