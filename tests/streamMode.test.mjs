@@ -5,6 +5,7 @@ import {
   frameBudgetMs,
   parseStreamMode,
   STREAM_SIZES,
+  streamLayouts,
 } from '../src/stage/streamMode.ts';
 
 test('stream mode is off unless asked for', () => {
@@ -49,4 +50,18 @@ test('frame budget maps fps to milliseconds', () => {
   assert.equal(frameBudgetMs(60), 1000 / 60);
   assert.equal(frameBudgetMs(0), 0);
   assert.equal(frameBudgetMs(-5), 0);
+});
+
+test('each layout keeps its own dimensions everywhere', () => {
+  const rows = streamLayouts();
+  assert.deepEqual(rows.map((r) => r.layout), ['vertical', 'horizontal']);
+  for (const row of rows) {
+    // The row the dialog renders, the URL contract and the real canvas agree.
+    assert.equal(row.width, STREAM_SIZES[row.layout].width);
+    assert.equal(row.height, STREAM_SIZES[row.layout].height);
+    const parsed = parseStreamMode(`?stream=1&layout=${row.layout}`);
+    assert.deepEqual([parsed.width, parsed.height], [row.width, row.height]);
+  }
+  assert.deepEqual([rows[0].width, rows[0].height], [1080, 1920]);
+  assert.deepEqual([rows[1].width, rows[1].height], [1920, 1080]);
 });
