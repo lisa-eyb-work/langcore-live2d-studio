@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Check, Copy, ExternalLink, MonitorPlay, X } from 'lucide-react';
 import { useI18n } from '../i18n/translations';
-import { buildStreamUrl, STREAM_SIZES, type StreamLayout } from '../stage/streamMode';
+import { buildStreamUrl, streamLayouts, type StreamLayout } from '../stage/streamMode';
 
 interface StreamModeDialogProps {
   open: boolean;
@@ -39,18 +39,11 @@ export const StreamModeDialog: React.FC<StreamModeDialogProps> = ({ open, onClos
     }
   };
 
-  const rows: Array<{ layout: StreamLayout; label: string; url: string }> = [
-    {
-      layout: 'vertical',
-      label: `${t.streamVertical} · ${STREAM_SIZES.vertical.width}×${STREAM_SIZES.vertical.height}`,
-      url: links.vertical,
-    },
-    {
-      layout: 'horizontal',
-      label: `${t.streamHorizontal} · ${STREAM_SIZES.horizontal.width}×${STREAM_SIZES.horizontal.height}`,
-      url: links.horizontal,
-    },
-  ];
+  const rows = streamLayouts().map((entry) => ({
+    ...entry,
+    label: entry.layout === 'vertical' ? t.streamVertical : t.streamHorizontal,
+    url: links[entry.layout],
+  }));
 
   return (
     <div
@@ -102,7 +95,15 @@ export const StreamModeDialog: React.FC<StreamModeDialogProps> = ({ open, onClos
             style={{ background: 'var(--md-sys-color-surface-container)' }}
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[12px] font-semibold">{row.label}</span>
+              <span className="flex items-baseline gap-1.5 min-w-0">
+                <span className="text-[12px] font-semibold">{row.label}</span>
+                <span
+                  dir="ltr"
+                  className="font-mono-num text-[11px] text-[var(--md-sys-color-on-surface-variant)]"
+                >
+                  {row.width}×{row.height}
+                </span>
+              </span>
               <div className="flex items-center gap-1 shrink-0">
                 <a
                   href={row.url}

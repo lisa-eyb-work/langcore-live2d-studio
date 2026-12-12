@@ -44,6 +44,23 @@ export function parseStreamMode(search: string): StreamModeConfig {
   return { enabled, layout, width: size.width, height: size.height, fps };
 }
 
+/**
+ * The two layouts the studio offers, each with its own dimensions.
+ * The dialog renders straight from this, so a label can never drift from its
+ * URL or from the size the stage really gets.
+ */
+export function streamLayouts(): Array<{
+  layout: StreamLayout;
+  width: number;
+  height: number;
+}> {
+  return (['vertical', 'horizontal'] as StreamLayout[]).map((layout) => ({
+    layout,
+    width: STREAM_SIZES[layout].width,
+    height: STREAM_SIZES[layout].height,
+  }));
+}
+
 /** The two links the studio offers, ready to paste into OBS. */
 export function buildStreamUrl(base: string, layout: StreamLayout, fps = 60): string {
   const url = new URL(base);
