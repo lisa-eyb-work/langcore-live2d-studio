@@ -1,5 +1,6 @@
 /// <reference types="vite/client" />
 import { DEFAULT_CHARACTER_ID } from '../characters/registry';
+import { isPetBridgeAvailable } from './bridgeRuntime';
 import type {
   PetBridgeMessage,
   PetCommandAction,
@@ -32,8 +33,9 @@ async function parseJsonIfPresent(res: Response): Promise<Record<string, unknown
 }
 
 export async function fetchPetStatus(): Promise<PetRuntimeStatus> {
-  // Bridge plugin only exists in Vite dev server; skip network probe in production/static builds
-  if (!import.meta.env.DEV) {
+  // The bridge exists in the Vite dev server and in the production server; a plain static
+  // build has neither, so skip the network probe there.
+  if (!isPetBridgeAvailable()) {
     return UNAVAILABLE_PET_STATUS;
   }
   try {

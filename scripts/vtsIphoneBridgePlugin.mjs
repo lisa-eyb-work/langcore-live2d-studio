@@ -95,7 +95,7 @@ function normalizeTrackingPayload(raw) {
   };
 }
 
-function createBridgeController() {
+export function createBridgeController() {
   let udpSocket = null;
   let listenPort = 0;
   let keepaliveTimer = null;
