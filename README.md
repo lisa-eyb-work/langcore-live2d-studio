@@ -20,7 +20,7 @@
 </p>
 
 <p>
-  <img src="./docs/demo-preview.gif" alt="EYB Live2D Studio — فيزياء وتتبّع وجه ARKit 52" width="100%" />
+  <img src="./docs/demo-preview.gif" alt="EYB Live2D Studio، فيزياء وتتبّع وجه ARKit 52" width="100%" />
 </p>
 
 </div>
@@ -116,7 +116,7 @@
 | --- | --- | --- |
 | مقاسات التخطيط في نافذة وضع البث كانت تنعكس في الواجهة العربية: <span dir="ltr">1080×1920</span> تُعرض <span dir="ltr">1920×1080</span>، لأن خوارزمية الاتجاه تعيد ترتيب الأرقام حول علامة الضرب. | التسمية والمقاس صارا عنصرين منفصلين، والمقاس معزول LTR، والسطران يُبنيان من مصدر واحد <span dir="ltr">`streamLayouts()`</span> مع اختبار يثبّت مقاس كل تخطيط. | <span dir="ltr">`9538167`</span> |
 | تبويبات المفتش لا تتسع بالعربية، وصف المفاتيح وسطر AIUEO ينعكسان. | توسيع التبويبات في CSS، وإبقاء المفاتيح وسطر AIUEO في اتجاه LTR. | <span dir="ltr">`4627588`</span> |
-| أيقونات التطبيق كانت مبنية من ملفات الموقع المقصوصة: لوحات مربعة قُصّت منها الحافة اليمنى للشعار، و<span dir="ltr">`favicon.ico`</span> بحجم صفر بايت. | أُعيد بناء كل الأيقونات من الشعار الأفقي: قصّ المربع بدقة كاملة ثم توسيطه على لوحة مربعة — favicon 32، PWA 192 و512، وأيقونة Apple على خلفية بيضاء. | <span dir="ltr">`687d474`</span> |
+| أيقونات التطبيق كانت مبنية من ملفات الموقع المقصوصة: لوحات مربعة قُصّت منها الحافة اليمنى للشعار، و<span dir="ltr">`favicon.ico`</span> بحجم صفر بايت. | أُعيد بناء كل الأيقونات من الشعار الأفقي: قصّ المربع بدقة كاملة ثم توسيطه على لوحة مربعة، favicon 32، PWA 192 و512، وأيقونة Apple على خلفية بيضاء. | <span dir="ltr">`687d474`</span> |
 | الجسور المحلية موجودة في سيرفر التطوير فقط. | سيرفر إنتاج مستقل، و12 اختبارًا وحديًا واختبار شامل يشغّل السيرفر الحقيقي على منفذ حر. | <span dir="ltr">`1780e1c`</span>، <span dir="ltr">`371b7f4`</span> |
 
 ### الحالة
@@ -140,7 +140,7 @@
 
 ### ما تحتاجه
 
-- **Node.js 22** — نفس النسخة التي يستخدمها CI في <span dir="ltr">`.github/workflows/`</span>.
+- **Node.js 22**، نفس النسخة التي يستخدمها CI في <span dir="ltr">`.github/workflows/`</span>.
 - npm.
 - متصفح حديث يدعم WebGL2. الكاميرا والميكروفون اختياريان، ويُطلبان بإذنك.
 
@@ -258,13 +258,13 @@ The same steps, in English, for anyone reading this repo in English:
 
 ## الشخصيات وإضافة شخصية جديدة
 
-حزم الشخصيات في <span dir="ltr">`src/characters/`</span>: حزمة <span dir="ltr">`langcore`</span> الأصلية وحزمة <span dir="ltr">`dafeiyu`</span>. لإضافة شخصية، أنشئ مجلدًا جديدًا داخل <span dir="ltr">`src/characters/`</span> وسجّله في السجل، مع أصولك أنت — لا تخلط أصولًا جديدة بأصول المستودع الأصلي.
+حزم الشخصيات في <span dir="ltr">`src/characters/`</span>: حزمة <span dir="ltr">`langcore`</span> الأصلية وحزمة <span dir="ltr">`dafeiyu`</span>. لإضافة شخصية، أنشئ مجلدًا جديدًا داخل <span dir="ltr">`src/characters/`</span> وسجّله في السجل، مع أصولك أنت، لا تخلط أصولًا جديدة بأصول المستودع الأصلي.
 
 لبناء شخصية من شيت واحد، المستودع يضم مهارة وكيل جاهزة ومجرّبة في [<span dir="ltr">`.agents/skills/nb3-live2d-studio/SKILL.md`</span>](./.agents/skills/nb3-live2d-studio/SKILL.md): انسخ المجلد إلى مساحة عملك، وأعطِ الوكيل شيت الشخصية، واطلب منه اتباع <span dir="ltr">`nb3-live2d-studio`</span>. المهارة تشرح تقسيم الشيت إلى 47 طبقة، ومحرك WebGL2، وفيزياء الهيكل، وواجهة الاستوديو وتتبّع الوجه، ثم التغليف والفحص البصري والنشر.
 
 ### ترخيص شخصية سلطان
 
-أصول شخصية **سلطان** — الصور والطبقات والهيكل في <span dir="ltr">`public/characters/soltan/**`</span> — مرخّصة بـ **CC BY-NC-ND 4.0** في ملف [<span dir="ltr">`public/characters/soltan/LICENSE.md`</span>](./public/characters/soltan/LICENSE.md). باختصار: يمكن لأي شخص مشاركتها مع نسبة العمل إلى صاحبه، ولا يجوز استخدامها تجاريًا، ولا يجوز توزيع نسخ معدّلة منها.
+أصول شخصية **سلطان**، الصور والطبقات والهيكل في <span dir="ltr">`public/characters/soltan/**`</span>، مرخّصة بـ **CC BY-NC-ND 4.0** في ملف [<span dir="ltr">`public/characters/soltan/LICENSE.md`</span>](./public/characters/soltan/LICENSE.md). باختصار: يمكن لأي شخص مشاركتها مع نسبة العمل إلى صاحبه، ولا يجوز استخدامها تجاريًا، ولا يجوز توزيع نسخ معدّلة منها.
 
 وهذا ليس حماية تقنية ولا يمنع النسخ: الأصول ملفات صور مفتوحة يستطيع أي أحد تنزيلها، والترخيص يقول ما يُسمح به فقط، وتطبيقه مسألة قانونية لا مسألة تقنية. وهو لا يمنع أحدًا من رسم شخصية أخرى شبيهة، ولا يغيّر ترخيص الكود (AGPL-3.0) ولا ترخيص أصول شخصية LangCore المدمجة.
 
@@ -286,8 +286,8 @@ The same steps, in English, for anyone reading this repo in English:
 
 هذه النسخة تُبنى وتُصان داخل **EYB Tech**.
 
-- **أحمد عبدالله** — [@EYB-Tech](https://github.com/EYB-Tech) — المنتج والتشغيل والبث.
-- **ليزا** — [@lisa-eyb-work](https://github.com/lisa-eyb-work) — التطوير والترجمة والاختبار.
+- **أحمد عبدالله** ([@EYB-Tech](https://github.com/EYB-Tech))، المنتج والتشغيل والبث.
+- **ليزا** ([@lisa-eyb-work](https://github.com/lisa-eyb-work))، التطوير والترجمة والاختبار.
 
 الموقع: [eybtech.com](https://eybtech.com)
 
@@ -309,7 +309,7 @@ The same steps, in English, for anyone reading this repo in English:
 ترخيص مزدوج النطاق، كود وأصول:
 
 - **الكود** (<span dir="ltr">`src/`</span>، <span dir="ltr">`scripts/`</span>، <span dir="ltr">`.agents/`</span>، الإعدادات): [GNU AGPL-3.0](./LICENSE). نشر نسخة معدّلة كخدمة مستضافة يستلزم إتاحة تعديلاتك.
-- **أصول الشخصيات والوسائط** (<span dir="ltr">`public/model/`</span>، <span dir="ltr">`docs/*.png|jpg|gif`</span>): [CC BY-NC-ND 4.0](./docs/ASSETS_LICENSE.md) — للاستخدام غير التجاري والعرض فقط، والاستخدام التجاري يحتاج إذنًا كتابيًا.
+- **أصول الشخصيات والوسائط** (<span dir="ltr">`public/model/`</span>، <span dir="ltr">`docs/*.png|jpg|gif`</span>): [CC BY-NC-ND 4.0](./docs/ASSETS_LICENSE.md)، للاستخدام غير التجاري والعرض فقط، والاستخدام التجاري يحتاج إذنًا كتابيًا.
 - **أصول شخصية سلطان** (<span dir="ltr">`public/characters/soltan/**`</span>): [CC BY-NC-ND 4.0](./public/characters/soltan/LICENSE.md).
 - **أصول MediaPipe** (<span dir="ltr">`public/mediapipe/`</span>): Apache-2.0.
 

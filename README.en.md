@@ -337,8 +337,8 @@ The original project and its author are credited first and above everything else
 
 This fork is built and maintained at **EYB Tech**.
 
-- **Ahmed Abdullah** — [@EYB-Tech](https://github.com/EYB-Tech) — product, operations and streaming.
-- **Lisa** — [@lisa-eyb-work](https://github.com/lisa-eyb-work) — development, translation and testing.
+- **Ahmed Abdullah** ([@EYB-Tech](https://github.com/EYB-Tech)), product, operations and streaming.
+- **Lisa** ([@lisa-eyb-work](https://github.com/lisa-eyb-work)), development, translation and testing.
 
 Website: [eybtech.com](https://eybtech.com)
 
@@ -434,7 +434,7 @@ That is a licence, not a technical protection: the files are open images anyone 
 | --- | --- | --- |
 | Stream mode labelled each layout with the other one's size in the Arabic UI: 1080×1920 displayed as 1920×1080, because the bidi algorithm reordered the digits around the multiplication sign in an RTL paragraph. | The label and the size are separate elements, the size is isolated LTR, and both rows come from one `streamLayouts()` source with a test pinning each layout to its own size. | `9538167` |
 | Arabic inspector tabs did not fit, and keycaps plus the AIUEO row flipped. | Tab sizing fixed in CSS, keycaps and the AIUEO row kept LTR. | `4627588` |
-| App icons were built from the site's clipped files: square canvases with the wide tile cropped at the right edge, and a 0-byte `favicon.ico`. | Every icon rebuilt from the horizontal lockup: the tile cropped at full resolution and centred on a square canvas — favicon 32, PWA 192 and 512, apple-touch flattened on white. | `687d474` |
+| App icons were built from the site's clipped files: square canvases with the wide tile cropped at the right edge, and a 0-byte `favicon.ico`. | Every icon rebuilt from the horizontal lockup: the tile cropped at full resolution and centred on a square canvas, favicon 32, PWA 192 and 512, apple-touch flattened on white. | `687d474` |
 | The local bridges existed only in the dev server. | A standalone production server, with 12 unit tests and an end-to-end smoke test that starts the real server on a free port. | `1780e1c`, `371b7f4` |
 
 ### Status
