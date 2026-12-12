@@ -29,9 +29,9 @@
 
 ## باختصار
 
-استوديو Live2D يعمل في المتصفح بلا SDK مغلق: شيت شخصية واحدة يُقسَّم إلى **47 طبقة RGBA** بأداة Nano Banana 3، ثم تُحرَّك هذه الطبقات بمحرك **WebGL2** مكتوب كاملًا داخل هذا المستودع (`src/engine/`)، مع فيزياء للشعر والملابس، وتتبّع وجه **محلي بالكامل** عبر MediaPipe Face Landmarker (ARKit 52) لا يرسل صورة واحدة خارج الجهاز.
+استوديو Live2D يعمل في المتصفح بلا SDK مغلق: شيت شخصية واحدة يُقسَّم إلى **47 طبقة RGBA** بأداة Nano Banana 3، ثم تُحرَّك هذه الطبقات بمحرك **WebGL2** مكتوب كاملًا داخل هذا المستودع (<span dir="ltr">`src/engine/`</span>)، مع فيزياء للشعر والملابس، وتتبّع وجه **محلي بالكامل** عبر MediaPipe Face Landmarker (ARKit 52) لا يرسل صورة واحدة خارج الجهاز.
 
-هذا المستودع **نسخة معدّلة (fork)** من [Misakago/langcore-live2d-studio](https://github.com/Misakago/langcore-live2d-studio)، تُبنى وتُصان داخل **EYB Tech**. الملف الذي تقرأه الآن هو النسخة العربية والأساسية، والنسخة الإنجليزية محفوظة كما هي في [`README.en.md`](./README.en.md).
+هذا المستودع **نسخة معدّلة (fork)** من [Misakago/langcore-live2d-studio](https://github.com/Misakago/langcore-live2d-studio)، تُبنى وتُصان داخل **EYB Tech**. الملف الذي تقرأه الآن هو النسخة العربية والأساسية، والنسخة الإنجليزية محفوظة كما هي في [<span dir="ltr">`README.en.md`</span>](./README.en.md).
 
 المشروع الأصلي وكاتبه [**@Misakago**](https://github.com/Misakago) هما صاحب الفضل في المحرك والأصول، وكل ما هنا مبني على شغله. لا شيء في هذه النسخة يُدفع إلى المستودع الأصلي ولا يُفتح عليه طلب دمج.
 
@@ -41,19 +41,19 @@
 
 | ما أضفناه | أين في الكود | الكوميت |
 | --- | --- | --- |
-| العربية كلغة كاملة وواجهة من اليمين إلى اليسار | `src/i18n/`, `src/index.css` | `a51ec19`، `4627588` |
-| ميكروفون مباشر وفيزيمات عربية تحرّك الفم من الصوت | `src/engine/micLevel.ts`, `src/engine/arabicViseme.ts` | `07dfc87`، `ef6a689` |
-| وضع بث شفاف لـ OBS والتطبيقات التي تقبل كاميرا | `src/stage/streamMode.ts` | `64d06d4`، `9538167` |
-| هوية EYB Tech وأيقونات التطبيق | `src/brand.ts`, `public/brand/`, `index.html` | `4d5fee4`، `687d474` |
-| حفظ الشخصية المختارة وحالة كل شخصية وصورها المصغّرة | `src/state/scopedStorage.ts` | `d8b684d` |
-| سيرفر إنتاج مستقل يشغّل كل الجسور المحلية | `server/productionServer.ts` | `1780e1c`، `371b7f4` |
-| أدلة عربية: خطة التطوير، OBS، سيرفر الإنتاج | `docs/` | `ffe325b`، `a63c28a`، `1780e1c` |
+| العربية كلغة كاملة وواجهة من اليمين إلى اليسار | <span dir="ltr">`src/i18n/`</span>, <span dir="ltr">`src/index.css`</span> | <span dir="ltr">`a51ec19`</span>، <span dir="ltr">`4627588`</span> |
+| ميكروفون مباشر وفيزيمات عربية تحرّك الفم من الصوت | <span dir="ltr">`src/engine/micLevel.ts`</span>, <span dir="ltr">`src/engine/arabicViseme.ts`</span> | <span dir="ltr">`07dfc87`</span>، <span dir="ltr">`ef6a689`</span> |
+| وضع بث شفاف لـ OBS والتطبيقات التي تقبل كاميرا | <span dir="ltr">`src/stage/streamMode.ts`</span> | <span dir="ltr">`64d06d4`</span>، <span dir="ltr">`9538167`</span> |
+| هوية EYB Tech وأيقونات التطبيق | <span dir="ltr">`src/brand.ts`</span>, <span dir="ltr">`public/brand/`</span>, <span dir="ltr">`index.html`</span> | <span dir="ltr">`4d5fee4`</span>، <span dir="ltr">`687d474`</span> |
+| حفظ الشخصية المختارة وحالة كل شخصية وصورها المصغّرة | <span dir="ltr">`src/state/scopedStorage.ts`</span> | <span dir="ltr">`d8b684d`</span> |
+| سيرفر إنتاج مستقل يشغّل كل الجسور المحلية | <span dir="ltr">`server/productionServer.ts`</span> | <span dir="ltr">`1780e1c`</span>، <span dir="ltr">`371b7f4`</span> |
+| أدلة عربية: خطة التطوير، OBS، سيرفر الإنتاج | <span dir="ltr">`docs/`</span> | <span dir="ltr">`ffe325b`</span>، <span dir="ltr">`a63c28a`</span>، <span dir="ltr">`1780e1c`</span> |
 
 ### ١. العربية كلغة أولى
 
-- اللغة `ar` دخلت في نظام اللغات نفسه (سجل `Locale` في `src/i18n/translations.tsx`)، فأصبحت اللغات ستًا: 简体中文، 繁體中文، English، 日本語، 한국어، العربية.
+- اللغة <span dir="ltr">`ar`</span> دخلت في نظام اللغات نفسه (سجل <span dir="ltr">`Locale`</span> في <span dir="ltr">`src/i18n/translations.tsx`</span>)، فأصبحت اللغات ستًا: 简体中文، 繁體中文، English، 日本語، 한국어، العربية.
 - ترجمة عربية كاملة لكل نص يراه المستخدم: الاستوديو ولوحاته، الحزم، المسرح، الإكسسوارات، تصدير Cubism، لوحة الكلام، وضع الرفيق العائم، ومكتبة الورشة.
-- الواجهة تنعكس بالكامل: الشريط العلوي، المفتش، لوحة التتبّع، النوافذ، وشريط الجوال، بخصائص الاتجاه المنطقية (`ms/me/ps/pe/start/end`) لا بخصائص يمين/يسار.
+- الواجهة تنعكس بالكامل: الشريط العلوي، المفتش، لوحة التتبّع، النوافذ، وشريط الجوال، بخصائص الاتجاه المنطقية (<span dir="ltr">`ms/me/ps/pe/start/end`</span>) لا بخصائص يمين/يسار.
 - المسرح والمنزلقات والأرقام تبقى LTR، وحقول الكتابة تتبع نص ما تكتبه.
 - خط **IBM Plex Sans Arabic** مستضاف داخل المستودع (رخصة OFL) بثلاثة أوزان، مع بديل نظام عربي، فلا طلب لخط من خدمة خارجية.
 
@@ -66,7 +66,7 @@
 - **ميكروفون مباشر** يفتح الجهاز الذي تختاره بإشارة خام (بلا AGC ولا كتم ضوضاء) ويحلّلها محليًا؛ لا يُرفع صوت إلى أي مكان. اختيار الجهاز يُحفظ ويُستعاد، مع تحديث القائمة وتراجع سليم إذا فُصل الجهاز المحفوظ.
 - **مقياس مستوى** يُقرأ من المحلّل مباشرة بلا إعادة رسم لكل إطار، و**كتم** يغلق الفم فورًا مع إبقاء الاتصال مفتوحًا.
 - سرعة إغلاق أسرع من الفتح، فلا يبقى الفم مفتوحًا بين الجُمل.
-- **طبقة فيزيمات عربية** (`src/engine/arabicViseme.ts`) مبنية على معاملات الفم الخمسة التي يعرضها الهيكل فعلًا: `ParamMouthOpenY` و`Form` و`Funnel` و`Pucker` و`X`. فيها ثمانية فيزيمات (فتحة، كسرة، ضمة، ق/ع/خ/غ، لام، صفيريات، م/ب، سكون)، ومصنّف طيفي يقرأ الفورمانت والصفير ونسبة عبور الصفر، وكشف إغلاق الشفتين من هبوط الغلاف الصوتي بعد صوت مجهور، ومنحنى معايرة لكل متحدث.
+- **طبقة فيزيمات عربية** (<span dir="ltr">`src/engine/arabicViseme.ts`</span>) مبنية على معاملات الفم الخمسة التي يعرضها الهيكل فعلًا: <span dir="ltr">`ParamMouthOpenY`</span> و<span dir="ltr">`Form`</span> و<span dir="ltr">`Funnel`</span> و<span dir="ltr">`Pucker`</span> و<span dir="ltr">`X`</span>. فيها ثمانية فيزيمات (فتحة، كسرة، ضمة، ق/ع/خ/غ، لام، صفيريات، م/ب، سكون)، ومصنّف طيفي يقرأ الفورمانت والصفير ونسبة عبور الصفر، وكشف إغلاق الشفتين من هبوط الغلاف الصوتي بعد صوت مجهور، ومنحنى معايرة لكل متحدث.
 - في الوضع العربي **الميكروفون يملك الفم** بالكامل، وتتبّع الكاميرا يبقى على الرأس والحواجب والعينين، والفيزياء تُضيف الحركة الثانوية فوقهما. وإذا أُغلق الميكروفون عاد الفم إلى مسار AIUEO أو إلى الوضع اليدوي.
 - إعداد **«لغة الفم»** بثلاث قيم (تلقائي / عربي / AIUEO) يُحفظ لكل مستخدم، و**معايرة صوت** تتكلم فيها ثوانٍ فيضبط النظام عتبة الفتح والتضخيم على صوتك وميكروفونك.
 
@@ -78,46 +78,46 @@
 
 | التخطيط | الرابط | المقاس |
 | --- | --- | --- |
-| عمودي (TikTok / Reels / Shorts) | `?stream=1&layout=vertical&fps=60` | 1080×1920 |
-| أفقي (Twitch / YouTube) | `?stream=1&layout=horizontal&fps=60` | 1920×1080 |
+| عمودي (TikTok / Reels / Shorts) | <span dir="ltr">`?stream=1&layout=vertical&fps=60`</span> | <span dir="ltr">1080×1920</span> |
+| أفقي (Twitch / YouTube) | <span dir="ltr">`?stream=1&layout=horizontal&fps=60`</span> | <span dir="ltr">1920×1080</span> |
 
 - خلفية شفافة حقيقية (alpha) لا كروما خضراء.
 - لا شريط أدوات ولا لوحات ولا نوافذ منبثقة ولا سطر حقوق ولا شعار EYB Tech.
-- مسرح بمقاس ثابت لا يتغيّر مع حجم النافذة، وحد أعلى للإطارات (`fps=24|30|48|60`، والافتراضي 60) ليبقى المصدر مستقرًا في التسجيل.
-- نافذة **«وضع البث»** في الشريط العلوي فيها الرابطان جاهزين للنسخ، ويمكن إضافة `&char=<id>` لاختيار الشخصية و`&mode=demo` أو `cursor` لطريقة الحركة.
-- دليل عربي كامل خطوة بخطوة في [`docs/OBS-AR.md`](./docs/OBS-AR.md): مصدر Browser، المقاسات، الشفافية، وطريقة OBS Virtual Camera للتطبيقات التي تقبل كاميرا فقط.
+- مسرح بمقاس ثابت لا يتغيّر مع حجم النافذة، وحد أعلى للإطارات (<span dir="ltr">`fps=24|30|48|60`</span>، والافتراضي 60) ليبقى المصدر مستقرًا في التسجيل.
+- نافذة **«وضع البث»** في الشريط العلوي فيها الرابطان جاهزين للنسخ، ويمكن إضافة <span dir="ltr">`&char=<id>`</span> لاختيار الشخصية و<span dir="ltr">`&mode=demo`</span> أو <span dir="ltr">`cursor`</span> لطريقة الحركة.
+- دليل عربي كامل خطوة بخطوة في [<span dir="ltr">`docs/OBS-AR.md`</span>](./docs/OBS-AR.md): مصدر Browser، المقاسات، الشفافية، وطريقة OBS Virtual Camera للتطبيقات التي تقبل كاميرا فقط.
 
 ### ٤. الهوية والعلامة
 
 - شعار **EYB Tech** الأفقي في الشريط العلوي بدل رابط النص القديم، ونسخة سوداء على الترويسة الفاتحة وبيضاء على الداكنة، ويشير إلى [eybtech.com](https://eybtech.com).
 - سطر حقوق داخل التطبيق (في نافذة «عن» وتذييل المفتش) لا يظهر على المسرح ولا في وضع البث إطلاقًا.
-- اسم التطبيق واسم التبويب ونافذة المسرح المصغّر وصورة المشاركة (PiP) تأتي كلها من مكان واحد: `src/brand.ts` (`APP_NAME = 'EYB Live2D Studio'`)، مع تحديث `index.html` و`manifest.webmanifest`.
+- اسم التطبيق واسم التبويب ونافذة المسرح المصغّر وصورة المشاركة (PiP) تأتي كلها من مكان واحد: <span dir="ltr">`src/brand.ts`</span> (<span dir="ltr">`APP_NAME = 'EYB Live2D Studio'`</span>)، مع تحديث <span dir="ltr">`index.html`</span> و<span dir="ltr">`manifest.webmanifest`</span>.
 - أُزيلت فقاعة الدعاية التي كانت تُفتح تلقائيًا تحت الشعار، مع نصوصها في اللغات الست.
 
 ### ٥. الشخصيات
 
-- الشخصية المختارة تُحفظ في `localStorage` وتبقى متزامنة مع `?char=` في الرابط (الرابط يفوز عند التحميل، و`history.replaceState` عند التبديل).
-- الإكسسوارات الملبوسة ومجموعة المسرح صارت لكل شخصية على حدة (`live2d-studio-worn-accessories:<id>` و`live2d-studio-cast:<id>`)، فلا تتبدّل ملابس شخصية عند تبديل أخرى.
+- الشخصية المختارة تُحفظ في <span dir="ltr">`localStorage`</span> وتبقى متزامنة مع <span dir="ltr">`?char=`</span> في الرابط (الرابط يفوز عند التحميل، و<span dir="ltr">`history.replaceState`</span> عند التبديل).
+- الإكسسوارات الملبوسة ومجموعة المسرح صارت لكل شخصية على حدة (<span dir="ltr">`live2d-studio-worn-accessories:<id>`</span> و<span dir="ltr">`live2d-studio-cast:<id>`</span>)، فلا تتبدّل ملابس شخصية عند تبديل أخرى.
 - صورة مصغّرة حقيقية لكل شخصية في قائمة التبديل، مأخوذة من صور الحزمة، وتُخفى بهدوء إذا فشل تحميلها.
 
 ### ٦. سيرفر الإنتاج
 
 قبل هذا التغيير كانت الجسور المحلية موجودة داخل سيرفر Vite للتطوير فقط، فلم تكن نسخة مبنية تستطيع تشغيل بث بلا أدوات تطوير.
 
-- `server/productionServer.ts` يخدم `dist/` (مع رجوع SPA وترويسات تخزين وحماية من الخروج عن المجلد) ويشغّل الجسور الأربعة من عملية Node عادية: الرفيق العائم، قائد الوكيل، عدّاد الحضور، وتتبّع الوجه من الآيفون.
-- كل جسر محمي برمز جلسة يُولَّد كل تشغيل، يُسلَّم في كوكي `HttpOnly` و`SameSite=Strict`، مع فحص العنوان المحلي وترويسة `Host` والأصل نفسه.
+- <span dir="ltr">`server/productionServer.ts`</span> يخدم <span dir="ltr">`dist/`</span> (مع رجوع SPA وترويسات تخزين وحماية من الخروج عن المجلد) ويشغّل الجسور الأربعة من عملية Node عادية: الرفيق العائم، قائد الوكيل، عدّاد الحضور، وتتبّع الوجه من الآيفون.
+- كل جسر محمي برمز جلسة يُولَّد كل تشغيل، يُسلَّم في كوكي <span dir="ltr">`HttpOnly`</span> و<span dir="ltr">`SameSite=Strict`</span>، مع فحص العنوان المحلي وترويسة <span dir="ltr">`Host`</span> والأصل نفسه.
 - نبضة كل ٢٥ ثانية، وقطع أي اتصال صامت أكثر من ٧٠ ثانية، وإعادة اتصال تلقائية في الواجهة بتراجع تدريجي.
-- السيرفر يحقن `window.__LANG_CORE_BRIDGE__` في الصفحة، فتعرف الواجهة أن عليها الاتصال بقائد الوكيل في الإنتاج أيضًا.
-- التفاصيل والمتغيّرات والأخطاء الشائعة في [`docs/PRODUCTION-SERVER-AR.md`](./docs/PRODUCTION-SERVER-AR.md).
+- السيرفر يحقن <span dir="ltr">`window.__LANG_CORE_BRIDGE__`</span> في الصفحة، فتعرف الواجهة أن عليها الاتصال بقائد الوكيل في الإنتاج أيضًا.
+- التفاصيل والمتغيّرات والأخطاء الشائعة في [<span dir="ltr">`docs/PRODUCTION-SERVER-AR.md`</span>](./docs/PRODUCTION-SERVER-AR.md).
 
 ### الإصلاحات
 
 | المشكلة | الإصلاح | الكوميت |
 | --- | --- | --- |
-| مقاسات التخطيط في نافذة وضع البث كانت تنعكس في الواجهة العربية: 1080×1920 تُعرض 1920×1080، لأن خوارزمية الاتجاه تعيد ترتيب الأرقام حول علامة الضرب. | التسمية والمقاس صارا عنصرين منفصلين، والمقاس معزول LTR، والسطران يُبنيان من مصدر واحد `streamLayouts()` مع اختبار يثبّت مقاس كل تخطيط. | `9538167` |
-| تبويبات المفتش لا تتسع بالعربية، وصف المفاتيح وسطر AIUEO ينعكسان. | توسيع التبويبات في CSS، وإبقاء المفاتيح وسطر AIUEO في اتجاه LTR. | `4627588` |
-| أيقونات التطبيق كانت مبنية من ملفات الموقع المقصوصة: لوحات مربعة قُصّت منها الحافة اليمنى للشعار، و`favicon.ico` بحجم صفر بايت. | أُعيد بناء كل الأيقونات من الشعار الأفقي: قصّ المربع بدقة كاملة ثم توسيطه على لوحة مربعة — favicon 32، PWA 192 و512، وأيقونة Apple على خلفية بيضاء. | `687d474` |
-| الجسور المحلية موجودة في سيرفر التطوير فقط. | سيرفر إنتاج مستقل، و12 اختبارًا وحديًا واختبار شامل يشغّل السيرفر الحقيقي على منفذ حر. | `1780e1c`، `371b7f4` |
+| مقاسات التخطيط في نافذة وضع البث كانت تنعكس في الواجهة العربية: <span dir="ltr">1080×1920</span> تُعرض <span dir="ltr">1920×1080</span>، لأن خوارزمية الاتجاه تعيد ترتيب الأرقام حول علامة الضرب. | التسمية والمقاس صارا عنصرين منفصلين، والمقاس معزول LTR، والسطران يُبنيان من مصدر واحد <span dir="ltr">`streamLayouts()`</span> مع اختبار يثبّت مقاس كل تخطيط. | <span dir="ltr">`9538167`</span> |
+| تبويبات المفتش لا تتسع بالعربية، وصف المفاتيح وسطر AIUEO ينعكسان. | توسيع التبويبات في CSS، وإبقاء المفاتيح وسطر AIUEO في اتجاه LTR. | <span dir="ltr">`4627588`</span> |
+| أيقونات التطبيق كانت مبنية من ملفات الموقع المقصوصة: لوحات مربعة قُصّت منها الحافة اليمنى للشعار، و<span dir="ltr">`favicon.ico`</span> بحجم صفر بايت. | أُعيد بناء كل الأيقونات من الشعار الأفقي: قصّ المربع بدقة كاملة ثم توسيطه على لوحة مربعة — favicon 32، PWA 192 و512، وأيقونة Apple على خلفية بيضاء. | <span dir="ltr">`687d474`</span> |
+| الجسور المحلية موجودة في سيرفر التطوير فقط. | سيرفر إنتاج مستقل، و12 اختبارًا وحديًا واختبار شامل يشغّل السيرفر الحقيقي على منفذ حر. | <span dir="ltr">`1780e1c`</span>، <span dir="ltr">`371b7f4`</span> |
 
 ### الحالة
 
@@ -140,7 +140,7 @@
 
 ### ما تحتاجه
 
-- **Node.js 22** — نفس النسخة التي يستخدمها CI في `.github/workflows/`.
+- **Node.js 22** — نفس النسخة التي يستخدمها CI في <span dir="ltr">`.github/workflows/`</span>.
 - npm.
 - متصفح حديث يدعم WebGL2. الكاميرا والميكروفون اختياريان، ويُطلبان بإذنك.
 
@@ -167,7 +167,7 @@ npm run build      # tsc --noEmit ثم vite build إلى dist/
 
 <div dir="rtl">
 
-الحزمة الناتجة مستقلة تمامًا (`base: './'`) بلا أي اعتماد على CDN خارجي.
+الحزمة الناتجة مستقلة تمامًا (<span dir="ltr">`base: './'`</span>) بلا أي اعتماد على CDN خارجي.
 
 ### تشغيل نسخة الإنتاج
 
@@ -182,11 +182,11 @@ npm run start:build  # يبني ثم يشغّل في خطوة واحدة
 
 | المتغيّر | الافتراضي | المعنى |
 | --- | --- | --- |
-| `PORT` | `4173` | منفذ السيرفر |
-| `HOST` | `127.0.0.1` | العنوان الذي يستمع عليه؛ لا تغيّره إلى `0.0.0.0` إلا إذا أردت الوصول من جهاز آخر |
-| `LANG_CORE_TOKEN` | يُولَّد عشوائيًا كل تشغيل | رمز الجلسة الذي يحمي الجسور؛ ثبّته إذا احتاج سكربت خارجي أن يعرفه مسبقًا |
-| `LANG_CORE_ALLOW_LAN` | غير مفعّل | `1` يسمح بالوصول من الشبكة المحلية، مثلًا OBS على جهاز ثانٍ |
-| `LANG_CORE_DIST` | `dist/` | مجلد الحزمة المبنية الذي يُخدم |
+| <span dir="ltr">`PORT`</span> | <span dir="ltr">`4173`</span> | منفذ السيرفر |
+| <span dir="ltr">`HOST`</span> | <span dir="ltr">`127.0.0.1`</span> | العنوان الذي يستمع عليه؛ لا تغيّره إلى <span dir="ltr">`0.0.0.0`</span> إلا إذا أردت الوصول من جهاز آخر |
+| <span dir="ltr">`LANG_CORE_TOKEN`</span> | يُولَّد عشوائيًا كل تشغيل | رمز الجلسة الذي يحمي الجسور؛ ثبّته إذا احتاج سكربت خارجي أن يعرفه مسبقًا |
+| <span dir="ltr">`LANG_CORE_ALLOW_LAN`</span> | غير مفعّل | <span dir="ltr">`1`</span> يسمح بالوصول من الشبكة المحلية، مثلًا OBS على جهاز ثانٍ |
+| <span dir="ltr">`LANG_CORE_DIST`</span> | <span dir="ltr">`dist/`</span> | مجلد الحزمة المبنية الذي يُخدم |
 
 ### النشر على Cloudflare Workers
 
@@ -198,7 +198,7 @@ npm run deploy
 
 <div dir="rtl">
 
-النشر التلقائي يعمل من GitHub Actions عند إصدار **Release** (`.github/workflows/deploy.yml`). أضف السرّين `CLOUDFLARE_API_TOKEN` و`CLOUDFLARE_ACCOUNT_ID` في إعدادات المستودع، ثم أنشئ إصدارًا. وللنشر اليدوي: **Actions ← Deploy Cloudflare Workers ← Run workflow**.
+النشر التلقائي يعمل من GitHub Actions عند إصدار **Release** (<span dir="ltr">`.github/workflows/deploy.yml`</span>). أضف السرّين <span dir="ltr">`CLOUDFLARE_API_TOKEN`</span> و<span dir="ltr">`CLOUDFLARE_ACCOUNT_ID`</span> في إعدادات المستودع، ثم أنشئ إصدارًا. وللنشر اليدوي: **Actions ← Deploy Cloudflare Workers ← Run workflow**.
 
 ### الاختبارات
 
@@ -258,13 +258,13 @@ The same steps, in English, for anyone reading this repo in English:
 
 ## الشخصيات وإضافة شخصية جديدة
 
-حزم الشخصيات في `src/characters/`: حزمة `langcore` الأصلية وحزمة `dafeiyu`. لإضافة شخصية، أنشئ مجلدًا جديدًا داخل `src/characters/` وسجّله في السجل، مع أصولك أنت — لا تخلط أصولًا جديدة بأصول المستودع الأصلي.
+حزم الشخصيات في <span dir="ltr">`src/characters/`</span>: حزمة <span dir="ltr">`langcore`</span> الأصلية وحزمة <span dir="ltr">`dafeiyu`</span>. لإضافة شخصية، أنشئ مجلدًا جديدًا داخل <span dir="ltr">`src/characters/`</span> وسجّله في السجل، مع أصولك أنت — لا تخلط أصولًا جديدة بأصول المستودع الأصلي.
 
-لبناء شخصية من شيت واحد، المستودع يضم مهارة وكيل جاهزة ومجرّبة في [`.agents/skills/nb3-live2d-studio/SKILL.md`](./.agents/skills/nb3-live2d-studio/SKILL.md): انسخ المجلد إلى مساحة عملك، وأعطِ الوكيل شيت الشخصية، واطلب منه اتباع `nb3-live2d-studio`. المهارة تشرح تقسيم الشيت إلى 47 طبقة، ومحرك WebGL2، وفيزياء الهيكل، وواجهة الاستوديو وتتبّع الوجه، ثم التغليف والفحص البصري والنشر.
+لبناء شخصية من شيت واحد، المستودع يضم مهارة وكيل جاهزة ومجرّبة في [<span dir="ltr">`.agents/skills/nb3-live2d-studio/SKILL.md`</span>](./.agents/skills/nb3-live2d-studio/SKILL.md): انسخ المجلد إلى مساحة عملك، وأعطِ الوكيل شيت الشخصية، واطلب منه اتباع <span dir="ltr">`nb3-live2d-studio`</span>. المهارة تشرح تقسيم الشيت إلى 47 طبقة، ومحرك WebGL2، وفيزياء الهيكل، وواجهة الاستوديو وتتبّع الوجه، ثم التغليف والفحص البصري والنشر.
 
 ### ترخيص شخصية سلطان
 
-أصول شخصية **سلطان** — الصور والطبقات والهيكل في `public/characters/soltan/**` — مرخّصة بـ **CC BY-NC-ND 4.0** في ملف [`public/characters/soltan/LICENSE.md`](./public/characters/soltan/LICENSE.md). باختصار: يمكن لأي شخص مشاركتها مع نسبة العمل إلى صاحبه، ولا يجوز استخدامها تجاريًا، ولا يجوز توزيع نسخ معدّلة منها.
+أصول شخصية **سلطان** — الصور والطبقات والهيكل في <span dir="ltr">`public/characters/soltan/**`</span> — مرخّصة بـ **CC BY-NC-ND 4.0** في ملف [<span dir="ltr">`public/characters/soltan/LICENSE.md`</span>](./public/characters/soltan/LICENSE.md). باختصار: يمكن لأي شخص مشاركتها مع نسبة العمل إلى صاحبه، ولا يجوز استخدامها تجاريًا، ولا يجوز توزيع نسخ معدّلة منها.
 
 وهذا ليس حماية تقنية ولا يمنع النسخ: الأصول ملفات صور مفتوحة يستطيع أي أحد تنزيلها، والترخيص يقول ما يُسمح به فقط، وتطبيقه مسألة قانونية لا مسألة تقنية. وهو لا يمنع أحدًا من رسم شخصية أخرى شبيهة، ولا يغيّر ترخيص الكود (AGPL-3.0) ولا ترخيص أصول شخصية LangCore المدمجة.
 
@@ -272,15 +272,15 @@ The same steps, in English, for anyone reading this repo in English:
 
 | الملف | ما فيه |
 | --- | --- |
-| [`docs/character-creation-guide-ar.md`](./docs/character-creation-guide-ar.md) | دليل صناعة شخصية من شيت واحد: ورقة المواصفات، معايير التصميم، الطبقات الـ47، ملف الهيكل، معايير القبول، والحقوق |
-| [`docs/ROADMAP-AR.md`](./docs/ROADMAP-AR.md) | خطة التطوير بالعربية: ما تم، وما هو قادم، والقواعد التي تحكم كل مرحلة |
-| [`docs/OBS-AR.md`](./docs/OBS-AR.md) | وضع البث مع OBS وOBS Virtual Camera، والأداء، والأخطاء الشائعة |
-| [`docs/PRODUCTION-SERVER-AR.md`](./docs/PRODUCTION-SERVER-AR.md) | سيرفر الإنتاج: التشغيل، المتغيّرات، حماية الجسور، الاختبار الآلي |
-| [`docs/FAQ_REMAKE.md`](./docs/FAQ_REMAKE.md) | أسئلة شائعة عند إعادة بناء شخصية (حصة 503، تفريغ الخلفية، عيوب العين) |
-| [`docs/LIVE2D_BEST_PRACTICES.md`](./docs/LIVE2D_BEST_PRACTICES.md) | أفضل ممارسات إنتاج Live2D بمستوى تجاري، وبنية الويب مفتوحة المصدر |
-| [`docs/AGENT_DRIVER_GUIDE.md`](./docs/AGENT_DRIVER_GUIDE.md) | جسر قائد الوكيل: تشغيل الشخصية برمجيًا من وكيل ذكاء اصطناعي |
-| [`docs/HOLO_CARD_PIPELINE.md`](./docs/HOLO_CARD_PIPELINE.md) | مسار بطاقة الهولو 2.5D والقالب الأكريليكي الشفاف ثلاثي الأبعاد |
-| [`docs/ASSETS_LICENSE.md`](./docs/ASSETS_LICENSE.md) | ترخيص الأصول الفنية |
+| [<span dir="ltr">`docs/character-creation-guide-ar.md`</span>](./docs/character-creation-guide-ar.md) | دليل صناعة شخصية من شيت واحد: ورقة المواصفات، معايير التصميم، الطبقات الـ47، ملف الهيكل، معايير القبول، والحقوق |
+| [<span dir="ltr">`docs/ROADMAP-AR.md`</span>](./docs/ROADMAP-AR.md) | خطة التطوير بالعربية: ما تم، وما هو قادم، والقواعد التي تحكم كل مرحلة |
+| [<span dir="ltr">`docs/OBS-AR.md`</span>](./docs/OBS-AR.md) | وضع البث مع OBS وOBS Virtual Camera، والأداء، والأخطاء الشائعة |
+| [<span dir="ltr">`docs/PRODUCTION-SERVER-AR.md`</span>](./docs/PRODUCTION-SERVER-AR.md) | سيرفر الإنتاج: التشغيل، المتغيّرات، حماية الجسور، الاختبار الآلي |
+| [<span dir="ltr">`docs/FAQ_REMAKE.md`</span>](./docs/FAQ_REMAKE.md) | أسئلة شائعة عند إعادة بناء شخصية (حصة 503، تفريغ الخلفية، عيوب العين) |
+| [<span dir="ltr">`docs/LIVE2D_BEST_PRACTICES.md`</span>](./docs/LIVE2D_BEST_PRACTICES.md) | أفضل ممارسات إنتاج Live2D بمستوى تجاري، وبنية الويب مفتوحة المصدر |
+| [<span dir="ltr">`docs/AGENT_DRIVER_GUIDE.md`</span>](./docs/AGENT_DRIVER_GUIDE.md) | جسر قائد الوكيل: تشغيل الشخصية برمجيًا من وكيل ذكاء اصطناعي |
+| [<span dir="ltr">`docs/HOLO_CARD_PIPELINE.md`</span>](./docs/HOLO_CARD_PIPELINE.md) | مسار بطاقة الهولو 2.5D والقالب الأكريليكي الشفاف ثلاثي الأبعاد |
+| [<span dir="ltr">`docs/ASSETS_LICENSE.md`</span>](./docs/ASSETS_LICENSE.md) | ترخيص الأصول الفنية |
 
 ## الفريق
 
@@ -291,7 +291,7 @@ The same steps, in English, for anyone reading this repo in English:
 
 الموقع: [eybtech.com](https://eybtech.com)
 
-اسم EYB Tech وشعارها علامتان تجاريتان لـ EYB Tech وغير مشمولتين بترخيص AGPL-3.0 (انظر [`public/brand/README.md`](./public/brand/README.md)). إشعارات حقوق المشروع الأصلي والترخيص تبقى كما هي، وهذا السطر إضافة إليها لا بديل عنها.
+اسم EYB Tech وشعارها علامتان تجاريتان لـ EYB Tech وغير مشمولتين بترخيص AGPL-3.0 (انظر [<span dir="ltr">`public/brand/README.md`</span>](./public/brand/README.md)). إشعارات حقوق المشروع الأصلي والترخيص تبقى كما هي، وهذا السطر إضافة إليها لا بديل عنها.
 
 ## المشروع الأصلي
 
@@ -301,21 +301,21 @@ The same steps, in English, for anyone reading this repo in English:
 [lisa-eyb-work/langcore-live2d-studio](https://github.com/lisa-eyb-work/langcore-live2d-studio).
 
 - المستودع الأصلي يبقى كما هو: لا دفع إليه، ولا طلب دمج عليه.
-- ترخيص AGPL-3.0 وكل إشعارات حقوق النشر في `src/` و`scripts/` و`.agents/` والإعدادات باقية كما هي، وأصول الشخصيات تحت CC BY-NC-ND 4.0.
+- ترخيص AGPL-3.0 وكل إشعارات حقوق النشر في <span dir="ltr">`src/`</span> و<span dir="ltr">`scripts/`</span> و<span dir="ltr">`.agents/`</span> والإعدادات باقية كما هي، وأصول الشخصيات تحت CC BY-NC-ND 4.0.
 - ما أضفناه فوق المشروع الأصلي مسجّل في تاريخ كوميتات هذه النسخة، ومفصّل في أول هذا الملف.
 
 ## الترخيص
 
 ترخيص مزدوج النطاق، كود وأصول:
 
-- **الكود** (`src/`، `scripts/`، `.agents/`، الإعدادات): [GNU AGPL-3.0](./LICENSE). نشر نسخة معدّلة كخدمة مستضافة يستلزم إتاحة تعديلاتك.
-- **أصول الشخصيات والوسائط** (`public/model/`، `docs/*.png|jpg|gif`): [CC BY-NC-ND 4.0](./docs/ASSETS_LICENSE.md) — للاستخدام غير التجاري والعرض فقط، والاستخدام التجاري يحتاج إذنًا كتابيًا.
-- **أصول شخصية سلطان** (`public/characters/soltan/**`): [CC BY-NC-ND 4.0](./public/characters/soltan/LICENSE.md).
-- **أصول MediaPipe** (`public/mediapipe/`): Apache-2.0.
+- **الكود** (<span dir="ltr">`src/`</span>، <span dir="ltr">`scripts/`</span>، <span dir="ltr">`.agents/`</span>، الإعدادات): [GNU AGPL-3.0](./LICENSE). نشر نسخة معدّلة كخدمة مستضافة يستلزم إتاحة تعديلاتك.
+- **أصول الشخصيات والوسائط** (<span dir="ltr">`public/model/`</span>، <span dir="ltr">`docs/*.png|jpg|gif`</span>): [CC BY-NC-ND 4.0](./docs/ASSETS_LICENSE.md) — للاستخدام غير التجاري والعرض فقط، والاستخدام التجاري يحتاج إذنًا كتابيًا.
+- **أصول شخصية سلطان** (<span dir="ltr">`public/characters/soltan/**`</span>): [CC BY-NC-ND 4.0](./public/characters/soltan/LICENSE.md).
+- **أصول MediaPipe** (<span dir="ltr">`public/mediapipe/`</span>): Apache-2.0.
 
 ## المساهمة
 
-المستودع الأصلي يشترط **Issue أولًا ثم PR**، ويرفض CI أي طلب دمج لا يذكر `Fixes #N` أو `Closes` أو `Resolves` لـ Issue في المستودع. انظر [CONTRIBUTING.md](./.github/CONTRIBUTING.md). في هذه النسخة، فريق EYB Tech يعمل مباشرة على `main`.
+المستودع الأصلي يشترط **Issue أولًا ثم PR**، ويرفض CI أي طلب دمج لا يذكر <span dir="ltr">`Fixes #N`</span> أو <span dir="ltr">`Closes`</span> أو <span dir="ltr">`Resolves`</span> لـ Issue في المستودع. انظر [CONTRIBUTING.md](./.github/CONTRIBUTING.md). في هذه النسخة، فريق EYB Tech يعمل مباشرة على <span dir="ltr">`main`</span>.
 
 ## روابط المشروع الأصلي
 
@@ -329,6 +329,6 @@ The same steps, in English, for anyone reading this repo in English:
 
 ---
 
-لمحة عن الاستوديو على الحاسب والجوال، ومكتبة شخصيات صنعها المجتمع، موجودة في النسخة الإنجليزية: [`README.en.md`](./README.en.md).
+لمحة عن الاستوديو على الحاسب والجوال، ومكتبة شخصيات صنعها المجتمع، موجودة في النسخة الإنجليزية: [<span dir="ltr">`README.en.md`</span>](./README.en.md).
 
 </div>
