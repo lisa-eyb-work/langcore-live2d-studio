@@ -4,6 +4,7 @@ import { OneEuroFilter } from './bezierWarp.ts';
 import { computeEyeAndGazeParams } from './petFaceCompensation.ts';
 import { mapVBridgerFineMouthAndNose } from './vbridgerMouth.ts';
 import { computeArkitMouthCheekParams } from './arkitMouthCheek.ts';
+import { micMeterPercent, micOpenFromRms, smoothTowards } from './micLevel.ts';
 
 interface CalibrationOffsets {
   yaw: number;
@@ -740,6 +741,11 @@ export interface AudioLipSyncAnalyzerOptions {
   resumeRetryCooldownMs?: number;
 }
 
+export interface MicInputDevice {
+  deviceId: string;
+  label: string;
+}
+
 export class AudioLipSyncAnalyzer {
   private ctx: AudioContext | null = null;
   private sourceNode: MediaStreamAudioSourceNode | null = null;
@@ -757,6 +763,11 @@ export class AudioLipSyncAnalyzer {
   private readonly getUserMediaImpl?: (constraints: MediaStreamConstraints) => Promise<MediaStream>;
   private readonly audioResumeTimeoutMs: number;
   private readonly resumeRetryCooldownMs: number;
+  private muted = false;
+  private deviceId: string | null = null;
+  private level = 0;
+  private lastSampleAt = -1;
+  private lastSampleRms = 0;
 
   constructor(options?: AudioLipSyncAnalyzerOptions) {
     this.audioContextCtor = options?.audioContextCtor;
@@ -859,7 +870,7 @@ export class AudioLipSyncAnalyzer {
     });
   }
 
-  public async start(onEnded?: () => void): Promise<void> {
+  public async start(deviceId?: string | null, onEnded?: () => void): Promise<void> {
     this.stop();
     const seq = ++this.sessionSeq;
 
@@ -891,12 +902,29 @@ export class AudioLipSyncAnalyzer {
     }
 
     try {
-      const stream = await requestUserMedia({ audio: true, video: false });
+      const base: MediaTrackConstraints = {
+        // Raw signal: browser DSP would flatten the speech envelope we lip-sync on.
+        echoCancellation: false,
+        noiseSuppression: false,
+        autoGainControl: false,
+      };
+      let stream: MediaStream;
+      try {
+        stream = await requestUserMedia({
+          audio: deviceId ? { ...base, deviceId: { exact: deviceId } } : base,
+          video: false,
+        });
+      } catch (error) {
+        if (!deviceId) throw error;
+        // The chosen device was unplugged between listing and opening: fall back.
+        stream = await requestUserMedia({ audio: base, video: false });
+      }
       if (seq !== this.sessionSeq) {
         stream.getTracks().forEach((t) => t.stop());
         return;
       }
       this.stream = stream;
+      this.deviceId = stream.getAudioTracks()[0]?.getSettings().deviceId ?? deviceId ?? null;
       for (const track of stream.getAudioTracks()) {
         track.addEventListener('ended', () => {
           if (seq !== this.sessionSeq) return;
@@ -953,6 +981,9 @@ export class AudioLipSyncAnalyzer {
     }
     this.resumeInFlight = false;
     this.lastResumeAttemptMs = -Infinity;
+    this.level = 0;
+    this.lastSampleAt = -1;
+    this.lastSampleRms = 0;
     if (this.sourceNode) {
       try {
         this.sourceNode.disconnect();
@@ -984,6 +1015,10 @@ export class AudioLipSyncAnalyzer {
 
   public getMouthOpen(): number {
     if (!this.analyser || !this.data) return 0;
+    if (this.muted) {
+      this.smoothVol = 0;
+      return 0;
+    }
     if (this.ctx && this.ctx.state !== 'running') {
       if (this.ctx.state !== 'closed') {
         this.attachGestureUnlock(this.ctx, this.sessionSeq);
@@ -1010,6 +1045,18 @@ export class AudioLipSyncAnalyzer {
     if (this.removeGestureUnlock) {
       this.detachGestureUnlock();
     }
+    const rms = this.sampleRms();
+    const target = micOpenFromRms(rms);
+    this.smoothVol = smoothTowards(this.smoothVol, target);
+    return this.smoothVol;
+  }
+
+  /** Reads the analyser at most once per animation frame, for both the mouth and the meter. */
+  private sampleRms(): number {
+    if (!this.analyser || !this.data) return 0;
+    const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    if (now - this.lastSampleAt < 8) return this.lastSampleRms;
+    this.lastSampleAt = now;
     this.analyser.getByteTimeDomainData(this.data);
     let sum = 0;
     for (let i = 0; i < this.data.length; i++) {
@@ -1017,8 +1064,39 @@ export class AudioLipSyncAnalyzer {
       sum += n * n;
     }
     const rms = Math.sqrt(sum / this.data.length);
-    const raw = clamp((rms - 0.018) * 6.5, 0, 1);
-    this.smoothVol += (raw - this.smoothVol) * 0.38;
-    return this.smoothVol;
+    this.lastSampleRms = rms;
+    this.level += (rms - this.level) * 0.25;
+    return rms;
+  }
+
+  public setMuted(muted: boolean): void {
+    this.muted = muted;
+    if (muted) this.smoothVol = 0;
+  }
+
+  public isMuted(): boolean {
+    return this.muted;
+  }
+
+  public getDeviceId(): string | null {
+    return this.deviceId;
+  }
+
+  /** Smoothed RMS of the last sampled frame, 0-100 for the level meter. */
+  public getLevelPercent(): number {
+    this.sampleRms();
+    return micMeterPercent(this.level);
+  }
+
+  /** Input devices, with labels once microphone permission has been granted. */
+  public static async listInputDevices(fallbackLabel: string): Promise<MicInputDevice[]> {
+    if (typeof navigator === 'undefined' || !navigator.mediaDevices?.enumerateDevices) return [];
+    const devices = await navigator.mediaDevices.enumerateDevices();
+    return devices
+      .filter((d) => d.kind === 'audioinput')
+      .map((d) => ({
+        deviceId: d.deviceId,
+        label: (d.label || '').trim() || fallbackLabel,
+      }));
   }
 }

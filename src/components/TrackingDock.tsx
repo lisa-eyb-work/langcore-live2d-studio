@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ChevronDown,
   ChevronUp,
@@ -22,6 +22,7 @@ import {
   WifiOff,
 } from 'lucide-react';
 import type { ObsBridgeStatus } from '../types/obsBridge';
+import type { MicInputDevice } from '../engine/faceTracker';
 import {
   VOWEL_PRESETS,
   type FaceTrackingConfig,
@@ -67,6 +68,13 @@ interface TrackingDockProps {
   onToggleAudioLipSync: () => void;
   audioActive: boolean;
   audioStarting: boolean;
+  micMuted: boolean;
+  onToggleMicMute: () => void;
+  micDeviceId: string | null;
+  micDevices: MicInputDevice[];
+  onChangeMicDevice: (deviceId: string | null) => void;
+  onRefreshMicDevices: () => void;
+  getMicLevel: () => number;
   videoRef: React.RefObject<HTMLVideoElement | null>;
   overlayCanvasRef: React.RefObject<HTMLCanvasElement | null>;
   trackingSource: TrackingSource;
@@ -84,6 +92,133 @@ interface TrackingDockProps {
   obsLockView?: boolean;
   onToggleObsLockView?: () => void;
 }
+
+interface MicPanelProps {
+  muted: boolean;
+  onToggleMute: () => void;
+  devices: MicInputDevice[];
+  deviceId: string | null;
+  onChangeDevice: (deviceId: string | null) => void;
+  onRefresh: () => void;
+  getLevel: () => number;
+}
+
+/**
+ * Live microphone controls: level meter, input device and mute.
+ * The meter reads the analyser straight from the animation loop and writes a
+ * width, so it never re-renders React while the streamer is talking.
+ */
+const MicPanel: React.FC<MicPanelProps> = ({
+  muted,
+  onToggleMute,
+  devices,
+  deviceId,
+  onChangeDevice,
+  onRefresh,
+  getLevel,
+}) => {
+  const { t } = useI18n();
+  const barRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    let raf = 0;
+    let last = 0;
+    const tick = (now: number) => {
+      raf = requestAnimationFrame(tick);
+      if (now - last < 60) return;
+      last = now;
+      const el = barRef.current;
+      if (el) el.style.width = `${muted ? 0 : getLevel()}%`;
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [getLevel, muted]);
+
+  return (
+    <div
+      className="flex flex-col gap-1 p-2 rounded-[11px]"
+      style={{ background: 'var(--md-sys-color-surface-container)' }}
+    >
+      <div className="flex items-center gap-1.5">
+        <div
+          className="flex-1 min-w-0 h-1.5 rounded-full overflow-hidden"
+          style={{ background: 'var(--md-sys-color-surface-container-highest)' }}
+          role="meter"
+          aria-label={t.micLevel}
+        >
+          <div
+            ref={barRef}
+            className="h-full rounded-full"
+            style={{
+              width: '0%',
+              background: muted ? 'var(--md-sys-color-outline)' : 'var(--md-sys-color-tertiary)',
+            }}
+          />
+        </div>
+        <button
+          type="button"
+          onClick={onToggleMute}
+          aria-pressed={muted}
+          aria-label={muted ? t.micUnmute : t.micMute}
+          title={muted ? t.micUnmute : t.micMute}
+          className="md3-interactive shrink-0 h-6 px-1.5 rounded-full flex items-center gap-1 text-[10px] font-semibold cursor-pointer"
+          style={{
+            background: muted
+              ? 'var(--md-sys-color-error-container)'
+              : 'var(--md-sys-color-tertiary-container)',
+            color: muted
+              ? 'var(--md-sys-color-on-error-container)'
+              : 'var(--md-sys-color-on-tertiary-container)',
+          }}
+        >
+          {muted ? <MicOff className="w-3 h-3" /> : <Mic className="w-3 h-3" />}
+          <span>{muted ? t.micUnmute : t.micMute}</span>
+        </button>
+      </div>
+
+      <div className="flex items-center gap-1">
+        <select
+          value={deviceId ?? ''}
+          onChange={(e) => onChangeDevice(e.target.value || null)}
+          aria-label={t.micInputDevice}
+          title={t.micLocalOnly}
+          className="flex-1 min-w-0 h-6 rounded-md px-1 text-[10.5px] cursor-pointer"
+          style={{
+            background: 'var(--md-sys-color-surface-container-high)',
+            color: 'var(--md-sys-color-on-surface)',
+            border: '1px solid var(--md-sys-color-outline-variant)',
+          }}
+        >
+          <option value="">{t.micInputDefault}</option>
+          {devices
+            .filter((d) => d.deviceId !== 'default')
+            .map((d) => (
+              <option key={d.deviceId} value={d.deviceId}>
+                {d.label}
+              </option>
+            ))}
+        </select>
+        <button
+          type="button"
+          onClick={onRefresh}
+          title={t.micRefresh}
+          aria-label={t.micRefresh}
+          className="md3-interactive shrink-0 h-6 w-6 rounded-md flex items-center justify-center cursor-pointer"
+          style={{
+            background: 'var(--md-sys-color-surface-container-high)',
+            color: 'var(--md-sys-color-on-surface-variant)',
+          }}
+        >
+          <Mic className="w-3 h-3" />
+        </button>
+      </div>
+
+      <p className="text-[9px] leading-snug text-[var(--md-sys-color-on-surface-variant)]">
+        {devices.length === 0 ? t.micNoDevices : t.micLocalOnly}
+      </p>
+    </div>
+  );
+};
 
 export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
   activeExpressionId,
@@ -109,6 +244,13 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
   onToggleAudioLipSync,
   audioActive,
   audioStarting,
+  micMuted,
+  onToggleMicMute,
+  micDeviceId,
+  micDevices,
+  onChangeMicDevice,
+  onRefreshMicDevices,
+  getMicLevel,
   videoRef,
   overlayCanvasRef,
   trackingSource,
@@ -766,6 +908,18 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
             <span className="truncate max-w-full px-0.5">{audioStarting ? t.cancelMic : t.audioLipSync}</span>
           </button>
         </div>
+
+        {audioActive && (
+          <MicPanel
+            muted={micMuted}
+            onToggleMute={onToggleMicMute}
+            devices={micDevices}
+            deviceId={micDeviceId}
+            onChangeDevice={onChangeMicDevice}
+            onRefresh={onRefreshMicDevices}
+            getLevel={getMicLevel}
+          />
+        )}
 
         {/* Shared OBS Live Transparent Mirror Controls (PC Webcam + iPhone VTS) */}
         <div
