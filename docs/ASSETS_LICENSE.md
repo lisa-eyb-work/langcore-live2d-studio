@@ -23,6 +23,7 @@ The following visual, character, and demonstration assets are **excluded from AG
 - `public/model/rig.json` (character-specific rig configuration)
 - `public/characters/**` (standalone character pack layered PNG parts, portraits, and `rig.json` manifests, unless explicitly marked otherwise inside that character pack directory)
 - `docs/hero-banner.jpg`, `docs/demo-preview.gif`, `docs/studio-desktop.png`, `docs/studio-mobile.png`
+- `docs/soltan-app-88.png`, `docs/soltan-app-134.png`, `docs/soltan-motion.mp4`, `docs/soltan-motion-poster.png` (Soltan character; that pack carries its own notice at `public/characters/soltan/LICENSE.md`)
 - Any future community/official character showcase assets placed under `presets/**` or `gallery/**` (unless explicitly marked otherwise inside that preset directory)
 
 **What this means / 这意味着：**

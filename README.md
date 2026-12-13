@@ -268,6 +268,161 @@ The same steps, in English, for anyone reading this repo in English:
 
 وهذا ليس حماية تقنية ولا يمنع النسخ: الأصول ملفات صور مفتوحة يستطيع أي أحد تنزيلها، والترخيص يقول ما يُسمح به فقط، وتطبيقه مسألة قانونية لا مسألة تقنية. وهو لا يمنع أحدًا من رسم شخصية أخرى شبيهة، ولا يغيّر ترخيص الكود (AGPL-3.0) ولا ترخيص أصول شخصية LangCore المدمجة.
 
+## كيف صُنعت شخصية سلطان
+
+شخصية **سلطان** بُنيت من شيت واحد معتمد، لا من رسم جديد لكل طبقة. هذا القسم يوثّق الطريق كما سلكناه، والأرقام المقاسة في كل خطوة، وما فشل ولماذا، حتى يستطيع مطوّر آخر تكراره.
+
+<p align="center">
+  <img src="./docs/soltan-app-88.png" alt="سلطان في الاستوديو عند 88%: الجسم كامل داخل التطبيق" width="49%" />
+  <img src="./docs/soltan-app-134.png" alt="سلطان عن قرب عند تكبير 134%: طوق الجاكيت والقميص وربطة العنق" width="49%" />
+</p>
+
+<p align="center">
+  <a href="./docs/soltan-motion.mp4"><img src="./docs/soltan-motion-poster.png" alt="فيديو تجريبي لسلطان داخل التطبيق: تتبّع المؤشر، ورمشة خمول، وسحب المسرح، وتكبير، وإعدادات الفيزيم A/O/E" width="34%" /></a>
+</p>
+
+الفيديو [<span dir="ltr">`docs/soltan-motion.mp4`</span>](./docs/soltan-motion.mp4) مسجَّل من التطبيق الحي: 121 إطارًا، 15.2 ثانية، <span dir="ltr">576×720</span>، H.264. والصورتان لقطتان حقيقيتان من التطبيق، لا تركيب خارجي.
+
+### ١. الحزمة النهائية
+
+| البند | القيمة |
+| --- | --- |
+| الطبقات | 44 طبقة في <span dir="ltr">`rig.json`</span> (schema 2، <span dir="ltr">`1.6.0-soltan-v3-composite`</span>) |
+| لوحة الرسم | <span dir="ltr">941×1672</span> |
+| الأصول | 55 ملف PNG بدقة 2× في <span dir="ltr">`parts2x/`</span> |
+| حجم الحزمة | 6.0 MB |
+| الترخيص | [CC BY-NC-ND 4.0](./public/characters/soltan/LICENSE.md) |
+
+الطبقات 44 لا 47: كل خط يرسمه الفنان يجب أن يملكه جزء واحد، وأي حدّ لا يستطيع طرفان امتلاكه بلا تكسّر يُدمج. طوق الجاكيت والكتف مثلًا صارا طبقة واحدة <span dir="ltr">`jacket_onepiece`</span>، لأن الكتف في طبقتين يعطي درجة (step) عند الحركة.
+
+### ٢. الأداة
+
+- **الصور**: Nano Banana 3 عبر تحرير الصور بالوكيل (<span dir="ltr">`image edit --model-mode smart`</span>)، بنسبة <span dir="ltr">3:4</span> أو <span dir="ltr">9:16</span>، وبطلب 2K/4K.
+- **حقيقة عن الدقة**: المولّد لا يعطي 4K مهما طلبت. أعلى ما رجع في هذا البناء <span dir="ltr">1024×1536</span> (2:3) و<span dir="ltr">941×1672</span> (9:16). خطّط على هذا السقف.
+- **التقسيم**: سكربتات Python على الشيت نفسه (Pillow + NumPy)، بلا قص يدوي وبلا نموذج في مرحلة القص.
+
+### ٣. لماذا تقسيم الشيت المعتمد ينجح
+
+الشيت المعتمد رسم واحد. كل الطبقات تُقص من بكسلاته، فالإضاءة وسماكة الخط ولون الظل متطابقة بحكم المصدر، والتسجيل بين الأجزاء مجاني: الجزءان اللذان يتجاوران على الورق يشتركان في نفس الرسم، فلا يتحرك أحدهما عن الآخر.
+
+قياسات الشيت المعتمد: <span dir="ltr">864×1152</span>، عرض الرأس 476 px عند مستوى العين، عرض الفم 193 px، أي <span dir="ltr">0.41</span> من عرض الرأس.
+
+### ٤. ما يحدث عندما يرسم النموذج الأجزاء بنفسه
+
+جرّبنا جسمًا كاملًا من المولّد ثلاث مرات، وفي كل مرة انحرف الوجه:
+
+| المحاولة | المقاس | النتيجة |
+| --- | --- | --- |
+| <span dir="ltr">v1</span> | <span dir="ltr">1024×1536</span> | لحية أقصر، شريط شعر أنحف، وجه أضيق، عيون أصغر |
+| <span dir="ltr">v2</span> | خلفية بيضاء | رُفض: الخلفية الخضراء لم تُحترم |
+| <span dir="ltr">v3</span> | <span dir="ltr">941×1672</span> | نفس انحراف <span dir="ltr">v1</span> بالحرف |
+
+السبب رقمي لا ذوقي: في الشيت المعتمد الفم <span dir="ltr">0.41</span> من عرض الرأس، وفي الهيكل <span dir="ltr">`face_base`</span> عرضه 202 وفمه 51، أي <span dir="ltr">0.25</span>. الفرق <span dir="ltr">1.64×</span>. وأي جزء يرسمه النموذج في صورة مستقلة يُرسم بنسبة خاصة به، فلا يوجد تسجيل مشترك بينه وبين بقية الأجزاء. والخطأ المقاس من اختيار مرساة واحدة (مركز الأسنان بدل مركز حدّ الشفاه) كان <span dir="ltr">30-35</span> px: كل الأفواه نزلت على الذقن.
+
+القاعدة التي اتبعناها بعد ذلك: النموذج يرسم فقط ما لا يوجد في الشيت (أوضاع الفم)، ومخرجاته تُسجَّل على الشيت وتُقصّ بالمقارنة معه (diff matte)، لا تُلصق كما هي.
+
+### ٥. قواعد القص التي أثبتت نفسها
+
+1. **الماتّ بدقة 4× ثم تصغير إلى 2×**: المفتاح على 1× ثم التكبير يعطي حافة منقّطة.
+2. **ملكية الحد**: الخط المرسوم يملكه جزء واحد، ويمتد به 2-3 px داخل لون الجار، والجار يتوقف قبله. لا بكسل مشترك.
+3. **التراكب للأعلى**: الجزء الأسفل يمتد تحت الأعلى ببكسلاته هو (حلقة 3 px، و30 px للجاكيت تحت الكم).
+4. **إزالة الأخضر**: أي بكسل فيه <span dir="ltr">G > R+6</span> و<span dir="ltr">G > B+6</span> يأخذ أقرب لون غير أخضر. النتيجة: 10 بكسلات خضراء ← 0.
+5. **لا تحذف قبل أن تملأ**: إزالة القماش القديم قبل تغطيته تركت ثقوبًا بعرض 1-2 px ظهر منها القميص. الملء أولًا، ثم الإزالة على نفس البكسل فقط.
+
+### ٦. الأرقام المقاسة
+
+| ما قِسناه | القيمة |
+| --- | --- |
+| بكسلات ملوّنة بالأخضر في المفتاح الأول | 549,000 px (متوسط <span dir="ltr">68,192,65</span>) |
+| بعد عتبة <span dir="ltr">>8</span> | 238 جاكيت + 291 <span dir="ltr">`face_base`</span> + 19 <span dir="ltr">`torso`</span> + 1 <span dir="ltr">`smile`</span> |
+| خطأ تسجيل الفم بمرساة الأسنان | 30-35 px لأسفل |
+| مطابقة الرأس على الجسم | مقياس موحّد <span dir="ltr">0.3947</span>، إزاحة رأسية <span dir="ltr">-6</span> px، ارتباط high-pass <span dir="ltr">0.92</span> |
+| نسبة الفم إلى عرض الوجه: الشيت المعتمد مقابل الهيكل | <span dir="ltr">0.41</span> مقابل <span dir="ltr">0.25</span> (<span dir="ltr">1.64×</span>) |
+| القماش القديم الملاصق للحد الخارجي، قبل طوق الجاكيت وبعده | <span dir="ltr">1,644</span> ← <span dir="ltr">72</span> px |
+| آخر تعرية للطوق القديم فوق حافة الجاكيت (بدقة 2×) | <span dir="ltr">470</span> ← <span dir="ltr">203</span> px، والباقي هو حد الجاكيت نفسه لا قماش قديم |
+
+### ٧. حدود القياس (اقرأها قبل أن تقارن بناءين)
+
+- نفس البناء مرتين قبل تجميد الساعة: مساحة الظل <span dir="ltr">679,785</span> مقابل <span dir="ltr">694,161</span> px، أي فرق <span dir="ltr">2.1%</span> بلا أي تغيير في الفن.
+- بعد تجميد الساعة (<span dir="ltr">performance.now</span> افتراضي): الفرق نزل إلى <span dir="ltr">0.3%</span> في المساحة، لكن <span dir="ltr">55,490</span> px (2.94%) ما زالت مختلفة.
+- ثلاثة تصييرات لنفس البناء: فرق بينها <span dir="ltr">0.006%-0.69%</span> من نافذة الشكل، وبأقصى فرق قناة 220.
+- تحويل PNG ذهابًا وإيابًا بلا تعديل: <span dir="ltr">0</span> من <span dir="ltr">937,440</span> px تغيّر، فالترميز بريء.
+- أي تعديل يغيّر حدود جزء يغيّر حدود الهيكل كله، فيعيد التطبيق ملاءمة الكاميرا تلقائيًا. لذلك المقارنة البكسلية بين بناءين تقيس الكاميرا لا الفن.
+
+الخلاصة العملية: البوابات الآلية (عدد الأخضر، بكسلات خلفية الصفحة داخل الشكل، هوية إعادة التركيب) حرّاس خشنون، والحكم النهائي على الفن بالعين عند 400-800%.
+
+## How Soltan was made (English)
+
+Soltan was built from one approved sheet, not from a fresh drawing per layer. This section documents the route we actually took, the numbers we measured at each step, and what failed and why, so another developer can repeat it.
+
+### 1. The shipped pack
+
+| Item | Value |
+| --- | --- |
+| Parts | 44 in <span dir="ltr">`rig.json`</span> (schema 2, <span dir="ltr">`1.6.0-soltan-v3-composite`</span>) |
+| Canvas | <span dir="ltr">941×1672</span> |
+| Assets | 55 PNG files at 2× in <span dir="ltr">`parts2x/`</span> |
+| Pack size | 6.0 MB |
+| Licence | [CC BY-NC-ND 4.0](./public/characters/soltan/LICENSE.md) |
+
+44 parts, not 47: every line the artist drew has to belong to exactly one part, and any boundary two parts cannot own without tearing gets merged. The jacket collar and the shoulder are one part (<span dir="ltr">`jacket_onepiece`</span>) for that reason: a shoulder split across two layers shows a step when it moves.
+
+### 2. Tooling
+
+- **Images**: Nano Banana 3 through the agent's image editing (<span dir="ltr">`image edit --model-mode smart`</span>), at <span dir="ltr">3:4</span> or <span dir="ltr">9:16</span>, requesting 2K/4K.
+- **A fact about resolution**: the generator does not deliver 4K, however you ask. The highest we got in this build was <span dir="ltr">1024×1536</span> (2:3) and <span dir="ltr">941×1672</span> (9:16). Plan against that ceiling.
+- **Segmentation**: Python scripts over the sheet itself (Pillow + NumPy), no manual cutting and no model in the cutting stage.
+
+### 3. Why segmenting the approved sheet works
+
+The approved sheet is one drawing. Every part is cut from its pixels, so light, line weight and shadow colour match by construction, and registration between parts is free: two parts that sit next to each other on the paper share the same drawing, so neither can drift against the other.
+
+Sheet measurements: <span dir="ltr">864×1152</span>, head width 476 px at eye level, mouth width 193 px, which is <span dir="ltr">0.41</span> of the head width.
+
+### 4. What goes wrong when the model draws the parts itself
+
+We asked the generator for a full body three times, and the face drifted every time:
+
+| Attempt | Size | Result |
+| --- | --- | --- |
+| <span dir="ltr">v1</span> | <span dir="ltr">1024×1536</span> | shorter beard, thinner hair band, narrower face, smaller eyes |
+| <span dir="ltr">v2</span> | white background | rejected: the green screen was not honoured |
+| <span dir="ltr">v3</span> | <span dir="ltr">941×1672</span> | the same drift as <span dir="ltr">v1</span>, exactly |
+
+The reason is numeric, not taste. On the approved sheet the mouth is <span dir="ltr">0.41</span> of the head width; in the rig, <span dir="ltr">`face_base`</span> is 202 wide with a 51-wide mouth, which is <span dir="ltr">0.25</span>. That is a <span dir="ltr">1.64×</span> difference. A part the model draws in its own image is drawn to its own proportions, and there is no shared registration with the rest of the rig. The measured error from choosing one anchor badly (the teeth centroid instead of the lip bounding box centre) was <span dir="ltr">30-35</span> px: every mouth landed on the chin.
+
+The rule we settled on: the model draws only what the sheet does not contain (mouth states), and its output is registered back to the sheet and cut by difference against it, never pasted as delivered.
+
+### 5. Cut rules that held
+
+1. **Matte at 4×, then downsample to 2×.** Keying at 1× and upscaling gives a dotted edge.
+2. **Boundary ownership.** A drawn line belongs to one part; that part carries the line and 2-3 px past it in the neighbour's colour, and the neighbour stops short. No shared boundary pixels.
+3. **Overlap goes upward.** The lower part extends under the upper one with its own pixels (a 3 px ring; 30 px for the jacket under the sleeve).
+4. **De-green.** Any pixel with <span dir="ltr">G > R+6</span> and <span dir="ltr">G > B+6</span> takes the nearest non-green colour. Result: 10 greenish pixels became 0.
+5. **Never remove before you fill.** Clearing the old suit before covering it left 1-2 px holes with the shirt showing through. Fill first, then remove only pixels the new shape actually covers.
+
+### 6. Measured numbers
+
+| What we measured | Value |
+| --- | --- |
+| Green-contaminated pixels in the first key | 549,000 px (mean <span dir="ltr">68,192,65</span>) |
+| After a <span dir="ltr">>8</span> threshold pass | 238 jacket + 291 <span dir="ltr">`face_base`</span> + 19 <span dir="ltr">`torso`</span> + 1 <span dir="ltr">`smile`</span> |
+| Mouth registration error with the teeth anchor | 30-35 px too low |
+| Head onto body | uniform scale <span dir="ltr">0.3947</span>, vertical offset <span dir="ltr">-6</span> px, high-pass correlation <span dir="ltr">0.92</span> |
+| Mouth-to-face-width ratio: approved sheet vs rig | <span dir="ltr">0.41</span> vs <span dir="ltr">0.25</span> (<span dir="ltr">1.64×</span>) |
+| Old suit adjacent to the silhouette, before and after the jacket collar | <span dir="ltr">1,644</span> → <span dir="ltr">72</span> px |
+| Last old-collar exposure above the jacket edge (at 2×) | <span dir="ltr">470</span> → <span dir="ltr">203</span> px, and what remains is the jacket's own edge, not old cloth |
+
+### 7. Measurement limits (read before comparing two builds)
+
+- The same build, twice, before freezing the clock: silhouette area <span dir="ltr">679,785</span> vs <span dir="ltr">694,161</span> px, a <span dir="ltr">2.1%</span> difference with no art change at all.
+- With a frozen clock (virtual <span dir="ltr">performance.now</span>): the area difference fell to <span dir="ltr">0.3%</span>, but <span dir="ltr">55,490</span> px (2.94%) still differed.
+- Three renders of the same build: <span dir="ltr">0.006%-0.69%</span> of the figure window differed between them, max channel difference 220.
+- A PNG decode and re-encode with no edits: <span dir="ltr">0</span> of <span dir="ltr">937,440</span> px changed, so the encoder is not the source.
+- Any edit that changes one part's bounds changes the rig's overall bounds, and the app re-fits the camera to them. A pixel comparison across two builds therefore measures the camera, not the art.
+
+In practice: the automated gates (green count, page-background pixels inside the figure, reassembly identity) are coarse guards. The final call on the art is by eye at 400-800%.
+
 ## المستندات
 
 | الملف | ما فيه |
