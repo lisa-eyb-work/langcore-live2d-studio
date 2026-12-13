@@ -1,5 +1,6 @@
 import { parseGitHubRepoSpec } from '../accessories/githubAccessoryRepo.ts';
 import { PACKAGE_LIMITS } from '../packages/packageProtocol.ts';
+import { RIG_FETCH_INIT } from './rigFetch.ts';
 import {
   parseRigManifest,
   type ParseRigOptions,
@@ -144,7 +145,7 @@ export async function loadCharacterRigWithFallback<
       if (lastRawJson && lastRawJson.url === source.rigUrl) {
         rawJson = lastRawJson.json;
       } else {
-        const init: RequestInit = {};
+        const init: RequestInit = { ...RIG_FETCH_INIT };
         if (signal) init.signal = signal;
         if (source.fetchCache) init.cache = source.fetchCache;
         const res = await fetchImpl(source.rigUrl, init);
