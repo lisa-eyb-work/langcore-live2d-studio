@@ -94,6 +94,13 @@ export interface Live2DPartMeta {
   visible: boolean;
   opacity: number;
   clipBy?: string;
+  /**
+   * Optional per-part head parallax override `[x, y]`. When set it replaces the
+   * role's built-in depth factors, so a duplicated face overlay can ride exactly
+   * with `face_base` instead of sliding off it on a head turn. Absent means the
+   * role default, which is what every other pack uses.
+   */
+  headParallax?: [number, number];
 }
 
 export interface ExpressionPreset {

@@ -1470,6 +1470,10 @@ export class Live2DWebGLRenderer {
     this.rotate2DInPlace(nx, ny, this.fBodyPivotX, this.fBodyPivotY, rollTheta);
   }
 
+  /** Rig `headParallax` override for the part currently being deformed; NaN = role default. */
+  private fParOverrideX = NaN;
+  private fParOverrideY = NaN;
+
   private applyHeadTransformInPlace(
     x: number,
     y: number,
@@ -1477,6 +1481,10 @@ export class Live2DWebGLRenderer {
     depthParallaxY: number,
     perspScale: number
   ): void {
+    // Per-part override (rig `headParallax`): a duplicated face overlay rides with face_base
+    // instead of the role's own depth factor. NaN means "use the role default".
+    if (this.fParOverrideX === this.fParOverrideX) depthParallaxX = this.fParOverrideX;
+    if (this.fParOverrideY === this.fParOverrideY) depthParallaxY = this.fParOverrideY;
     let rx = x - this.fHeadBase0X + this.fAx * 14.5 * depthParallaxX;
     let ry = y - this.fHeadBase0Y - this.fAy * 10.5 * depthParallaxY;
     const shrinkX = 1 - Math.abs(this.fAx) * perspScale;
@@ -1685,6 +1693,9 @@ export class Live2DWebGLRenderer {
     const dst = part.deformedPositions;
     const uvs = part.uvs;
     const b = part.meta.bounds;
+    const hp = part.meta.headParallax;
+    this.fParOverrideX = hp ? hp[0] : NaN;
+    this.fParOverrideY = hp ? hp[1] : NaN;
 
     const ax = this.fAx;
     const ay = this.fAy;

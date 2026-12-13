@@ -308,6 +308,12 @@ export function parseRigManifest(
     if (typeof entry.clipBy === 'string' && entry.clipBy.length > 0) {
       meta.clipBy = entry.clipBy;
     }
+    if (Array.isArray(entry.headParallax) && entry.headParallax.length === 2) {
+      meta.headParallax = [
+        asNumber(entry.headParallax[0], `parts[${idx}].headParallax[0]`),
+        asNumber(entry.headParallax[1], `parts[${idx}].headParallax[1]`),
+      ];
+    }
     return meta;
   });
 
@@ -332,7 +338,7 @@ export function parseRigManifest(
     headPivot.join(','),
     neckPivot.join(','),
     bust ? `${bust.left.join(',')}|${bust.right.join(',')}|${bust.radius.join(',')}|${bust.amount}` : 'nobust',
-    parts.map((p) => `${p.id}:${p.zIndex}:${p.bounds.x},${p.bounds.y},${p.bounds.w},${p.bounds.h}:${p.pivot[0].toFixed(1)},${p.pivot[1].toFixed(1)}:${p.meshCols}x${p.meshRows}:${p.src}:${p.clipBy ?? ''}`).join('|'),
+    parts.map((p) => `${p.id}:${p.zIndex}:${p.bounds.x},${p.bounds.y},${p.bounds.w},${p.bounds.h}:${p.pivot[0].toFixed(1)},${p.pivot[1].toFixed(1)}:${p.meshCols}x${p.meshRows}:${p.src}:${p.clipBy ?? ''}:${p.headParallax ? p.headParallax.join(',') : ''}`).join('|'),
   ].join('#');
 
   return {
