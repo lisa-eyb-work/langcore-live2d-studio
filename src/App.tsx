@@ -108,6 +108,7 @@ import { useStudioExtras } from './components/studioI18nExtras';
 import { useI18n } from './i18n/translations';
 import { QQLogoIcon, QQ_GROUP_URL, useOnlineCount } from './components/BrandLinkWithGuide';
 import { APP_NAME } from './brand';
+import { RIG_FETCH_INIT } from './characters/rigFetch';
 import { shouldApplySafariBleed, useSafariBleed } from './hooks/useSafariBleed';
 import { hidePartStates, parseHiddenPartIds } from './state/hiddenParts';
 import {
@@ -1243,7 +1244,7 @@ export function App() {
     async function loadCharacter() {
       setLoadError(null);
       try {
-        const res = await fetch(pack.rigUrl);
+        const res = await fetch(pack.rigUrl, RIG_FETCH_INIT);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const rawJson: unknown = await res.json();
         const remoteOpts = pack.remoteSource
