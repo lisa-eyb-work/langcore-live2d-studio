@@ -51,3 +51,12 @@ Two parts were also renamed, because their roles carried behaviour Soltan must n
 Do not rename the eye or mouth parts to get the same effect: their roles carry the blink and the
 viseme shaping, and renaming them would silently stop the eyes blinking and the mouth speaking.
 Use `headParallax` for those.
+
+### `face_hair_front` is hidden
+
+Soltan's rig sets `"visible": false` on `face_hair_front`. It is a duplicated forehead layer, a cut
+of what `face_base` already carries in full: it contributes nothing at rest, and once the head
+pitches it draws a second hairline above the real one, a thin band at pitch 15 and a wide one at 30.
+
+It is hidden rather than deleted, so the texture is untouched and `headParallax` stays on it: it can
+be re-cut and switched back on if the hairline ever needs it.
