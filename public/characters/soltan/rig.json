@@ -120,6 +120,29 @@
    "note": "cut from the approved composite, 2x texture"
   },
   {
+   "id": "body_inner_head",
+   "name": "Body Inner Head",
+   "nameZh": "body_inner_head",
+   "group": "body",
+   "zIndex": 10.5,
+   "pivot": [
+    465.0,
+    600.0
+   ],
+   "meshCols": 16,
+   "meshRows": 36,
+   "src": "./characters/soltan/parts2x/body_inner_head.png",
+   "bounds": {
+    "x": 365.0,
+    "y": 40.5,
+    "w": 382.0,
+    "h": 827.5
+   },
+   "visible": false,
+   "opacity": 1,
+   "note": "cut from the approved composite, 2x texture"
+  },
+  {
    "id": "neck_shadow_deep",
    "name": "Neck Shadow Deep",
    "nameZh": "颈部",
