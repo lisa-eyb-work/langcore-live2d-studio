@@ -1,0 +1,1044 @@
+{
+ "schema": 2,
+ "modelName": "ahmed-anime-flat-rig",
+ "version": "1.6.0-soltan-v3-composite",
+ "canvasWidth": 941,
+ "canvasHeight": 1672,
+ "headPivot": [
+  463.41,
+  322.93
+ ],
+ "neckPivot": [
+  463.41,
+  330.83
+ ],
+ "eyeLCenter": [
+  500.4,
+  158.55
+ ],
+ "eyeRCenter": [
+  434.93,
+  157.85
+ ],
+ "mouthCenter": [
+  463.41,
+  239.05
+ ],
+ "bust": false,
+ "parts": [
+  {
+   "id": "face_silhouette",
+   "name": "Face Silhouette",
+   "nameZh": "face_silhouette",
+   "group": "head",
+   "zIndex": 0,
+   "pivot": [
+    463.41,
+    322.93
+   ],
+   "meshCols": 44,
+   "meshRows": 52,
+   "src": "./characters/soltan/parts2x/face_silhouette.png",
+   "bounds": {
+    "x": 295.64,
+    "y": 41.49,
+    "w": 338.68,
+    "h": 424.74
+   },
+   "visible": false,
+   "opacity": 1,
+   "constructed": true,
+   "note": "cut from the master, master res"
+  },
+  {
+   "id": "back_hair",
+   "name": "Back Hair",
+   "nameZh": "后发",
+   "group": "hair",
+   "zIndex": 1,
+   "pivot": [
+    463.41,
+    322.93
+   ],
+   "meshCols": 44,
+   "meshRows": 48,
+   "src": "./characters/soltan/parts2x/back_hair.png",
+   "bounds": {
+    "x": 367.88,
+    "y": 41.49,
+    "w": 194.21,
+    "h": 140.92
+   },
+   "visible": false,
+   "opacity": 1,
+   "note": "cut from the master, master res"
+  },
+  {
+   "id": "body_neck_fill",
+   "src": "./characters/soltan/parts2x/body_neck_fill.png",
+   "bounds": {
+    "x": 292.0,
+    "y": 234.0,
+    "w": 345.0,
+    "h": 147.0
+   },
+   "zIndex": 20.0,
+   "visible": true,
+   "group": "body",
+   "opacity": 1,
+   "name": "Neck Fill",
+   "nameZh": "neck_fill",
+   "pivot": [
+    463.0,
+    330.0
+   ],
+   "meshCols": 16,
+   "meshRows": 12,
+   "note": "cut from the approved composite, 2x texture"
+  },
+  {
+   "id": "body_inner",
+   "name": "Body",
+   "nameZh": "身体",
+   "group": "body",
+   "zIndex": 10.0,
+   "pivot": [
+    465.0,
+    600.0
+   ],
+   "meshCols": 16,
+   "meshRows": 36,
+   "src": "./characters/soltan/parts2x/body_inner.png",
+   "bounds": {
+    "x": 365.0,
+    "y": 40.5,
+    "w": 382.0,
+    "h": 827.5
+   },
+   "visible": true,
+   "opacity": 1,
+   "note": "cut from the approved composite, 2x texture"
+  },
+  {
+   "id": "neck_shadow_deep",
+   "name": "Neck Shadow Deep",
+   "nameZh": "颈部",
+   "group": "body",
+   "zIndex": 20.7,
+   "pivot": [
+    463.0,
+    310.0
+   ],
+   "meshCols": 16,
+   "meshRows": 16,
+   "src": "./characters/soltan/parts2x/neck_shadow_deep.png",
+   "bounds": {
+    "x": 414.0,
+    "y": 292.0,
+    "w": 111.0,
+    "h": 39.0
+   },
+   "visible": true,
+   "opacity": 1,
+   "note": "cut from the approved composite, 2x texture"
+  },
+  {
+   "id": "neck_shadow",
+   "name": "Neck Shadow",
+   "nameZh": "颈部阴影",
+   "group": "body",
+   "zIndex": 20.6,
+   "pivot": [
+    463.0,
+    318.0
+   ],
+   "meshCols": 6,
+   "meshRows": 4,
+   "src": "./characters/soltan/parts2x/neck_shadow.png",
+   "bounds": {
+    "x": 406.0,
+    "y": 284.0,
+    "w": 124.0,
+    "h": 57.0
+   },
+   "visible": true,
+   "opacity": 1,
+   "note": "cut from the approved composite, 2x texture"
+  },
+  {
+   "id": "leg_R",
+   "name": "Leg Right",
+   "nameZh": "右腿",
+   "group": "body",
+   "zIndex": 12.4,
+   "pivot": [
+    550.0,
+    880.0
+   ],
+   "meshCols": 12,
+   "meshRows": 24,
+   "src": "./characters/soltan/parts2x/leg_R.png",
+   "bounds": {
+    "x": 467.0,
+    "y": 882.0,
+    "w": 189.0,
+    "h": 631.0
+   },
+   "visible": true,
+   "opacity": 1,
+   "note": "cut from the approved composite, 2x texture"
+  },
+  {
+   "id": "leg_L",
+   "name": "Leg Left",
+   "nameZh": "左腿",
+   "group": "body",
+   "zIndex": 12.5,
+   "pivot": [
+    390.0,
+    880.0
+   ],
+   "meshCols": 12,
+   "meshRows": 24,
+   "src": "./characters/soltan/parts2x/leg_L.png",
+   "bounds": {
+    "x": 284.0,
+    "y": 882.0,
+    "w": 189.0,
+    "h": 631.0
+   },
+   "visible": true,
+   "opacity": 1,
+   "note": "cut from the approved composite, 2x texture"
+  },
+  {
+   "id": "shoe_R",
+   "name": "Shoe Right",
+   "nameZh": "右鞋",
+   "group": "body",
+   "zIndex": 11.4,
+   "pivot": [
+    610.0,
+    1500.0
+   ],
+   "meshCols": 10,
+   "meshRows": 6,
+   "src": "./characters/soltan/parts2x/shoe_R.png",
+   "bounds": {
+    "x": 558.0,
+    "y": 1508.0,
+    "w": 152.5,
+    "h": 115.0
+   },
+   "visible": true,
+   "opacity": 1,
+   "note": "cut from the approved composite, 2x texture"
+  },
+  {
+   "id": "shoe_L",
+   "name": "Shoe Left",
+   "nameZh": "左鞋",
+   "group": "body",
+   "zIndex": 11.5,
+   "pivot": [
+    330.0,
+    1500.0
+   ],
+   "meshCols": 10,
+   "meshRows": 6,
+   "src": "./characters/soltan/parts2x/shoe_L.png",
+   "bounds": {
+    "x": 229.5,
+    "y": 1508.0,
+    "w": 152.5,
+    "h": 115.0
+   },
+   "visible": true,
+   "opacity": 1,
+   "note": "cut from the approved composite, 2x texture"
+  },
+  {
+   "id": "belt",
+   "name": "Belt",
+   "nameZh": "腰带",
+   "group": "body",
+   "zIndex": 13.0,
+   "pivot": [
+    463.0,
+    755.0
+   ],
+   "meshCols": 8,
+   "meshRows": 4,
+   "src": "./characters/soltan/parts2x/belt.png",
+   "bounds": {
+    "x": 411.0,
+    "y": 715.0,
+    "w": 119.0,
+    "h": 85.0
+   },
+   "visible": true,
+   "opacity": 1,
+   "note": "cut from the approved composite, 2x texture"
+  },
+  {
+   "id": "shirt",
+   "name": "Shirt",
+   "nameZh": "衬衫",
+   "group": "body",
+   "zIndex": 15.0,
+   "pivot": [
+    463.0,
+    450.0
+   ],
+   "meshCols": 12,
+   "meshRows": 16,
+   "src": "./characters/soltan/parts2x/shirt.png",
+   "bounds": {
+    "x": 392.0,
+    "y": 283.0,
+    "w": 145.0,
+    "h": 332.0
+   },
+   "visible": true,
+   "opacity": 1,
+   "note": "cut from the approved composite, 2x texture"
+  },
+  {
+   "id": "tie",
+   "name": "Tie",
+   "nameZh": "领带",
+   "group": "body",
+   "zIndex": 16.0,
+   "pivot": [
+    463.0,
+    400.0
+   ],
+   "meshCols": 8,
+   "meshRows": 14,
+   "src": "./characters/soltan/parts2x/tie.png",
+   "bounds": {
+    "x": 435.0,
+    "y": 344.0,
+    "w": 69.0,
+    "h": 415.0
+   },
+   "visible": true,
+   "opacity": 1,
+   "note": "cut from the approved composite, 2x texture"
+  },
+  {
+   "id": "face_base",
+   "name": "Face Base",
+   "nameZh": "脸部底色",
+   "group": "head",
+   "zIndex": 21,
+   "pivot": [
+    463.41,
+    322.93
+   ],
+   "meshCols": 44,
+   "meshRows": 52,
+   "src": "./characters/soltan/parts2x/face_base.png",
+   "bounds": {
+    "x": 294.46,
+    "y": 39.12,
+    "w": 341.05,
+    "h": 428.29
+   },
+   "visible": true,
+   "opacity": 1,
+   "note": "cut from the master, master res"
+  },
+  {
+   "id": "nose",
+   "name": "Nose",
+   "nameZh": "鼻子",
+   "group": "face",
+   "zIndex": 22,
+   "pivot": [
+    463.4,
+    198.2
+   ],
+   "meshCols": 12,
+   "meshRows": 10,
+   "src": "./characters/soltan/parts2x/nose.png",
+   "bounds": {
+    "x": 439.72,
+    "y": 178.46,
+    "w": 56.45,
+    "h": 42.24
+   },
+   "visible": true,
+   "opacity": 1,
+   "note": "cut from the master, master res"
+  },
+  {
+   "id": "eye_R_sclera",
+   "name": "Eye Right Sclera",
+   "nameZh": "右眼白",
+   "group": "face",
+   "zIndex": 23,
+   "pivot": [
+    434.93,
+    157.85
+   ],
+   "meshCols": 8,
+   "meshRows": 4,
+   "src": "./characters/soltan/parts2x/eye_R_sclera.png",
+   "bounds": {
+    "x": 400.64,
+    "y": 147.67,
+    "w": 50.92,
+    "h": 20.53
+   },
+   "visible": true,
+   "opacity": 1,
+   "note": "cut from the master, master res"
+  },
+  {
+   "id": "eye_R_iris",
+   "name": "Eye Right Iris",
+   "nameZh": "右眼瞳",
+   "group": "face",
+   "zIndex": 24,
+   "pivot": [
+    434.93,
+    157.85
+   ],
+   "meshCols": 6,
+   "meshRows": 6,
+   "src": "./characters/soltan/parts2x/eye_R_iris.png",
+   "bounds": {
+    "x": 403.01,
+    "y": 150.83,
+    "w": 46.18,
+    "h": 14.21
+   },
+   "visible": true,
+   "opacity": 1,
+   "note": "cut from the master, master res"
+  },
+  {
+   "id": "eye_R_highlight_main",
+   "name": "Eye Right Highlight Main",
+   "nameZh": "右高光",
+   "group": "face",
+   "zIndex": 25,
+   "pivot": [
+    434.93,
+    157.85
+   ],
+   "meshCols": 4,
+   "meshRows": 4,
+   "src": "./characters/soltan/parts2x/eye_R_highlight_main.png",
+   "bounds": {
+    "x": 432.22,
+    "y": 160.3,
+    "w": 2.76,
+    "h": 3.16
+   },
+   "visible": true,
+   "opacity": 1,
+   "note": "cut from the master, master res"
+  },
+  {
+   "id": "eye_R_lashes_upper",
+   "name": "Eye Right Lashes Upper",
+   "nameZh": "右上睫毛",
+   "group": "face",
+   "zIndex": 26,
+   "pivot": [
+    434.93,
+    157.85
+   ],
+   "meshCols": 16,
+   "meshRows": 6,
+   "src": "./characters/soltan/parts2x/eye_R_lashes_upper.png",
+   "bounds": {
+    "x": 400.64,
+    "y": 147.67,
+    "w": 50.92,
+    "h": 10.26
+   },
+   "visible": true,
+   "opacity": 1,
+   "note": "cut from the master, master res"
+  },
+  {
+   "id": "eye_R_crease",
+   "name": "Eye Right Crease",
+   "nameZh": "右双眼皮",
+   "group": "face",
+   "zIndex": 27,
+   "pivot": [
+    434.93,
+    157.85
+   ],
+   "meshCols": 6,
+   "meshRows": 2,
+   "src": "./characters/soltan/parts2x/eye_R_crease.png",
+   "bounds": {
+    "x": 400.64,
+    "y": 147.67,
+    "w": 50.92,
+    "h": 9.08
+   },
+   "visible": true,
+   "opacity": 1,
+   "note": "cut from the master, master res"
+  },
+  {
+   "id": "eye_R_closed",
+   "name": "Eye Right Closed",
+   "nameZh": "右闭眼",
+   "group": "face",
+   "zIndex": 28,
+   "pivot": [
+    434.93,
+    157.85
+   ],
+   "meshCols": 6,
+   "meshRows": 4,
+   "src": "./characters/soltan/parts2x/eye_R_closed.png",
+   "bounds": {
+    "x": 400.64,
+    "y": 147.67,
+    "w": 50.92,
+    "h": 20.53
+   },
+   "visible": true,
+   "opacity": 1,
+   "note": "cut from the master, master res"
+  },
+  {
+   "id": "eye_L_sclera",
+   "name": "Eye Left Sclera",
+   "nameZh": "左眼白",
+   "group": "face",
+   "zIndex": 29,
+   "pivot": [
+    500.4,
+    158.55
+   ],
+   "meshCols": 8,
+   "meshRows": 4,
+   "src": "./characters/soltan/parts2x/eye_L_sclera.png",
+   "bounds": {
+    "x": 474.07,
+    "y": 146.09,
+    "w": 54.47,
+    "h": 25.26
+   },
+   "visible": true,
+   "opacity": 1,
+   "note": "cut from the master, master res"
+  },
+  {
+   "id": "eye_L_iris",
+   "name": "Eye Left Iris",
+   "nameZh": "左眼瞳",
+   "group": "face",
+   "zIndex": 30,
+   "pivot": [
+    500.4,
+    158.55
+   ],
+   "meshCols": 6,
+   "meshRows": 6,
+   "src": "./characters/soltan/parts2x/eye_L_iris.png",
+   "bounds": {
+    "x": 476.43,
+    "y": 149.25,
+    "w": 49.74,
+    "h": 18.95
+   },
+   "visible": true,
+   "opacity": 1,
+   "note": "cut from the master, master res"
+  },
+  {
+   "id": "eye_L_highlight_main",
+   "name": "Eye Left Highlight Main",
+   "nameZh": "左高光",
+   "group": "face",
+   "zIndex": 31,
+   "pivot": [
+    500.4,
+    158.55
+   ],
+   "meshCols": 4,
+   "meshRows": 4,
+   "src": "./characters/soltan/parts2x/eye_L_highlight_main.png",
+   "bounds": {
+    "x": 493.41,
+    "y": 157.14,
+    "w": 21.71,
+    "h": 7.11
+   },
+   "visible": true,
+   "opacity": 1,
+   "note": "cut from the master, master res"
+  },
+  {
+   "id": "eye_L_lashes_upper",
+   "name": "Eye Left Lashes Upper",
+   "nameZh": "左上睫毛",
+   "group": "face",
+   "zIndex": 32,
+   "pivot": [
+    500.4,
+    158.55
+   ],
+   "meshCols": 16,
+   "meshRows": 6,
+   "src": "./characters/soltan/parts2x/eye_L_lashes_upper.png",
+   "bounds": {
+    "x": 476.43,
+    "y": 146.09,
+    "w": 52.11,
+    "h": 12.63
+   },
+   "visible": true,
+   "opacity": 1,
+   "note": "cut from the master, master res"
+  },
+  {
+   "id": "eye_L_crease",
+   "name": "Eye Left Crease",
+   "nameZh": "左双眼皮",
+   "group": "face",
+   "zIndex": 33,
+   "pivot": [
+    500.4,
+    158.55
+   ],
+   "meshCols": 6,
+   "meshRows": 2,
+   "src": "./characters/soltan/parts2x/eye_L_crease.png",
+   "bounds": {
+    "x": 479.2,
+    "y": 146.09,
+    "w": 49.34,
+    "h": 11.45
+   },
+   "visible": true,
+   "opacity": 1,
+   "note": "cut from the master, master res"
+  },
+  {
+   "id": "eye_L_closed",
+   "name": "Eye Left Closed",
+   "nameZh": "左闭眼",
+   "group": "face",
+   "zIndex": 34,
+   "pivot": [
+    500.4,
+    158.55
+   ],
+   "meshCols": 6,
+   "meshRows": 4,
+   "src": "./characters/soltan/parts2x/eye_L_closed.png",
+   "bounds": {
+    "x": 474.07,
+    "y": 146.09,
+    "w": 54.47,
+    "h": 25.26
+   },
+   "visible": true,
+   "opacity": 1,
+   "note": "cut from the master, master res"
+  },
+  {
+   "id": "brow_R",
+   "name": "Brow Right",
+   "nameZh": "右眉",
+   "group": "face",
+   "zIndex": 35,
+   "pivot": [
+    432,
+    187
+   ],
+   "meshCols": 14,
+   "meshRows": 6,
+   "src": "./characters/soltan/parts2x/brow_R.png",
+   "bounds": {
+    "x": 482.35,
+    "y": 127.93,
+    "w": 44.61,
+    "h": 20.92
+   },
+   "visible": false,
+   "opacity": 1,
+   "note": "cut from the master, master res"
+  },
+  {
+   "id": "brow_L",
+   "name": "Brow Left",
+   "nameZh": "左眉",
+   "group": "face",
+   "zIndex": 36,
+   "pivot": [
+    498,
+    187
+   ],
+   "meshCols": 14,
+   "meshRows": 6,
+   "src": "./characters/soltan/parts2x/brow_L.png",
+   "bounds": {
+    "x": 405.78,
+    "y": 127.93,
+    "w": 43.03,
+    "h": 20.92
+   },
+   "visible": false,
+   "opacity": 1,
+   "note": "cut from the master, master res"
+  },
+  {
+   "id": "mouth_cavity",
+   "name": "Mouth Cavity",
+   "nameZh": "口腔",
+   "group": "face",
+   "zIndex": 37,
+   "pivot": [
+    463.41,
+    239.05
+   ],
+   "meshCols": 6,
+   "meshRows": 6,
+   "src": "./characters/soltan/parts2x/mouth_cavity.png",
+   "bounds": {
+    "x": 431.83,
+    "y": 225.04,
+    "w": 63.55,
+    "h": 32.76
+   },
+   "visible": true,
+   "opacity": 1,
+   "note": "cut from the master, master res"
+  },
+  {
+   "id": "mouth_tongue",
+   "name": "Mouth Tongue",
+   "nameZh": "舌",
+   "group": "face",
+   "zIndex": 38,
+   "pivot": [
+    463.41,
+    239.05
+   ],
+   "meshCols": 4,
+   "meshRows": 4,
+   "src": "./characters/soltan/parts2x/mouth_tongue.png",
+   "bounds": {
+    "x": 431.83,
+    "y": 225.04,
+    "w": 63.55,
+    "h": 32.76
+   },
+   "visible": true,
+   "opacity": 1,
+   "note": "cut from the master, master res"
+  },
+  {
+   "id": "mouth_teeth",
+   "name": "Mouth Teeth",
+   "nameZh": "牙齿",
+   "group": "face",
+   "zIndex": 39,
+   "pivot": [
+    463.41,
+    239.05
+   ],
+   "meshCols": 4,
+   "meshRows": 2,
+   "src": "./characters/soltan/parts2x/mouth_teeth.png",
+   "bounds": {
+    "x": 431.83,
+    "y": 225.04,
+    "w": 63.55,
+    "h": 32.76
+   },
+   "visible": true,
+   "opacity": 1,
+   "note": "cut from the master, master res"
+  },
+  {
+   "id": "mouth_lip_open",
+   "name": "Mouth Lip Open",
+   "nameZh": "张口唇线",
+   "group": "face",
+   "zIndex": 40,
+   "pivot": [
+    463.41,
+    239.05
+   ],
+   "meshCols": 6,
+   "meshRows": 4,
+   "src": "./characters/soltan/parts2x/mouth_lip_open.png",
+   "bounds": {
+    "x": 431.83,
+    "y": 225.04,
+    "w": 63.55,
+    "h": 32.76
+   },
+   "visible": true,
+   "opacity": 1,
+   "note": "cut from the master, master res"
+  },
+  {
+   "id": "mouth_pout",
+   "name": "Mouth Pout",
+   "nameZh": "嘟嘴",
+   "group": "face",
+   "zIndex": 41,
+   "pivot": [
+    463.41,
+    239.05
+   ],
+   "meshCols": 6,
+   "meshRows": 4,
+   "src": "./characters/soltan/parts2x/mouth_pout.png",
+   "bounds": {
+    "x": 431.83,
+    "y": 225.04,
+    "w": 63.55,
+    "h": 32.76
+   },
+   "visible": true,
+   "opacity": 1,
+   "note": "cut from the master, master res"
+  },
+  {
+   "id": "mouth_closed",
+   "name": "Mouth Closed",
+   "nameZh": "闭口唇线",
+   "group": "face",
+   "zIndex": 42,
+   "pivot": [
+    463.41,
+    239.05
+   ],
+   "meshCols": 6,
+   "meshRows": 2,
+   "src": "./characters/soltan/parts2x/mouth_closed.png",
+   "bounds": {
+    "x": 431.83,
+    "y": 225.04,
+    "w": 63.55,
+    "h": 32.76
+   },
+   "visible": true,
+   "opacity": 1,
+   "note": "cut from the master, master res"
+  },
+  {
+   "id": "hair_bangs",
+   "name": "Hair Bangs",
+   "nameZh": "刘海",
+   "group": "hair",
+   "zIndex": 45,
+   "pivot": [
+    463.41,
+    322.93
+   ],
+   "meshCols": 40,
+   "meshRows": 28,
+   "src": "./characters/soltan/parts2x/hair_bangs.png",
+   "bounds": {
+    "x": 367.88,
+    "y": 41.49,
+    "w": 194.21,
+    "h": 156.71
+   },
+   "visible": true,
+   "opacity": 1,
+   "note": "cut from the master, master res"
+  },
+  {
+   "id": "body_facebase_collar",
+   "name": "Collar Carve",
+   "nameZh": "collar_carve",
+   "group": "body",
+   "zIndex": 19.5,
+   "pivot": [
+    463.0,
+    300.0
+   ],
+   "meshCols": 12,
+   "meshRows": 12,
+   "src": "./characters/soltan/parts2x/body_facebase_collar.png",
+   "bounds": {
+    "x": 392.0,
+    "y": 274.0,
+    "w": 148.0,
+    "h": 106.0
+   },
+   "visible": true,
+   "opacity": 1,
+   "note": "cut from the approved composite, 2x texture"
+  },
+  {
+   "id": "mouth_preset_a",
+   "name": "Mouth A (fatha)",
+   "nameZh": "فتحة",
+   "group": "face",
+   "zIndex": 43,
+   "pivot": [
+    463.41,
+    239.05
+   ],
+   "meshCols": 6,
+   "meshRows": 4,
+   "src": "./characters/soltan/parts2x/mouth_preset_a.png",
+   "bounds": {
+    "x": 425.52,
+    "y": 210.04,
+    "w": 74,
+    "h": 44
+   },
+   "visible": true,
+   "opacity": 1,
+   "note": "re-exported at the master scale"
+  },
+  {
+   "id": "mouth_preset_i",
+   "name": "Mouth I (kasra)",
+   "nameZh": "كسرة",
+   "group": "face",
+   "zIndex": 44,
+   "pivot": [
+    463.41,
+    239.05
+   ],
+   "meshCols": 6,
+   "meshRows": 4,
+   "src": "./characters/soltan/parts2x/mouth_preset_i.png",
+   "bounds": {
+    "x": 425.52,
+    "y": 210.04,
+    "w": 74,
+    "h": 44
+   },
+   "visible": true,
+   "opacity": 1,
+   "note": "re-exported at the master scale"
+  },
+  {
+   "id": "mouth_preset_e",
+   "name": "Mouth E (mid open)",
+   "nameZh": "فتحة متوسطة",
+   "group": "face",
+   "zIndex": 45,
+   "pivot": [
+    463.41,
+    239.05
+   ],
+   "meshCols": 6,
+   "meshRows": 4,
+   "src": "./characters/soltan/parts2x/mouth_preset_e.png",
+   "bounds": {
+    "x": 425.52,
+    "y": 210.04,
+    "w": 74,
+    "h": 44
+   },
+   "visible": true,
+   "opacity": 1,
+   "note": "re-exported at the master scale"
+  },
+  {
+   "id": "mouth_preset_u",
+   "name": "Mouth U (damma)",
+   "nameZh": "ضمة",
+   "group": "face",
+   "zIndex": 46,
+   "pivot": [
+    463.41,
+    239.05
+   ],
+   "meshCols": 6,
+   "meshRows": 4,
+   "src": "./characters/soltan/parts2x/mouth_preset_u.png",
+   "bounds": {
+    "x": 425.52,
+    "y": 210.04,
+    "w": 74,
+    "h": 44
+   },
+   "visible": true,
+   "opacity": 1,
+   "note": "re-exported at the master scale"
+  },
+  {
+   "id": "mouth_preset_smile",
+   "name": "Mouth Smile (lam)",
+   "nameZh": "ابتسامة",
+   "group": "face",
+   "zIndex": 47,
+   "pivot": [
+    463.41,
+    239.05
+   ],
+   "meshCols": 6,
+   "meshRows": 4,
+   "src": "./characters/soltan/parts2x/mouth_preset_smile.png",
+   "bounds": {
+    "x": 425.52,
+    "y": 210.04,
+    "w": 74,
+    "h": 44
+   },
+   "visible": true,
+   "opacity": 1,
+   "note": "re-exported at the master scale"
+  },
+  {
+   "id": "body_jacket_torso_upper",
+   "name": "Jacket + Arms (one piece)",
+   "nameZh": "body_jacket_torso_upper",
+   "group": "body",
+   "zIndex": 18.0,
+   "pivot": [
+    463.41,
+    400.0
+   ],
+   "meshCols": 34,
+   "meshRows": 42,
+   "src": "./characters/soltan/parts2x/body_jacket_torso_upper.png",
+   "bounds": {
+    "x": 184.0,
+    "y": 322.0,
+    "w": 571.0,
+    "h": 667.0
+   },
+   "visible": true,
+   "opacity": 1,
+   "note": "cut from the approved composite, 2x texture"
+  },
+  {
+   "id": "jacket_onepiece",
+   "name": "Jacket One Piece",
+   "nameZh": "jacket_onepiece",
+   "group": "body",
+   "zIndex": 21.5,
+   "pivot": [
+    463.41,
+    322.93
+   ],
+   "meshCols": 40,
+   "meshRows": 48,
+   "src": "./characters/soltan/parts2x/jacket_onepiece.png",
+   "bounds": {
+    "x": 186,
+    "y": 281,
+    "w": 568,
+    "h": 714
+   },
+   "visible": true,
+   "opacity": 1,
+   "constructed": true,
+   "note": "whole suit cut from the body master as one shape; sits above face_base so the collar and lapels drawn in it are the ones that show"
+  }
+ ]
+}
