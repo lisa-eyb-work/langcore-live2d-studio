@@ -21,11 +21,18 @@
   "license": "CC-BY-NC-ND-4.0",
   "i18n": {
     "zh-CN": {
-      "name": "Soltan",
-      "studioTitle": "Soltan Studio",
-      "tagline": "Flat-cel character in a navy suit, 44 parts",
-      "featureHint": "Neutral pose, five mouth shapes, blink, gaze and a head turn; collar and shoulders cut as one piece",
-      "keywords": "soltan ahmed suit character switch character"
+      "name": "苏尔坦",
+      "studioTitle": "苏尔坦 Studio",
+      "tagline": "赛璐璐平涂 · 深蓝西装 · 44 件",
+      "featureHint": "中性站姿、五种口型、眨眼、视线与转头；衣领与肩部为同一整层",
+      "keywords": "苏尔坦 soltan ahmed 西装 角色 换角色 switch character"
+    },
+    "zh-TW": {
+      "name": "蘇爾坦",
+      "studioTitle": "蘇爾坦 Studio",
+      "tagline": "賽璐璐平塗 · 深藍西裝 · 44 件",
+      "featureHint": "中性站姿、五種口型、眨眼、視線與轉頭；衣領與肩部為同一整層",
+      "keywords": "蘇爾坦 soltan ahmed 西裝 角色 換角色 switch character"
     },
     "en": {
       "name": "Soltan",
@@ -33,6 +40,20 @@
       "tagline": "Flat-cel character in a navy suit, 44 parts",
       "featureHint": "Neutral pose, five mouth shapes, blink, gaze and a head turn; collar and shoulders cut as one piece",
       "keywords": "soltan ahmed suit character switch character"
+    },
+    "ja": {
+      "name": "ソルタン",
+      "studioTitle": "ソルタン Studio",
+      "tagline": "フラットセル調 · ネイビースーツ · 44パーツ",
+      "featureHint": "ニュートラルな立ち姿、5種の口型、まばたき、視線、首振り。襟と肩は一枚のレイヤー",
+      "keywords": "ソルタン soltan ahmed スーツ キャラ切替"
+    },
+    "ko": {
+      "name": "솔탄",
+      "studioTitle": "솔탄 Studio",
+      "tagline": "플랫 셀 스타일 · 네이비 정장 · 44파츠",
+      "featureHint": "중립 자세, 다섯 가지 입 모양, 눈 깜빡임, 시선, 고개 돌리기. 옷깃과 어깨는 한 장의 레이어",
+      "keywords": "솔탄 soltan ahmed 정장 캐릭터 전환"
     }
   }
 }
