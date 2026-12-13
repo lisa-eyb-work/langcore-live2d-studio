@@ -58,7 +58,14 @@ for (const id of packDirs) {
     continue;
   }
   const rig = JSON.parse(fs.readFileSync(rigPath, 'utf-8'));
-  if (assetBaseRel.startsWith('characters/') && rig.schema !== 2) {
+  // Packs whose rig.json is genuinely normalised (schema 1) and must stay that way.
+  // octocat-langcore is a third-party pack whose anchors and part pivots are fractions
+  // of the canvas (headPivot 0.5, 0.319; part pivots like 0.5, 0.182). Declaring
+  // schema: 2 would make parseRig read those fractions as pixels and move its head
+  // pivot to the top-left corner, so the field cannot be added to it.
+  const LEGACY_NORMALIZED_PACKS = new Set(['octocat-langcore']);
+  const schemaExempt = LEGACY_NORMALIZED_PACKS.has(id);
+  if (assetBaseRel.startsWith('characters/') && rig.schema !== 2 && !schemaExempt) {
     violations.push(`${path.relative(REPO_ROOT, rigPath)} must declare schema: 2`);
   }
   for (const p of rig.parts) {
