@@ -1031,9 +1031,9 @@
    "src": "./characters/soltan/parts2x/jacket_onepiece.png",
    "bounds": {
     "x": 186,
-    "y": 281,
+    "y": 268,
     "w": 568,
-    "h": 714
+    "h": 727
    },
    "visible": true,
    "opacity": 1,
