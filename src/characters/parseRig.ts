@@ -838,6 +838,12 @@ export function parseRigManifest(
       const glowPhase = asNumber(entry.glowPhase, `parts[${idx}].glowPhase`);
       meta.glowPhase = glowPhase;
     }
+    if (Array.isArray(entry.headParallax) && entry.headParallax.length === 2) {
+      meta.headParallax = [
+        asNumber(entry.headParallax[0], `parts[${idx}].headParallax[0]`),
+        asNumber(entry.headParallax[1], `parts[${idx}].headParallax[1]`),
+      ];
+    }
     return meta;
   });
 
@@ -894,6 +900,7 @@ export function parseRigManifest(
           `${p.id}:${p.group}:${p.zIndex}:${p.bounds.x},${p.bounds.y},${p.bounds.w},${p.bounds.h}:${p.pivot[0].toFixed(1)},${p.pivot[1].toFixed(1)}:${p.meshCols}x${p.meshRows}:${p.src}:${p.clipBy ?? ''}${p.grip ? `:${p.grip.part}@${p.grip.at.join(',')}` : ''}${p.angleOpacity ? `:ao(${fingerprintPartAngleOpacity(p.angleOpacity)})` : ''}${p.zShiftByAngleX ? `:zs(${p.zShiftByAngleX.neg},${p.zShiftByAngleX.pos},${p.zShiftByAngleX.threshold})` : ''}${p.physicsScale !== undefined ? `:ps(${p.physicsScale})` : ''}${p.attach ? `:att(${p.attach})` : ''}${p.overBangs === false ? ':ob(0)' : ''}${p.glowOverlay ? ':go(1)' : ''}${p.glowPhase !== undefined ? `:gp(${p.glowPhase})` : ''}`
       )
       .join('|'),
+    parts.map((p) => `${p.id}:${p.zIndex}:${p.bounds.x},${p.bounds.y},${p.bounds.w},${p.bounds.h}:${p.pivot[0].toFixed(1)},${p.pivot[1].toFixed(1)}:${p.meshCols}x${p.meshRows}:${p.src}:${p.clipBy ?? ''}:${p.headParallax ? p.headParallax.join(',') : ''}`).join('|'),
   ].join('#');
 
   const contentHash = fnv1aHash(hashPayload);

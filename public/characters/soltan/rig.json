@@ -350,7 +350,7 @@
    "note": "cut from the master, master res"
   },
   {
-   "id": "nose",
+   "id": "face_nose",
    "name": "Nose",
    "nameZh": "鼻子",
    "group": "face",
@@ -370,7 +370,11 @@
    },
    "visible": true,
    "opacity": 1,
-   "note": "cut from the master, master res"
+   "note": "cut from the master, master res",
+   "headParallax": [
+    0.42,
+    0.36
+   ]
   },
   {
    "id": "eye_R_sclera",
@@ -393,7 +397,11 @@
    },
    "visible": true,
    "opacity": 1,
-   "note": "cut from the master, master res"
+   "note": "cut from the master, master res",
+   "headParallax": [
+    0.42,
+    0.36
+   ]
   },
   {
    "id": "eye_R_iris",
@@ -416,7 +424,11 @@
    },
    "visible": true,
    "opacity": 1,
-   "note": "cut from the master, master res"
+   "note": "cut from the master, master res",
+   "headParallax": [
+    0.42,
+    0.36
+   ]
   },
   {
    "id": "eye_R_highlight_main",
@@ -439,7 +451,11 @@
    },
    "visible": true,
    "opacity": 1,
-   "note": "cut from the master, master res"
+   "note": "cut from the master, master res",
+   "headParallax": [
+    0.42,
+    0.36
+   ]
   },
   {
    "id": "eye_R_lashes_upper",
@@ -462,7 +478,11 @@
    },
    "visible": true,
    "opacity": 1,
-   "note": "cut from the master, master res"
+   "note": "cut from the master, master res",
+   "headParallax": [
+    0.42,
+    0.36
+   ]
   },
   {
    "id": "eye_R_crease",
@@ -485,7 +505,11 @@
    },
    "visible": true,
    "opacity": 1,
-   "note": "cut from the master, master res"
+   "note": "cut from the master, master res",
+   "headParallax": [
+    0.42,
+    0.36
+   ]
   },
   {
    "id": "eye_R_closed",
@@ -508,7 +532,11 @@
    },
    "visible": true,
    "opacity": 1,
-   "note": "cut from the master, master res"
+   "note": "cut from the master, master res",
+   "headParallax": [
+    0.42,
+    0.36
+   ]
   },
   {
    "id": "eye_L_sclera",
@@ -531,7 +559,11 @@
    },
    "visible": true,
    "opacity": 1,
-   "note": "cut from the master, master res"
+   "note": "cut from the master, master res",
+   "headParallax": [
+    0.42,
+    0.36
+   ]
   },
   {
    "id": "eye_L_iris",
@@ -554,7 +586,11 @@
    },
    "visible": true,
    "opacity": 1,
-   "note": "cut from the master, master res"
+   "note": "cut from the master, master res",
+   "headParallax": [
+    0.42,
+    0.36
+   ]
   },
   {
    "id": "eye_L_highlight_main",
@@ -577,7 +613,11 @@
    },
    "visible": true,
    "opacity": 1,
-   "note": "cut from the master, master res"
+   "note": "cut from the master, master res",
+   "headParallax": [
+    0.42,
+    0.36
+   ]
   },
   {
    "id": "eye_L_lashes_upper",
@@ -600,7 +640,11 @@
    },
    "visible": true,
    "opacity": 1,
-   "note": "cut from the master, master res"
+   "note": "cut from the master, master res",
+   "headParallax": [
+    0.42,
+    0.36
+   ]
   },
   {
    "id": "eye_L_crease",
@@ -623,7 +667,11 @@
    },
    "visible": true,
    "opacity": 1,
-   "note": "cut from the master, master res"
+   "note": "cut from the master, master res",
+   "headParallax": [
+    0.42,
+    0.36
+   ]
   },
   {
    "id": "eye_L_closed",
@@ -646,7 +694,11 @@
    },
    "visible": true,
    "opacity": 1,
-   "note": "cut from the master, master res"
+   "note": "cut from the master, master res",
+   "headParallax": [
+    0.42,
+    0.36
+   ]
   },
   {
    "id": "brow_R",
@@ -669,7 +721,11 @@
    },
    "visible": false,
    "opacity": 1,
-   "note": "cut from the master, master res"
+   "note": "cut from the master, master res",
+   "headParallax": [
+    0.42,
+    0.36
+   ]
   },
   {
    "id": "brow_L",
@@ -692,7 +748,11 @@
    },
    "visible": false,
    "opacity": 1,
-   "note": "cut from the master, master res"
+   "note": "cut from the master, master res",
+   "headParallax": [
+    0.42,
+    0.36
+   ]
   },
   {
    "id": "mouth_cavity",
@@ -715,7 +775,11 @@
    },
    "visible": true,
    "opacity": 1,
-   "note": "cut from the master, master res"
+   "note": "cut from the master, master res",
+   "headParallax": [
+    0.42,
+    0.36
+   ]
   },
   {
    "id": "mouth_tongue",
@@ -738,7 +802,11 @@
    },
    "visible": true,
    "opacity": 1,
-   "note": "cut from the master, master res"
+   "note": "cut from the master, master res",
+   "headParallax": [
+    0.42,
+    0.36
+   ]
   },
   {
    "id": "mouth_teeth",
@@ -761,7 +829,11 @@
    },
    "visible": true,
    "opacity": 1,
-   "note": "cut from the master, master res"
+   "note": "cut from the master, master res",
+   "headParallax": [
+    0.42,
+    0.36
+   ]
   },
   {
    "id": "mouth_lip_open",
@@ -784,7 +856,11 @@
    },
    "visible": true,
    "opacity": 1,
-   "note": "cut from the master, master res"
+   "note": "cut from the master, master res",
+   "headParallax": [
+    0.42,
+    0.36
+   ]
   },
   {
    "id": "mouth_pout",
@@ -807,7 +883,11 @@
    },
    "visible": true,
    "opacity": 1,
-   "note": "cut from the master, master res"
+   "note": "cut from the master, master res",
+   "headParallax": [
+    0.42,
+    0.36
+   ]
   },
   {
    "id": "mouth_closed",
@@ -830,10 +910,14 @@
    },
    "visible": true,
    "opacity": 1,
-   "note": "cut from the master, master res"
+   "note": "cut from the master, master res",
+   "headParallax": [
+    0.42,
+    0.36
+   ]
   },
   {
-   "id": "hair_bangs",
+   "id": "face_hair_front",
    "name": "Hair Bangs",
    "nameZh": "刘海",
    "group": "hair",
@@ -853,7 +937,11 @@
    },
    "visible": true,
    "opacity": 1,
-   "note": "cut from the master, master res"
+   "note": "cut from the master, master res",
+   "headParallax": [
+    0.42,
+    0.36
+   ]
   },
   {
    "id": "body_facebase_collar",
@@ -899,7 +987,11 @@
    },
    "visible": true,
    "opacity": 1,
-   "note": "re-exported at the master scale"
+   "note": "re-exported at the master scale",
+   "headParallax": [
+    0.42,
+    0.36
+   ]
   },
   {
    "id": "mouth_preset_i",
@@ -922,7 +1014,11 @@
    },
    "visible": true,
    "opacity": 1,
-   "note": "re-exported at the master scale"
+   "note": "re-exported at the master scale",
+   "headParallax": [
+    0.42,
+    0.36
+   ]
   },
   {
    "id": "mouth_preset_e",
@@ -945,7 +1041,11 @@
    },
    "visible": true,
    "opacity": 1,
-   "note": "re-exported at the master scale"
+   "note": "re-exported at the master scale",
+   "headParallax": [
+    0.42,
+    0.36
+   ]
   },
   {
    "id": "mouth_preset_u",
@@ -968,7 +1068,11 @@
    },
    "visible": true,
    "opacity": 1,
-   "note": "re-exported at the master scale"
+   "note": "re-exported at the master scale",
+   "headParallax": [
+    0.42,
+    0.36
+   ]
   },
   {
    "id": "mouth_preset_smile",
@@ -991,7 +1095,11 @@
    },
    "visible": true,
    "opacity": 1,
-   "note": "re-exported at the master scale"
+   "note": "re-exported at the master scale",
+   "headParallax": [
+    0.42,
+    0.36
+   ]
   },
   {
    "id": "body_jacket_torso_upper",

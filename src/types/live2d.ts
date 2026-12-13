@@ -135,6 +135,13 @@ export interface Live2DPartMeta {
   glowOverlay?: boolean;
   /** Optional phase offset in radians for breathing shimmer on a glowOverlay part (defaults to 0). */
   glowPhase?: number;
+  /**
+   * Optional per-part head parallax override `[x, y]`. When set it replaces the
+   * role's built-in depth factors, so a duplicated face overlay can ride exactly
+   * with `face_base` instead of sliding off it on a head turn. Absent means the
+   * role default, which is what every other pack uses.
+   */
+  headParallax?: [number, number];
 }
 
 export interface PartGrip {

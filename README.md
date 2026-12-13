@@ -436,6 +436,7 @@ In practice: the automated gates (green count, page-background pixels inside the
 | [<span dir="ltr">`docs/AGENT_DRIVER_GUIDE.md`</span>](./docs/AGENT_DRIVER_GUIDE.md) | جسر قائد الوكيل: تشغيل الشخصية برمجيًا من وكيل ذكاء اصطناعي |
 | [<span dir="ltr">`docs/HOLO_CARD_PIPELINE.md`</span>](./docs/HOLO_CARD_PIPELINE.md) | مسار بطاقة الهولو 2.5D والقالب الأكريليكي الشفاف ثلاثي الأبعاد |
 | [<span dir="ltr">`docs/ASSETS_LICENSE.md`</span>](./docs/ASSETS_LICENSE.md) | ترخيص الأصول الفنية |
+| [<span dir="ltr">`docs/RIG-HEAD-PARALLAX.md`</span>](./docs/RIG-HEAD-PARALLAX.md) | حقل `headParallax` في الهيكل: لماذا يوجد، وقيمه لشخصية سلطان |
 
 ## الفريق
 
