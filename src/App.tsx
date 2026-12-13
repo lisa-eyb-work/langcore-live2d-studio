@@ -109,6 +109,7 @@ import { useI18n } from './i18n/translations';
 import { QQLogoIcon, QQ_GROUP_URL, useOnlineCount } from './components/BrandLinkWithGuide';
 import { APP_NAME } from './brand';
 import { shouldApplySafariBleed, useSafariBleed } from './hooks/useSafariBleed';
+import { hidePartStates, parseHiddenPartIds } from './state/hiddenParts';
 import {
   applyActorView,
   applyLookShift,
@@ -610,6 +611,8 @@ export function App() {
   );
 
   const [partStates, setPartStates] = useState<Record<string, { visible: boolean; opacity: number }>>({});
+  // Dev-only `?hide=` diagnosis switch; empty unless the parameter is present.
+  const hiddenPartIdsRef = useRef<string[]>(parseHiddenPartIds(window.location.search));
   const [uiParams, setUiParams] = useState<ParamValues>(() => createDefaultParams());
   const [cameraStarting, setCameraStarting] = useState(false);
   const [gyroActive, setGyroActive] = useState(false);
@@ -1514,6 +1517,13 @@ export function App() {
   useEffect(() => {
     rendererRef.current?.updatePartState(partStates);
   }, [partStates]);
+
+  // Re-apply `?hide=` after a character or pack load rebuilds the part states.
+  useEffect(() => {
+    const ids = hiddenPartIdsRef.current;
+    if (ids.length === 0 || !manifest) return;
+    setPartStates((prev) => hidePartStates(prev, ids));
+  }, [manifest]);
 
   // Mouse pointer look-at on desktop (touch devices drive cursorTarget directly from canvas touch handlers)
   useEffect(() => {
