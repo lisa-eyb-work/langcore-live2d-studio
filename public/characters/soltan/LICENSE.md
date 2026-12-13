@@ -2,7 +2,7 @@
 
 حقوق النشر © 2026 أحمد عبدالله (EYB Tech).
 
-أصول شخصية **سلطان**، وكل ما يوضع داخل `public/characters/soltan/**` (`rig.json`، `avatar.png`، `parts/**`، والصور المصغّرة)، **مستثناة من رخصة GNU AGPL-3.0** التي يخضع لها كود هذا المستودع، ومرخّصة بموجب:
+أصول شخصية **سلطان**، وكل ما يوضع داخل `public/characters/soltan/**` (`rig.json`، `avatar.png`، `parts2x/**`، والصور المصغّرة)، **مستثناة من رخصة GNU AGPL-3.0** التي يخضع لها كود هذا المستودع، ومرخّصة بموجب:
 
 **Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)**
 <https://creativecommons.org/licenses/by-nc-nd/4.0/>
@@ -33,7 +33,7 @@
 
 Copyright © 2026 Ahmed Abdullah (EYB Tech).
 
-The assets of the **Soltan** character, and everything placed under `public/characters/soltan/**` (`rig.json`, `avatar.png`, `parts/**` and thumbnails), are **excluded from the GNU AGPL-3.0** licence that covers this repository's code, and are licensed under:
+The assets of the **Soltan** character, and everything placed under `public/characters/soltan/**` (`rig.json`, `avatar.png`, `parts2x/**` and thumbnails), are **excluded from the GNU AGPL-3.0** licence that covers this repository's code, and are licensed under:
 
 **Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)**
 <https://creativecommons.org/licenses/by-nc-nd/4.0/>
