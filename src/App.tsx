@@ -108,7 +108,7 @@ import { useStudioExtras } from './components/studioI18nExtras';
 import { useI18n } from './i18n/translations';
 import { QQLogoIcon, QQ_GROUP_URL, useOnlineCount } from './components/BrandLinkWithGuide';
 import { APP_NAME } from './brand';
-import { useSafariBleed } from './hooks/useSafariBleed';
+import { shouldApplySafariBleed, useSafariBleed } from './hooks/useSafariBleed';
 import {
   applyActorView,
   applyLookShift,
@@ -537,7 +537,17 @@ export function App() {
   const [contextRestoreTick, setContextRestoreTick] = useState(0);
 
   const [isMobile, setIsMobile] = useState<boolean>(getIsMobileViewport);
-  const safariBleed = useSafariBleed(isMobile && !isObsMode);
+  // iOS Safari only: on any other mobile browser the bleed pads the document past the
+  // screen and the stage is framed against a box taller than the viewport.
+  const safariBleed = useSafariBleed(
+    shouldApplySafariBleed({
+      isMobileViewport: isMobile,
+      isObsMode,
+      userAgent: typeof navigator === 'undefined' ? '' : navigator.userAgent,
+      platform: typeof navigator === 'undefined' ? '' : navigator.platform,
+      maxTouchPoints: typeof navigator === 'undefined' ? 0 : navigator.maxTouchPoints,
+    })
+  );
   const [mobileSheet, setMobileSheet] = useState<MobileSheetId>(null);
   const [inspectorOpen, setInspectorOpen] = useState<boolean>(true);
   const [chromeHidden, setChromeHidden] = useState(false);

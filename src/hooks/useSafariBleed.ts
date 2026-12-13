@@ -39,6 +39,32 @@ function isStandaloneWebApp(): boolean {
  * Recipe (Kelvin Man / on-device canvas studios): pad the document, scroll to the
  * pad, lock overflow, keep the stage in flow/absolute inside that band.
  */
+export interface SafariBleedEnv {
+  isMobileViewport: boolean;
+  isObsMode: boolean;
+  userAgent: string;
+  platform: string;
+  maxTouchPoints: number;
+}
+
+/** True on iOS WebKit, including iPadOS 13+, which reports a desktop Mac UA. */
+export function isIosWebKit(userAgent: string, platform: string, maxTouchPoints: number): boolean {
+  if (/Android/i.test(userAgent)) return false;
+  if (/iPad|iPhone|iPod/i.test(userAgent)) return true;
+  return /Mac/i.test(platform) && maxTouchPoints > 1;
+}
+
+/**
+ * The bleed recipe only exists for iOS Safari's Liquid Glass bars. Enabling it on
+ * every mobile viewport pads the document by 300 px on Android Chrome as well, so
+ * the stage is sized against a box taller than the screen and the character sits
+ * 120 px above the visible top. Only iOS gets the bleed.
+ */
+export function shouldApplySafariBleed(env: SafariBleedEnv): boolean {
+  if (!env.isMobileViewport || env.isObsMode) return false;
+  return isIosWebKit(env.userAgent, env.platform, env.maxTouchPoints);
+}
+
 export function useSafariBleed(enabled: boolean): SafariBleed {
   const [bleed, setBleed] = useState<SafariBleed>(INACTIVE);
 
