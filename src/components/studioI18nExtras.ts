@@ -51,6 +51,9 @@ export interface StudioExtrasDict {
   cursorEyesOnlyTitle: string;
   toastEyesOnlyOn: string;
   toastEyesOnlyOff: string;
+  petClickThroughOn: string;
+  petClickThroughOff: string;
+  petClickThroughHint: string;
 }
 
 const EXTRAS: Record<Locale, StudioExtrasDict> = {
@@ -126,6 +129,9 @@ const EXTRAS: Record<Locale, StudioExtrasDict> = {
     cursorEyesOnlyTitle: '仅眼神追鼠标（头身保持静止 · E）',
     toastEyesOnlyOn: '仅眼神追鼠标 · 头身已保持静止',
     toastEyesOnlyOff: '已恢复头身 + 眼神联动跟随',
+    petClickThroughOn: '已开启穿透 · Ctrl+左键解锁',
+    petClickThroughOff: '已解除穿透 · 可拖动/右键菜单',
+    petClickThroughHint: 'Ctrl + 左键 解锁穿透',
   },
   'zh-TW': {
     advancedTuning: '進階微調',
@@ -199,6 +205,9 @@ const EXTRAS: Record<Locale, StudioExtrasDict> = {
     cursorEyesOnlyTitle: '僅眼神追滑鼠（頭身保持靜止 · E）',
     toastEyesOnlyOn: '僅眼神追滑鼠 · 頭身已保持靜止',
     toastEyesOnlyOff: '已恢復頭身 + 眼神聯動跟隨',
+    petClickThroughOn: '已開啟穿透 · Ctrl+左鍵解鎖',
+    petClickThroughOff: '已解除穿透 · 可拖曳/右鍵選單',
+    petClickThroughHint: 'Ctrl + 左鍵 解鎖穿透',
   },
   en: {
     advancedTuning: 'Advanced Tuning',
@@ -272,6 +281,9 @@ const EXTRAS: Record<Locale, StudioExtrasDict> = {
     cursorEyesOnlyTitle: 'Track cursor with eyes & pupils only (E)',
     toastEyesOnlyOn: 'Eyes-only gaze on (head & body held steady)',
     toastEyesOnlyOff: 'Full head, body & eye cursor follow',
+    petClickThroughOn: 'Click-through on · Ctrl+click to unlock',
+    petClickThroughOff: 'Click-through off · you can drag and right-click',
+    petClickThroughHint: 'Ctrl + click to unlock click-through',
   },
   ja: {
     advancedTuning: '詳細調整',
@@ -345,6 +357,9 @@ const EXTRAS: Record<Locale, StudioExtrasDict> = {
     cursorEyesOnlyTitle: '瞳と視線だけでカーソルを追従 (E)',
     toastEyesOnlyOn: '視線のみ追従モード（頭・体は静止）',
     toastEyesOnlyOff: '頭・体＋視線の連動追従に戻しました',
+    petClickThroughOn: 'クリック透過を有効にしました · Ctrl+クリックで解除',
+    petClickThroughOff: 'クリック透過を解除しました · ドラッグと右クリックが使えます',
+    petClickThroughHint: 'Ctrl + クリックで透過を解除',
   },
   ko: {
     advancedTuning: '고급 미세 조정',
@@ -418,7 +433,15 @@ const EXTRAS: Record<Locale, StudioExtrasDict> = {
     cursorEyesOnlyTitle: '눈동자만 커서를 따라감 (E)',
     toastEyesOnlyOn: '시선만 커서 추적 켜짐 (머리·몸 고정)',
     toastEyesOnlyOff: '머리·몸 + 시선 연동 추적으로 복귀',
+    petClickThroughOn: '클릭 통과 켜짐 · Ctrl+클릭으로 해제',
+    petClickThroughOff: '클릭 통과 꺼짐 · 드래그와 우클릭 메뉴 사용 가능',
+    petClickThroughHint: 'Ctrl + 클릭으로 클릭 통과 해제',
+  },
   ar: {
+    cursorEyesOnly: 'العين فقط',
+    cursorEyesOnlyTitle: 'تتبّع المؤشر بالعينين وحدهما (E)',
+    toastEyesOnlyOn: 'تتبّع العين فقط مُفعّل · الرأس والجسم ثابتان',
+    toastEyesOnlyOff: 'عاد تتبّع الرأس والجسم والعينين معًا',
     advancedTuning: 'الضبط المتقدم',
     collapseInspector: 'طي المفتّش (I)',
     expandInspector: 'فتح المفتّش (I)',

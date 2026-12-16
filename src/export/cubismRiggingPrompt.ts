@@ -24,6 +24,9 @@ const KIT_PROMPT: Record<Locale, string> = {
     'このフォルダーは LangCore Live2D Studio から出力して解凍したキャラクターパッケージです。まずフォルダー内の AGENTS.md を最後まで読み、その手順どおりにこのキャラクターを VTube Studio で読み込める Live2D モデルに変換してください。コンポーネントをダウンロードする前と、VTube Studio にファイルを置く前には必ず確認してください。作成したファイル、実施した確認、VTube Studio で実際にテストしたかどうかを日本語で報告してください。',
   ko:
     '이 폴더는 LangCore Live2D Studio에서 내보내 압축을 푼 캐릭터 패키지입니다. 먼저 폴더 안의 AGENTS.md를 끝까지 읽고, 그 절차대로 이 캐릭터를 VTube Studio에서 불러올 수 있는 Live2D 모델로 변환해 주세요. 구성 요소를 내려받기 전과 VTube Studio에 파일을 넣기 전에는 먼저 물어봐 주세요. 생성한 파일과 수행한 검사, VTube Studio에서 실제로 테스트했는지를 한국어로 알려 주세요.',
+  ar:
+    'هذا المجلد حزمة شخصية صدّرتها من LangCore Live2D Studio وفككت ضغطها. اقرأ تعليمات AGENTS.md كاملة، ثم اتبعها لتحويل الشخصية إلى موديل Live2D يمكن لـVTube Studio تحميله. اسألني قبل تنزيل أي مكوّن وقبل نسخ أي ملف إلى VTube Studio. أخبرني بالملفات التي أنشأتها والفحوصات التي أجريتها وهل جرّبت الموديل فعليًا في VTube Studio.',
+
 };
 
 export function buildKitPrompt(locale: Locale): string {

@@ -89,6 +89,7 @@ export const AntigravityCopiedDialog: React.FC<AntigravityCopiedDialogProps> = (
               en: 'Layer guide',
               ja: 'パーツ分割ガイド',
               ko: '레이어 분리 가이드',
+              ar: 'دليل تقسيم الطبقات',
             }[locale]
           }{' '}
           ↗

@@ -226,6 +226,7 @@ const sourceCopy = {
   en: ['Source download and copyright', 'LangCore assets are for non-commercial use only', 'This ZIP includes only LangCore. The avatar, layers and rig use CC BY-NC-ND 4.0. Keep the credit, source and copyright notice when sharing. Sharing adapted assets requires separate permission.', 'The code is licensed separately under AGPL-3.0.', 'Cancel', 'Agree and download'],
   ja: ['ソースのダウンロードと著作権', '語核ちゃんの素材は商用利用禁止です', '同梱キャラクターは語核ちゃんのみです。アイコン、レイヤー、リグは CC BY-NC-ND 4.0 に従います。共有時は作者名、出典、著作権表示を残してください。改変素材の配布には別途許可が必要です。', 'ソースコードには別途 AGPL-3.0 が適用されます。', 'キャンセル', '同意してダウンロード'],
   ko: ['소스 다운로드 및 저작권 안내', '랑코어 소재는 상업적으로 사용할 수 없습니다', '랑코어만 포함됩니다. 아바타, 레이어, 리깅 데이터에는 CC BY-NC-ND 4.0이 적용됩니다. 공유 시 저작자와 출처, 저작권 표시를 유지하세요. 수정한 소재를 배포하려면 별도 허가가 필요합니다.', '소스 코드는 별도로 AGPL-3.0을 따릅니다.', '취소', '동의하고 다운로드'],
+  ar: ['تنزيل الكود وإشعار حقوق النشر', 'أصول LangCore غير مسموح باستخدامها تجاريًا', 'الملف المضغوط يحتوي على LangCore فقط. الصورة الرمزية والطبقات وبيانات الريج تحت CC BY-NC-ND 4.0. عند المشاركة احتفظ باسم المؤلف والمصدر وإشعار حقوق النشر. نشر الأصول المعدّلة يحتاج إذنًا منفصلًا.', 'الكود مرخّص بشكل منفصل بـAGPL-3.0.', 'إلغاء', 'أوافق وأنزّل'],
 };
 
 export function SourceNotice({ onClose }: { onClose: () => void }) {

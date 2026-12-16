@@ -5,7 +5,10 @@ export const CAPSULE_TERMS: Record<Locale, string> = {
   'zh-TW': '膠囊角色可署名用於非商業宣傳。商業推廣及其他商用須事先取得原作者書面授權。',
   'en': 'Capsule characters may be used for non-commercial promotion with credit. Commercial promotion and other commercial uses require the original creator’s prior written permission.',
   'ja': '原作者を明記すれば、カプセルのキャラクターを非営利の宣伝に使用できます。商業広告を含む商用利用には、事前に原作者の書面による許諾が必要です。',
-  'ko': '원작자를 명시하면 캡슐 캐릭터를 비상업적 홍보에 사용할 수 있습니다. 상업 광고 등 영리 목적의 사용에는 원작자의 사전 서면 허가가 필요합니다.'
+  'ko': '원작자를 명시하면 캡슐 캐릭터를 비상업적 홍보에 사용할 수 있습니다. 상업 광고 등 영리 목적의 사용에는 원작자의 사전 서면 허가가 필요합니다.',
+  ar:
+    'يمكن استخدام شخصيات الكبسولة في الترويج غير التجاري مع ذكر المؤلف. أما الترويج التجاري وأي استخدام تجاري آخر فيحتاج إذنًا كتابيًا مسبقًا من المؤلف الأصلي.',
+
 };
 
 export const SLOT_COPY: Record<
@@ -62,6 +65,9 @@ export const SPLIT_GUIDE: Record<Locale, string> = {
   en: 'Check existing layers first. For flat art, use four passes for up to 21 parts and one background. Paint through occlusions from the first pass, matching the nape shadow behind the face. Check rear_hair.png after each replacement and compare.jpg for eyes and roots. Add mouth shapes and closed eyes, then test head turns.',
   ja: '既存のレイヤーを確認。全身絵は4パスで最大21パーツと背景1枚に分割します。最初から隠れた部分を補い、顔の裏の髪は襟足の陰に合わせます。差し替えごとに rear_hair.png、次に compare.jpg で目と髪の根元を確認し、口形と閉じ目を追加して首振りを試します。',
   ko: '기존 레이어를 먼저 확인하세요. 전신 그림은 4단계로 최대 21개 부품과 배경 한 장으로 분리합니다. 첫 단계부터 가린 부분을 채우고 얼굴 뒤 머리색은 목덜미의 음영에 맞추세요. 교체할 때마다 rear_hair.png를 확인하고 compare.jpg에서 눈과 모근을 확인하세요. 입 모양과 감은 눈을 추가한 뒤 고개를 돌려 보세요.',
+  ar:
+    'راجع الطبقات الموجودة أولًا. للفن المسطّح استخدم أربع جولات لما يصل إلى ٢١ جزءًا وخلفية واحدة. ارسم الأجزاء المخفية من الجولة الأولى، وطابق ظل مؤخرة الرقبة خلف الوجه. تحقّق من rear_hair.png بعد كل استبدال، ومن compare.jpg للعينين وجذور الشعر. أضف أشكال الفم والعيون المغلقة، ثم جرّب دوران الرأس.',
+
 };
 
 export const WORKSHOP_DIALOG: Record<
@@ -117,6 +123,9 @@ export const WORKSHOP_PROMPT: Record<Locale, string> = {
     'https://github.com/Misakago/langcore-live2d-studio をクローンし、.agents/skills/nb3-live2d-studio/SKILL.md の nb3-live2d-studio skill に厳密に従ってキャラを作ってください。始める前に、キャラクター設定画を私に求めてください。',
   ko:
     'https://github.com/Misakago/langcore-live2d-studio 를 클론하고 .agents/skills/nb3-live2d-studio/SKILL.md 의 nb3-live2d-studio skill을 그대로 따라 캐릭터를 만드세요. 시작하기 전에 캐릭터 설정 그림을 요청하세요.',
+  ar:
+    'انسخ https://github.com/Misakago/langcore-live2d-studio واتبع مهارة nb3-live2d-studio في .agents/skills/nb3-live2d-studio/SKILL.md حرفيًا. قبل أن تبدأ اطلب مني ورقة تصميم الشخصية.',
+
 };
 
 export const ANTIGRAVITY_PROMPT: Record<Locale, string> = {
@@ -130,6 +139,9 @@ export const ANTIGRAVITY_PROMPT: Record<Locale, string> = {
     'https://github.com/Misakago/langcore-live2d-studio をクローンし、.agents/skills/nb3-live2d-studio/SKILL.md の nb3-live2d-studio skill に厳密に従ってキャラを作ってください。始める前に、キャラクター設定画を私に求めてください。',
   ko:
     'https://github.com/Misakago/langcore-live2d-studio 를 클론하고 .agents/skills/nb3-live2d-studio/SKILL.md 의 nb3-live2d-studio skill을 그대로 따라 캐릭터를 만드세요. 시작하기 전에 캐릭터 설정 그림을 요청하세요.',
+  ar:
+    'انسخ https://github.com/Misakago/langcore-live2d-studio واتبع مهارة nb3-live2d-studio في .agents/skills/nb3-live2d-studio/SKILL.md حرفيًا. قبل أن تبدأ اطلب مني ورقة تصميم الشخصية.',
+
 };
 
 export const WORKSHOP_URL = 'https://github.com/Misakago/langcore-live2d-studio/discussions';

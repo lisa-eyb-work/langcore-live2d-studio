@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef, useState } from 'react';
+import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   Compass,
   Crosshair,
@@ -248,23 +248,6 @@ export const MobileStudioChrome: React.FC<MobileStudioChromeProps> = React.memo(
   );
   const paramGroupItems = useMemo(
     () => PARAM_GROUPS.map((g) => ({ ...g, title: t.paramGroups[g.id] })),
-    [t]
-  );
-  const partFilterItems = useMemo(
-    () =>
-      PART_FILTERS.map((f) => ({
-        ...f,
-        label:
-          f.id === 'all'
-            ? t.filterAll
-            : f.id === 'face'
-              ? t.filterFace
-              : f.id === 'hair'
-                ? t.filterHair
-                : f.id === 'body'
-                  ? t.filterBody
-                  : t.filterAccessory,
-      })),
     [t]
   );
   const dockTabs = useMemo(
