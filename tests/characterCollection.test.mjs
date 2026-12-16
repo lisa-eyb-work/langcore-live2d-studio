@@ -105,3 +105,33 @@ for (const entry of readdirSync(packs, { withFileTypes: true })) {
     assert.ok(Math.max(rig.eyeLCenter[1], rig.eyeRCenter[1]) < rig.mouthCenter[1]);
   });
 }
+
+test('every pack shipped in public/characters has a licence file and a CREDITS row', () => {
+  const ids = readdirSync(assets, { withFileTypes: true })
+    .filter(entry => entry.isDirectory())
+    .map(entry => entry.name)
+    .sort();
+  assert.ok(ids.length > 0);
+  for (const id of ids) {
+    const root = new URL(`${id}/`, assets);
+    const license = readFileSync(new URL('LICENSE.md', root), 'utf8');
+    assert.ok(license.trim().length > 0, `${id}: LICENSE.md is missing or empty`);
+    assert.match(license, /licen[cs]e|协议|许可|ترخيص/i, `${id}: LICENSE.md states no licence`);
+    assert.ok(creditsRow(credits, id), `${id}: no CREDITS.md row`);
+    assert.ok(credits.includes(`(./${id}/LICENSE.md)`), `${id}: CREDITS.md does not link its licence`);
+    assert.ok(existsSync(new URL(`${id}/avatar.png`, root)) || existsSync(new URL(`${id}/pack.json`, packs)), id);
+  }
+});
+
+test('every character credited in CREDITS.md ships in the build', () => {
+  const linked = [...new Set([...credits.matchAll(/\(\.\/([\w.-]+)\/LICENSE\.md\)/g)].map(m => m[1]))];
+  assert.ok(linked.length > 0, 'CREDITS.md links no licence files');
+  for (const id of linked) {
+    const packPath = new URL(`${id}/pack.json`, packs);
+    assert.ok(existsSync(packPath), `${id} is credited but has no pack.json`);
+    const pack = read(packPath);
+    const base = new URL(`../../public/${pack.assetBase.replace(/^\.\//, '')}/`, packs);
+    assert.ok(existsSync(base), `${id}: credited but ${pack.assetBase} is not in the build`);
+    assert.ok(existsSync(new URL(pack.rig, base)), `${id}: credited but ${pack.assetBase}/${pack.rig} is missing`);
+  }
+});
