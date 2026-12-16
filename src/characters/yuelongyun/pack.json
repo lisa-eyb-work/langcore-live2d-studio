@@ -15,7 +15,7 @@
   "render": {
     "bangsShadow": {
       "alpha": 0.16,
-      "offsetY": 8.0
+      "offsetY": 8
     }
   },
   "license": "CC-BY-NC-ND-4.0",
@@ -55,5 +55,9 @@
       "featureHint": "성월 마법 의상, 하프림 안경 및 부유 달토끼 사역마",
       "keywords": "월롱운 yuelongyun 캐릭터 전환"
     }
+  },
+  "creator": {
+    "name": "liuzi226308-ai",
+    "url": "https://github.com/liuzi226308-ai/langcore-live2d-workshop-pack"
   }
 }

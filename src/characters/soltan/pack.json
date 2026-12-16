@@ -55,5 +55,9 @@
       "featureHint": "중립 자세, 다섯 가지 입 모양, 눈 깜빡임, 시선, 고개 돌리기. 옷깃과 어깨는 한 장의 레이어",
       "keywords": "솔탄 soltan ahmed 정장 캐릭터 전환"
     }
+  },
+  "creator": {
+    "name": "Ahmed Abdullah (EYB Tech)",
+    "url": "https://github.com/lisa-eyb-work/langcore-live2d-studio"
   }
 }

@@ -1,10 +1,15 @@
+import { parseCreator } from '../characters/creator.ts';
+import {
+  sanitizeExpressionList,
+  sanitizePropSpec,
+  sanitizeTransformSpec,
+} from '../characters/packSpecParsers.ts';
 import type {
   CharacterId,
   CharacterPack,
   CharacterPackCopy,
   CharacterPropSpec,
   PackLocale,
-  PropAttachAnchor,
 } from '../characters/types.ts';
 import {
   buildRepoBaseUrls,
@@ -26,6 +31,7 @@ import {
   type PluginPermission,
 } from './packageProtocol.ts';
 import { parseDeclarativePluginManifest, parseLocalizedField } from '../plugins/declarativePlugins.ts';
+import { itemFromFile, type SarItem } from '../sarCard/sarPresets.ts';
 
 function isRecord(v: unknown): v is Record<string, unknown> {
   return typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -36,22 +42,112 @@ function cleanText(raw: unknown, maxLen: number): string {
   return raw.replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, maxLen);
 }
 
+const FULL_COMMIT_SHA_RE = /^[0-9a-f]{40}$/i;
+const GIT_NULL_SHA = '0000000000000000000000000000000000000000';
+const REF_RESOLVER_TIMEOUT_MS = 3_000;
+
+export interface FetchGitHubPackageOptions {
+  /** Override base URL for `/api/github-ref` (defaults to same-origin in browsers; disabled in Node). */
+  refResolverBaseUrl?: string;
+  /** Disable `/api/github-ref` resolution explicitly (forces floating-ref direct CDN loading). */
+  disableRefResolver?: boolean;
+}
+
+/**
+ * Resolves a floating GitHub branch/ref to an immutable 40-char commit SHA via the Worker's
+ * `/api/github-ref` helper so manifests and bulk PNGs can load coherently from jsDelivr `@<sha>`
+ * without hitting `raw.githubusercontent.com` anonymous rate limits. Returns `null` cleanly on
+ * static builds or transient errors so callers fall back to direct same-origin loading.
+ */
+export async function resolveFloatingRefCommitSha(
+  repo: ParsedGitHubRepo,
+  fetchImpl: typeof fetch = fetch,
+  signal?: AbortSignal,
+  options?: FetchGitHubPackageOptions
+): Promise<string | null> {
+  if (isPinnedGitRef(repo.ref) || options?.disableRefResolver) return null;
+  let endpointPrefix: string | null = null;
+  if (typeof options?.refResolverBaseUrl === 'string' && options.refResolverBaseUrl.trim()) {
+    endpointPrefix = `${options.refResolverBaseUrl.replace(/\/+$/, '')}/api/github-ref`;
+  } else if (
+    typeof globalThis.location?.origin === 'string' &&
+    /^https?:\/\//i.test(globalThis.location.origin)
+  ) {
+    endpointPrefix = '/api/github-ref';
+  }
+  if (!endpointPrefix) return null;
+
+  const params = new URLSearchParams({
+    owner: repo.owner,
+    repo: repo.repo,
+    ref: repo.ref,
+  });
+  const url = `${endpointPrefix}?${params.toString()}`;
+
+  const controller = new AbortController();
+  const onParentAbort = () => controller.abort();
+  if (signal) {
+    if (signal.aborted) return null;
+    signal.addEventListener('abort', onParentAbort, { once: true });
+  }
+  const timeoutId = setTimeout(() => controller.abort(), REF_RESOLVER_TIMEOUT_MS);
+  try {
+    const res = await fetchImpl(url, { signal: controller.signal });
+    if (!res.ok) {
+      void res.body?.cancel?.().catch?.(() => {});
+      return null;
+    }
+    const contentType = (res.headers?.get?.('content-type') ?? '').toLowerCase();
+    if (contentType && !contentType.includes('application/json')) {
+      void res.body?.cancel?.().catch?.(() => {});
+      return null;
+    }
+    const data = (await res.json()) as unknown;
+    if (
+      isRecord(data) &&
+      typeof data.sha === 'string' &&
+      FULL_COMMIT_SHA_RE.test(data.sha) &&
+      data.sha !== GIT_NULL_SHA
+    ) {
+      return data.sha.toLowerCase();
+    }
+    return null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeoutId);
+    signal?.removeEventListener('abort', onParentAbort);
+  }
+}
+
 /**
  * Smart CDN ordering:
- * - Pinned tags / commit SHAs: jsDelivr multi-CDN first (global cache + CORS + no GitHub IP rate limit), raw fallback.
- * - Floating branches (e.g. main):
- *   - 'manifest': raw.githubusercontent.com first (instant author iteration), jsDelivr fallback.
- *   - 'asset': cdn.jsdelivr.net/gh first (fast bulk PNG loading without 429), raw fallback.
+ * - Pinned tags / commit SHAs (including floating branches resolved via `/api/github-ref`):
+ *   jsDelivr multi-CDN first (immutable global cache + CORS + no raw 429), raw fallback.
+ * - Unresolved floating branches (e.g. main on static builds without `/api/github-ref`):
+ *   raw.githubusercontent.com first for BOTH manifests and assets so manifests and PNG textures
+ *   stay on the same origin and ~5-min TTL; jsDelivr remains fallback.
  */
 export function buildSmartRepoBaseUrls(
   repo: ParsedGitHubRepo,
-  kind: 'manifest' | 'asset'
+  _kind: 'manifest' | 'asset' = 'manifest'
 ): [string, string] {
   const [rawBase, jsdelivrBase] = buildRepoBaseUrls(repo);
-  if (kind === 'asset' || isPinnedGitRef(repo.ref)) {
+  if (isPinnedGitRef(repo.ref)) {
     return [jsdelivrBase, rawBase];
   }
   return [rawBase, jsdelivrBase];
+}
+
+function selectOriginPair(
+  bases: readonly [string, string],
+  winnerIndex: number
+): { primary: string; fallback: string } {
+  const idx = winnerIndex === 1 ? 1 : 0;
+  return {
+    primary: bases[idx],
+    fallback: bases[1 - idx],
+  };
 }
 
 /** Parses a comma-separated list of GitHub repo specs (e.g. from `?pkg=a/b,c/d@v1`). */
@@ -68,15 +164,6 @@ export function parsePackageSpecList(raw: string | null | undefined): ParsedGitH
   }
   return out;
 }
-
-const VALID_PROP_ANCHORS = new Set<PropAttachAnchor>([
-  'head',
-  'head_float',
-  'hand_R',
-  'hand_L',
-  'shoulder_R',
-  'shoulder_L',
-]);
 
 function parseRemoteCopy(raw: unknown, fallbackName: string): CharacterPackCopy {
   const rec = isRecord(raw) ? raw : {};
@@ -98,11 +185,15 @@ export function parseRemoteCharacterPack(
   raw: unknown,
   opts: {
     repo: ParsedGitHubRepo;
+    /** Effective git ref used for CDN fetches (e.g. a resolved commit SHA for a floating branch). */
+    fetchRef?: string;
     packPath: string;
     manifestBaseUrl: string;
     assetBaseUrl: string;
     fallbackAssetBaseUrl?: string;
     order?: number;
+    /** Optional raw character IDs belonging to the same repository for resolving sibling transform targets. */
+    siblingCharacterIds?: ReadonlySet<string> | readonly string[];
   }
 ): CharacterPack {
   if (!isRecord(raw)) {
@@ -139,24 +230,49 @@ export function parseRemoteCharacterPack(
   if (!isAllowedGitHubCdnUrl(rigUrl, ['.json'])) {
     throw new Error(`Disallowed rigUrl in ${opts.packPath}`);
   }
-
   const fullAssetBaseUrl = resolvedAssetDir ? `${assetRoot}/${resolvedAssetDir}` : assetRoot;
-  const fullFallbackAssetBaseUrl = fallbackAssetRoot
+  if (!isAllowedGitHubCdnUrl(fullAssetBaseUrl)) {
+    throw new Error(`Disallowed assetBaseUrl in ${opts.packPath}`);
+  }
+
+  const candidateFallbackAssetBaseUrl = fallbackAssetRoot
     ? resolvedAssetDir
       ? `${fallbackAssetRoot}/${resolvedAssetDir}`
       : fallbackAssetRoot
     : undefined;
+  const fullFallbackAssetBaseUrl =
+    candidateFallbackAssetBaseUrl && isAllowedGitHubCdnUrl(candidateFallbackAssetBaseUrl)
+      ? candidateFallbackAssetBaseUrl
+      : undefined;
+  const candidateFallbackRigUrl =
+    fullFallbackAssetBaseUrl && fallbackAssetRoot ? `${fallbackAssetRoot}/${rigRelPath}` : undefined;
+  const fallbackRigUrl =
+    candidateFallbackRigUrl && isAllowedGitHubCdnUrl(candidateFallbackRigUrl, ['.json'])
+      ? candidateFallbackRigUrl
+      : undefined;
 
   const rawAvatar = isRecord(raw.avatar) ? raw.avatar : {};
   const rawCandidates = Array.isArray(rawAvatar.candidates) ? rawAvatar.candidates : [];
   const candidates: string[] = [];
+  const fallbackAvatarCandidates: string[] = [];
   for (const c of rawCandidates) {
     if (typeof c !== 'string') continue;
     const joined = joinSafeRepoPath(resolvedAssetDir, c);
     if (!joined) continue;
     const url = `${assetRoot}/${joined}`;
-    if (isAllowedGitHubCdnUrl(url, ['.png', '.webp', '.jpg', '.jpeg'])) {
+    if (isAllowedGitHubCdnUrl(url, ['.png', '.webp', '.jpg', '.jpeg']) && !candidates.includes(url)) {
       candidates.push(url);
+    }
+    if (fullFallbackAssetBaseUrl && fallbackAssetRoot && fallbackAssetRoot !== assetRoot) {
+      const fbUrl = `${fallbackAssetRoot}/${joined}`;
+      if (isAllowedGitHubCdnUrl(fbUrl, ['.png', '.webp', '.jpg', '.jpeg'])) {
+        fallbackAvatarCandidates.push(fbUrl);
+      }
+    }
+  }
+  for (const fbUrl of fallbackAvatarCandidates) {
+    if (!candidates.includes(fbUrl)) {
+      candidates.push(fbUrl);
     }
   }
   const badgeStyle = rawAvatar.badgeStyle === 'icon' ? 'icon' : 'portrait';
@@ -186,6 +302,13 @@ export function parseRemoteCharacterPack(
     };
   }
 
+  const collarTop =
+    typeof rawRender.collarTop === 'number' && rawRender.collarTop > 0 && rawRender.collarTop < 1
+      ? rawRender.collarTop
+      : undefined;
+  const lashBend = rawRender.lashBend === true;
+  const mouthLine = rawRender.mouthLine === true;
+
   const rawI18n = isRecord(raw.i18n) ? raw.i18n : {};
   const enCopy = parseRemoteCopy(rawI18n.en ?? rawI18n['zh-CN'], rawCharId);
   const zhCopy = parseRemoteCopy(rawI18n['zh-CN'] ?? rawI18n.en, enCopy.name);
@@ -201,23 +324,35 @@ export function parseRemoteCharacterPack(
 
   const props: CharacterPropSpec[] = [];
   if (Array.isArray(raw.props)) {
+    const seenPropIds = new Set<string>();
     for (const p of raw.props) {
-      if (!isRecord(p)) continue;
-      const pid = cleanText(p.id, 32);
-      const icon = cleanText(p.icon, 4) || '✨';
-      const attach = p.attach as PropAttachAnchor;
-      if (!pid || !VALID_PROP_ANCHORS.has(attach) || !isRecord(p.label)) continue;
-      const zh = cleanText(p.label['zh-CN'], 24) || pid;
-      const en = cleanText(p.label.en, 24) || zh;
-      props.push({
-        id: pid,
-        icon,
-        attach,
-        label: { 'zh-CN': zh, en },
-        keywords: cleanText(p.keywords, 64) || pid,
-      });
+      if (props.length >= 32) break;
+      const spec = sanitizePropSpec(p);
+      if (!spec || seenPropIds.has(spec.id)) continue;
+      seenPropIds.add(spec.id);
+      props.push(spec);
     }
   }
+
+  const siblingSet = opts.siblingCharacterIds
+    ? opts.siblingCharacterIds instanceof Set
+      ? opts.siblingCharacterIds
+      : new Set(opts.siblingCharacterIds)
+    : null;
+  const transform =
+    raw.transform !== undefined
+      ? sanitizeTransformSpec(raw.transform, (target) => {
+          if (siblingSet && siblingSet.has(target) && !target.startsWith('gh:')) {
+            return `gh:${opts.repo.spec}:${target}`;
+          }
+          return target;
+        }) ?? undefined
+      : undefined;
+
+  const expressions = sanitizeExpressionList(
+    raw.expressions,
+    PACKAGE_LIMITS.maxDeclarativeExpressions
+  );
 
   const accent =
     typeof raw.accent === 'string' && /^#[0-9a-fA-F]{6}$/.test(raw.accent.trim())
@@ -228,14 +363,23 @@ export function parseRemoteCharacterPack(
 
   return {
     schema: 1,
+    creator: parseCreator(raw.creator),
     id: namespacedId,
     order: opts.order ?? 100,
     accent,
     assetBase: fullAssetBaseUrl,
     rigUrl,
     avatar: { candidates, badgeStyle },
-    render: { bangsShadow, eyeGaze },
+    render: {
+      bangsShadow,
+      eyeGaze,
+      ...(collarTop !== undefined ? { collarTop } : {}),
+      ...(lashBend ? { lashBend } : {}),
+      ...(mouthLine ? { mouthLine } : {}),
+    },
     props,
+    ...(transform ? { transform } : {}),
+    ...(expressions ? { expressions } : {}),
     license,
     i18n,
     remoteSource: {
@@ -244,21 +388,40 @@ export function parseRemoteCharacterPack(
       author: opts.repo.owner,
       assetBaseUrl: fullAssetBaseUrl,
       fallbackAssetBaseUrl: fullFallbackAssetBaseUrl,
+      fallbackRigUrl,
+      isFloatingRef: !isPinnedGitRef(opts.fetchRef ?? opts.repo.ref),
+      floatingSourceRef: !isPinnedGitRef(opts.repo.ref) ? opts.repo.ref : undefined,
+      repoBaseUrl: assetRoot,
+      fallbackRepoBaseUrl: fullFallbackAssetBaseUrl ? fallbackAssetRoot : undefined,
     },
   };
 }
 
+function throwIfAborted(signal?: AbortSignal): void {
+  if (!signal?.aborted) return;
+  const err = new Error('The operation was aborted.');
+  err.name = 'AbortError';
+  throw err;
+}
+
 async function fetchJsonWithFallback(
   urls: readonly string[],
-  fetchImpl: typeof fetch
+  fetchImpl: typeof fetch,
+  signal?: AbortSignal,
+  cacheMode?: RequestCache
 ): Promise<{ json: unknown; baseIndex: number } | null> {
   for (let i = 0; i < urls.length; i++) {
+    if (signal?.aborted) return null;
     try {
-      const res = await fetchImpl(urls[i], { cache: 'no-cache' });
+      const init: RequestInit = {};
+      if (cacheMode) init.cache = cacheMode;
+      if (signal) init.signal = signal;
+      const res = await fetchImpl(urls[i], init);
       if (!res.ok) continue;
       const json = (await res.json()) as unknown;
       return { json, baseIndex: i };
     } catch {
+      if (signal?.aborted) return null;
       // Try next CDN
     }
   }
@@ -267,17 +430,52 @@ async function fetchJsonWithFallback(
 
 async function fetchTextWithFallback(
   urls: readonly string[],
-  fetchImpl: typeof fetch
+  fetchImpl: typeof fetch,
+  cacheMode?: RequestCache
 ): Promise<string | null> {
   for (const url of urls) {
     try {
-      const res = await fetchImpl(url, { cache: 'no-cache' });
+      const init: RequestInit | undefined = cacheMode ? { cache: cacheMode } : undefined;
+      const res = await fetchImpl(url, init);
       if (!res.ok) continue;
       const text = await res.text();
       if (text.length <= PACKAGE_LIMITS.maxSandboxCodeBytes) return text;
     } catch {
       // Try next CDN
     }
+  }
+  return null;
+}
+
+function extractSameRepoCommitSha(
+  entryUrl: string | undefined,
+  repo: ParsedGitHubRepo,
+  entryPath: string
+): string | null {
+  if (!entryUrl) return null;
+  let parsed: URL;
+  try {
+    parsed = new URL(entryUrl);
+  } catch {
+    return null;
+  }
+  if (parsed.protocol !== 'https:') return null;
+  const suffix = `/${entryPath}`;
+  if (!parsed.pathname.endsWith(suffix)) return null;
+  const basePath = parsed.pathname.slice(0, -suffix.length);
+  const ownerLower = repo.owner.toLowerCase();
+  const repoLower = repo.repo.toLowerCase();
+  if (parsed.hostname === 'cdn.jsdelivr.net') {
+    const prefix = `/gh/${ownerLower}/${repoLower}@`;
+    if (!basePath.toLowerCase().startsWith(prefix)) return null;
+    const sha = basePath.slice(prefix.length);
+    return FULL_COMMIT_SHA_RE.test(sha) && sha !== GIT_NULL_SHA ? sha.toLowerCase() : null;
+  }
+  if (parsed.hostname === 'raw.githubusercontent.com') {
+    const prefix = `/${ownerLower}/${repoLower}/`;
+    if (!basePath.toLowerCase().startsWith(prefix)) return null;
+    const sha = basePath.slice(prefix.length);
+    return FULL_COMMIT_SHA_RE.test(sha) && sha !== GIT_NULL_SHA ? sha.toLowerCase() : null;
   }
   return null;
 }
@@ -289,11 +487,19 @@ export async function fetchSandboxPluginSource(
 ): Promise<string> {
   const repo = parseGitHubRepoSpec(plugin.repoSpec);
   if (!repo) throw new Error('Invalid plugin repo spec');
-  const [primary, fallback] = buildSmartRepoBaseUrls(repo, 'manifest');
-  const urls = [`${primary}/${plugin.entryPath}`, `${fallback}/${plugin.entryPath}`].filter((u) =>
+  const pinnedSha = extractSameRepoCommitSha(plugin.entryUrl, repo, plugin.entryPath);
+  const fetchRepo = pinnedSha ? { ...repo, ref: pinnedSha } : repo;
+  const [primary, fallback] = buildSmartRepoBaseUrls(fetchRepo, 'manifest');
+  const candidates = [`${primary}/${plugin.entryPath}`, `${fallback}/${plugin.entryPath}`];
+  if (plugin.entryUrl && candidates.includes(plugin.entryUrl)) {
+    // Prefer the origin that already succeeded for langcore.json without expanding the allowlist
+    candidates.sort((a, b) => (a === plugin.entryUrl ? -1 : b === plugin.entryUrl ? 1 : 0));
+  }
+  const urls = candidates.filter((u) =>
     isAllowedGitHubCdnUrl(u, ['.html', '.htm', '.js', '.mjs'])
   );
-  const source = await fetchTextWithFallback(urls, fetchImpl);
+  const cacheMode: RequestCache | undefined = isPinnedGitRef(fetchRepo.ref) ? undefined : 'no-cache';
+  const source = await fetchTextWithFallback(urls, fetchImpl, cacheMode);
   if (source === null) {
     throw new Error(`Failed to fetch sandbox plugin source (${plugin.entryPath})`);
   }
@@ -309,30 +515,38 @@ export async function fetchSandboxPluginSource(
  */
 export async function fetchGitHubPackage(
   rawSpec: string,
-  fetchImpl: typeof fetch = fetch
+  fetchImpl: typeof fetch = fetch,
+  signal?: AbortSignal,
+  options?: FetchGitHubPackageOptions
 ): Promise<LoadedGitHubPackage> {
+  throwIfAborted(signal);
   const repo = parseGitHubRepoSpec(rawSpec);
   if (!repo) {
     throw new Error('Invalid GitHub repository format. Use owner/repo or https://github.com/owner/repo');
   }
 
-  const manifestBases = buildSmartRepoBaseUrls(repo, 'manifest');
-  const assetBases = buildSmartRepoBaseUrls(repo, 'asset');
+  const resolvedSha = await resolveFloatingRefCommitSha(repo, fetchImpl, signal, options);
+  throwIfAborted(signal);
+  const fetchRepo: ParsedGitHubRepo = resolvedSha ? { ...repo, ref: resolvedSha } : repo;
+  const repoBases = buildSmartRepoBaseUrls(fetchRepo, 'manifest');
+  const manifestCacheMode: RequestCache | undefined = isPinnedGitRef(fetchRepo.ref) ? undefined : 'no-cache';
 
   // 1. Try langcore.json
   const langcoreRes = await fetchJsonWithFallback(
-    manifestBases.map((b) => `${b}/langcore.json`),
-    fetchImpl
+    repoBases.map((b) => `${b}/langcore.json`),
+    fetchImpl,
+    signal,
+    manifestCacheMode
   );
+  throwIfAborted(signal);
 
   if (langcoreRes && isRecord(langcoreRes.json)) {
     const obj = langcoreRes.json;
     if (obj.schema !== 1) {
       throw new Error('Unsupported langcore.json schema (expected schema: 1)');
     }
-    const manifestBaseUrl = manifestBases[langcoreRes.baseIndex];
-    const assetBaseUrl = assetBases[0];
-    const fallbackAssetBaseUrl = assetBases[1];
+    const langcoreOrigin = selectOriginPair(repoBases, langcoreRes.baseIndex);
+    const preferredBases: [string, string] = [langcoreOrigin.primary, langcoreOrigin.fallback];
 
     const parsedName = parseLocalizedField(obj.name, 48) ?? { fallback: repo.repo, localized: {} };
     const description = cleanText(obj.description, 180);
@@ -344,26 +558,56 @@ export async function fetchGitHubPackage(
     if (Array.isArray(obj.characters)) {
       let order = 100;
       for (const entry of obj.characters) {
+        throwIfAborted(signal);
         if (characters.length >= PACKAGE_LIMITS.maxCharactersPerRepo) break;
         const packPath = isRecord(entry) ? entry.pack : typeof entry === 'string' ? entry : null;
         if (!isSafeRepoRelativePath(packPath, ['.json'])) continue;
         const packRes = await fetchJsonWithFallback(
-          manifestBases.map((b) => `${b}/${packPath}`),
-          fetchImpl
+          preferredBases.map((b) => `${b}/${packPath}`),
+          fetchImpl,
+          signal,
+          manifestCacheMode
         );
+        throwIfAborted(signal);
         if (!packRes) continue;
+        const packOrigin = selectOriginPair(preferredBases, packRes.baseIndex);
         try {
           const charPack = parseRemoteCharacterPack(packRes.json, {
             repo,
+            fetchRef: fetchRepo.ref,
             packPath,
-            manifestBaseUrl: manifestBases[packRes.baseIndex],
-            assetBaseUrl,
-            fallbackAssetBaseUrl,
+            manifestBaseUrl: packOrigin.primary,
+            assetBaseUrl: packOrigin.primary,
+            fallbackAssetBaseUrl: packOrigin.fallback,
             order: order++,
           });
           characters.push(charPack);
         } catch {
           // Skip malformed character entry rather than failing the whole repo
+        }
+      }
+    }
+
+    // Resolve sibling transform targets (`"ame"` -> `"gh:<repo.spec>:ame"`) across repo characters.
+    if (characters.length > 1) {
+      const repoIdPrefix = `gh:${repo.spec}:`;
+      const siblingRawIds = new Set<string>();
+      for (const ch of characters) {
+        if (ch.id.startsWith(repoIdPrefix)) {
+          siblingRawIds.add(ch.id.slice(repoIdPrefix.length));
+        }
+      }
+      for (let i = 0; i < characters.length; i++) {
+        const ch = characters[i];
+        const rawTarget = ch.transform?.target;
+        if (rawTarget && !rawTarget.startsWith('gh:') && siblingRawIds.has(rawTarget)) {
+          characters[i] = {
+            ...ch,
+            transform: {
+              ...ch.transform!,
+              target: `${repoIdPrefix}${rawTarget}`,
+            },
+          };
         }
       }
     }
@@ -374,7 +618,7 @@ export async function fetchGitHubPackage(
       const parsedAcc = parseAccessoriesManifest(
         { schema: 1, name: parsedName.fallback, author, license, items: obj.accessories },
         repo,
-        assetBaseUrl
+        langcoreOrigin.primary
       );
       accessories = parsedAcc.items;
     }
@@ -393,13 +637,18 @@ export async function fetchGitHubPackage(
         const fallbackDesc = cleanText(entry.description, 160);
 
         if (kind === 'declarative') {
+          throwIfAborted(signal);
           if (!isSafeRepoRelativePath(entry.entry, ['.json'])) continue;
           const entryPath = entry.entry.trim().replace(/^\.\//, '');
           const pluginRes = await fetchJsonWithFallback(
-            manifestBases.map((b) => `${b}/${entryPath}`),
-            fetchImpl
+            preferredBases.map((b) => `${b}/${entryPath}`),
+            fetchImpl,
+            signal,
+            manifestCacheMode
           );
+          throwIfAborted(signal);
           if (!pluginRes) continue;
+          const pluginOrigin = selectOriginPair(preferredBases, pluginRes.baseIndex);
           const pluginDir = entryPath.includes('/') ? entryPath.slice(0, entryPath.lastIndexOf('/')) : '';
           try {
             const loaded = parseDeclarativePluginManifest(pluginRes.json, {
@@ -407,7 +656,7 @@ export async function fetchGitHubPackage(
               pluginId,
               pluginDir,
               entryPath,
-              assetBaseUrl,
+              assetBaseUrl: pluginOrigin.primary,
               fallbackName,
               fallbackDescription: fallbackDesc,
             });
@@ -419,7 +668,7 @@ export async function fetchGitHubPackage(
         } else {
           if (!isSafeRepoRelativePath(entry.entry, ['.html', '.htm', '.js', '.mjs'])) continue;
           const entryPath = entry.entry.trim().replace(/^\.\//, '');
-          const entryUrl = `${manifestBaseUrl}/${entryPath}`;
+          const entryUrl = `${langcoreOrigin.primary}/${entryPath}`;
           if (!isAllowedGitHubCdnUrl(entryUrl, ['.html', '.htm', '.js', '.mjs'])) continue;
 
           const perms: PluginPermission[] = [];
@@ -431,7 +680,8 @@ export async function fetchGitHubPackage(
             }
           }
           const rawUi = isRecord(entry.ui) ? entry.ui : {};
-          const uiMode = rawUi.mode === 'widget' ? 'widget' : 'headless';
+          const uiMode =
+            rawUi.mode === 'widget' && perms.includes('ui:widget') ? 'widget' : 'headless';
           const widgetWidth =
             typeof rawUi.width === 'number' && Number.isFinite(rawUi.width)
               ? Math.max(180, Math.min(PACKAGE_LIMITS.maxWidgetWidth, Math.round(rawUi.width)))
@@ -453,12 +703,53 @@ export async function fetchGitHubPackage(
             repoUrl: repo.repoUrl,
             entryPath,
             entryUrl,
-            sourceUrl: `${repo.repoUrl}/blob/${repo.ref}/${entryPath}`,
+            sourceUrl: `${repo.repoUrl}/blob/${fetchRepo.ref}/${entryPath}`,
             uiMode,
             widgetWidth,
             widgetHeight,
             permissions: perms,
           });
+        }
+      }
+    }
+
+    // Parse sarCards[]: paths to .sarcard.json files (the app's own export format). Pictures inside may be
+    // data: URLs or paths relative to the card file; paths become checked GitHub CDN URLs.
+    const sarCards: SarItem[] = [];
+    if (Array.isArray(obj.sarCards)) {
+      const seenFiles = new Set<string>();
+      for (const entry of obj.sarCards) {
+        throwIfAborted(signal);
+        if (sarCards.length >= PACKAGE_LIMITS.maxSarCardsPerRepo) break;
+        const rawPath = isRecord(entry) ? entry.file : entry;
+        if (!isSafeRepoRelativePath(rawPath, ['.json'])) continue;
+        const file = rawPath.trim().replace(/^\.\//, '');
+        if (seenFiles.has(file)) continue;
+        seenFiles.add(file);
+        const cardRes = await fetchJsonWithFallback(
+          preferredBases.map((b) => `${b}/${file}`),
+          fetchImpl,
+          signal,
+          manifestCacheMode
+        );
+        throwIfAborted(signal);
+        if (!cardRes) continue;
+        const cardOrigin = selectOriginPair(preferredBases, cardRes.baseIndex);
+        const dir = file.includes('/') ? file.slice(0, file.lastIndexOf('/')) : '';
+        try {
+          const item = itemFromFile(cardRes.json, (rel) => {
+            const joined = joinSafeRepoPath(dir, rel);
+            return joined ? `${cardOrigin.primary}/${joined}` : undefined;
+          });
+          sarCards.push({
+            ...item,
+            id: `${repo.spec}:sar:${file}`,
+            createdAt: 0,
+            author: item.author ?? author,
+            source: { repoSpec: repo.spec, repoUrl: repo.repoUrl, file },
+          });
+        } catch {
+          // Skip a malformed or unsafe card rather than failing the whole repo
         }
       }
     }
@@ -474,16 +765,21 @@ export async function fetchGitHubPackage(
       characters,
       accessories,
       plugins,
+      sarCards,
     };
   }
 
   // 2. Fallback: accessories.json (backward compatible)
   const accRes = await fetchJsonWithFallback(
-    manifestBases.map((b) => `${b}/accessories.json`),
-    fetchImpl
+    repoBases.map((b) => `${b}/accessories.json`),
+    fetchImpl,
+    signal,
+    manifestCacheMode
   );
+  throwIfAborted(signal);
   if (accRes) {
-    const loaded = parseAccessoriesManifest(accRes.json, repo, assetBases[0]);
+    const accOrigin = selectOriginPair(repoBases, accRes.baseIndex);
+    const loaded = parseAccessoriesManifest(accRes.json, repo, accOrigin.primary);
     return {
       repo,
       manifestKind: 'accessories',
@@ -495,21 +791,27 @@ export async function fetchGitHubPackage(
       characters: [],
       accessories: loaded.items,
       plugins: [],
+      sarCards: [],
     };
   }
 
   // 3. Fallback: standalone pack.json (character-only repo)
   const packRes = await fetchJsonWithFallback(
-    manifestBases.map((b) => `${b}/pack.json`),
-    fetchImpl
+    repoBases.map((b) => `${b}/pack.json`),
+    fetchImpl,
+    signal,
+    manifestCacheMode
   );
+  throwIfAborted(signal);
   if (packRes) {
+    const packOrigin = selectOriginPair(repoBases, packRes.baseIndex);
     const charPack = parseRemoteCharacterPack(packRes.json, {
       repo,
+      fetchRef: fetchRepo.ref,
       packPath: 'pack.json',
-      manifestBaseUrl: manifestBases[packRes.baseIndex],
-      assetBaseUrl: assetBases[0],
-      fallbackAssetBaseUrl: assetBases[1],
+      manifestBaseUrl: packOrigin.primary,
+      assetBaseUrl: packOrigin.primary,
+      fallbackAssetBaseUrl: packOrigin.fallback,
     });
     return {
       repo,
@@ -522,6 +824,7 @@ export async function fetchGitHubPackage(
       characters: [charPack],
       accessories: [],
       plugins: [],
+      sarCards: [],
     };
   }
 

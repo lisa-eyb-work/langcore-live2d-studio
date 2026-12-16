@@ -16,12 +16,14 @@ import {
   Eye,
   Smartphone,
   Copy,
+  Lock,
+  Unlock,
   Wifi,
   WifiOff,
 } from 'lucide-react';
+import type { ObsBridgeStatus } from '../types/obsBridge';
 import type { MicInputDevice } from '../engine/faceTracker';
 import {
-  EXPRESSION_PRESETS,
   VOWEL_PRESETS,
   type FaceTrackingConfig,
   type IPhoneBridgeStatus,
@@ -31,8 +33,13 @@ import {
 } from '../types/live2d';
 import { StudioSlider } from './StudioSlider';
 import { useI18n } from '../i18n/translations';
-import type { CharacterPropSpec } from '../characters/types';
-import { resolvePropLabel } from '../characters/registry';
+import type {
+  CharacterExpressionSpec,
+  CharacterPropSpec,
+  CharacterTransformSpec,
+} from '../characters/types';
+import { resolvePropLabel, resolveTransformLabel } from '../characters/registry';
+import { formatExpressionLabel, listExpressionPresets } from '../characters/expressions';
 import { useStudioExtras } from './studioI18nExtras';
 import { isDockSourceTelemetryActive } from '../engine/trackingSourceState';
 import { countWornOutfitAccessories } from '../characters/outfitAccessories';
@@ -40,6 +47,9 @@ import { countWornOutfitAccessories } from '../characters/outfitAccessories';
 interface TrackingDockProps {
   activeExpressionId: string;
   onSelectExpression: (id: string) => void;
+  extraExpressions?: readonly CharacterExpressionSpec[];
+  transformSpec?: CharacterTransformSpec;
+  onTransform?: () => void;
   activeVowelId: VowelPreset['id'] | null;
   onSelectVowel: (vowel: VowelPreset) => void;
   characterProps: readonly CharacterPropSpec[];
@@ -57,6 +67,7 @@ interface TrackingDockProps {
   onCalibrate: () => void;
   onToggleAudioLipSync: () => void;
   audioActive: boolean;
+  audioStarting: boolean;
   micMuted: boolean;
   onToggleMicMute: () => void;
   micDeviceId: string | null;
@@ -81,6 +92,9 @@ interface TrackingDockProps {
   iphoneConnecting: boolean;
   onToggleIphoneConnect: () => void;
   onCopyObsUrl: () => void;
+  obsBridgeStatus?: ObsBridgeStatus;
+  obsLockView?: boolean;
+  onToggleObsLockView?: () => void;
 }
 
 interface MicPanelProps {
@@ -257,6 +271,9 @@ const MicPanel: React.FC<MicPanelProps> = ({
 export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
   activeExpressionId,
   onSelectExpression,
+  extraExpressions,
+  transformSpec,
+  onTransform,
   activeVowelId,
   onSelectVowel,
   characterProps,
@@ -274,6 +291,7 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
   onCalibrate,
   onToggleAudioLipSync,
   audioActive,
+  audioStarting,
   micMuted,
   onToggleMicMute,
   micDeviceId,
@@ -298,12 +316,21 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
   iphoneConnecting,
   onToggleIphoneConnect,
   onCopyObsUrl,
+  obsBridgeStatus,
+  obsLockView = false,
+  onToggleObsLockView,
 }) => {
   const { locale, t } = useI18n();
   const extras = useStudioExtras(locale);
   const [expressionsOpen, setExpressionsOpen] = useState(true);
   const [trackingOpen, setTrackingOpen] = useState(true);
-  const expressionName = t.exprNames[activeExpressionId] ?? activeExpressionId;
+  const expressionPresets = listExpressionPresets(
+    extraExpressions ? { expressions: extraExpressions } : null
+  );
+  const activePreset = expressionPresets.find((e) => e.id === activeExpressionId);
+  const expressionName = activePreset
+    ? formatExpressionLabel(activePreset, locale, t.exprNames)
+    : (t.exprNames[activeExpressionId] ?? activeExpressionId);
   const cameraActive = webcamActive ?? telemetry.active;
   const trackingOn = isDockSourceTelemetryActive({
     trackingSource,
@@ -329,7 +356,7 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
             type="button"
             onClick={() => setExpressionsOpen(false)}
             aria-label={t.expressions}
-            title={t.expressions}
+            data-tooltip={t.expressions}
             className="md3-interactive w-6 h-6 rounded-full flex items-center justify-center cursor-pointer shrink-0"
             style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
           >
@@ -337,13 +364,32 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
           </button>
         </div>
 
+        {transformSpec && onTransform && (
+          <button
+            type="button"
+            data-testid="character-transform-btn"
+            onClick={onTransform}
+            className="md3-interactive h-8 px-3 rounded-[12px] text-[12px] font-semibold cursor-pointer flex items-center justify-center gap-1.5 truncate"
+            style={{
+              background: 'var(--md-sys-color-primary-container)',
+              color: 'var(--md-sys-color-on-primary-container)',
+              border: '1px solid var(--md-sys-color-primary)',
+            }}
+          >
+            <span>{transformSpec.icon}</span>
+            <span className="truncate">{resolveTransformLabel(transformSpec, locale)}</span>
+          </button>
+        )}
+
         <div className="grid grid-cols-2 gap-1.5">
-          {EXPRESSION_PRESETS.map((preset) => {
+          {expressionPresets.map((preset) => {
             const active = activeExpressionId === preset.id;
             return (
               <button
                 key={preset.id}
                 type="button"
+                aria-pressed={active}
+                data-expr-id={preset.id}
                 onClick={() => onSelectExpression(preset.id)}
                 className="md3-interactive h-8 px-2.5 rounded-[11px] text-[12px] font-medium cursor-pointer flex items-center justify-center truncate"
                 style={{
@@ -358,7 +404,7 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
                     : '1px solid var(--md-sys-color-outline-variant)',
                 }}
               >
-                {t.exprNames[preset.id] ?? preset.nameZh}
+                {formatExpressionLabel(preset, locale, t.exprNames)}
               </button>
             );
           })}
@@ -379,6 +425,7 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
                 <button
                   key={v.id}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => onSelectVowel(v)}
                   className="md3-interactive h-8 rounded-[10px] text-[11px] font-semibold flex items-center justify-center cursor-pointer truncate px-0.5"
                   style={{
@@ -417,7 +464,7 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
                 data-testid="outfit-accessories-toggle"
                 aria-pressed={!anyWorn}
                 onClick={onToggleOutfitAccessories}
-                title={`${anyWorn ? extras.outfitAccessoriesOff : extras.outfitAccessoriesOn} (A)`}
+                data-tooltip={`${anyWorn ? extras.outfitAccessoriesOff : extras.outfitAccessoriesOn} (A)`}
                 className="md3-interactive h-7 px-2.5 rounded-full text-[11px] font-semibold cursor-pointer flex items-center gap-1 shrink-0"
                 style={{
                   background: anyWorn
@@ -475,7 +522,7 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
                       type="button"
                       aria-pressed={active}
                       onClick={() => onToggleProp(prop.id)}
-                      title={label}
+                      data-tooltip={label}
                       className="md3-interactive h-7.5 px-2 rounded-[10px] text-[11px] font-medium cursor-pointer flex items-center gap-1.5 truncate"
                       style={{
                         background: active
@@ -561,7 +608,7 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
                 onClick={() => setTrackingOpen(false)}
                 aria-label={t.tracking}
                 aria-expanded={true}
-                title={t.tracking}
+                data-tooltip={t.tracking}
                 className="md3-interactive w-6 h-6 rounded-full flex items-center justify-center cursor-pointer shrink-0"
                 style={{ color: 'var(--md-sys-color-on-surface-variant)' }}
               >
@@ -795,19 +842,6 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
                     : t.iphoneConnect}
               </span>
             </button>
-
-            <button
-              type="button"
-              onClick={onCopyObsUrl}
-              className="md3-interactive w-full h-7.5 rounded-full text-[11px] font-medium flex items-center justify-center gap-1.5 cursor-pointer"
-              style={{
-                background: 'var(--md-sys-color-secondary-container)',
-                color: 'var(--md-sys-color-on-secondary-container)',
-              }}
-            >
-              <Copy className="w-3 h-3" />
-              <span>{t.copyObsUrl}</span>
-            </button>
           </div>
         )}
 
@@ -820,15 +854,16 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
             }}
           >
             <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-            <span>{telemetry.error}</span>
+            <span role="alert">{telemetry.error}</span>
           </div>
         )}
 
         {trackingSource === 'webcam' && (
           <button
             type="button"
+            data-camera-panel=""
             onClick={onToggleCamera}
-            disabled={cameraStarting}
+            aria-busy={cameraStarting}
             className="md3-interactive w-full h-8.5 rounded-full text-[12px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
             style={{
               background: cameraActive
@@ -842,7 +877,7 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
           >
             {cameraActive ? <VideoOff className="w-3.5 h-3.5" /> : <Video className="w-3.5 h-3.5" />}
             <span>
-              {cameraStarting ? t.startingCamera : cameraActive ? t.stopTracking : t.startTracking}
+              {cameraStarting ? t.cancelTracking : cameraActive ? t.stopTracking : t.startTracking}
             </span>
           </button>
         )}
@@ -862,7 +897,6 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
             onCalibrate={onCalibrateMic}
           />
         )}
-
         {/* 4-Button Utility Row: Privacy / Calibrate / Mirror / Audio */}
         <div className="grid grid-cols-4 gap-1">
           <button
@@ -881,7 +915,7 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
                 : 'var(--md-sys-color-on-surface)',
               border: '1px solid var(--md-sys-color-outline-variant)',
             }}
-            title={t.privacyLandmarksOnly}
+            data-tooltip={t.privacyLandmarksOnly}
           >
             <Shield className="w-3.5 h-3.5" />
             <span className="truncate max-w-full px-0.5">{t.privacy}</span>
@@ -904,6 +938,7 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
 
           <button
             type="button"
+            aria-pressed={trackingConfig.mirror}
             onClick={() => onChangeTrackingConfig({ mirror: !trackingConfig.mirror })}
             className="md3-interactive flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-[11px] text-[10px] font-medium cursor-pointer"
             style={{
@@ -922,6 +957,8 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
 
           <button
             type="button"
+            aria-pressed={audioActive}
+            aria-busy={audioStarting}
             onClick={onToggleAudioLipSync}
             className="md3-interactive flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-[11px] text-[10px] font-medium cursor-pointer"
             style={{
@@ -935,10 +972,90 @@ export const TrackingDock: React.FC<TrackingDockProps> = React.memo(({
             }}
           >
             {audioActive ? <Mic className="w-3.5 h-3.5" /> : <MicOff className="w-3.5 h-3.5" />}
-            <span className="truncate max-w-full px-0.5">{t.audioLipSync}</span>
+            <span className="truncate max-w-full px-0.5">{audioStarting ? t.cancelMic : t.audioLipSync}</span>
           </button>
         </div>
 
+        {audioActive && (
+          <MicPanel
+            muted={micMuted}
+            onToggleMute={onToggleMicMute}
+            devices={micDevices}
+            deviceId={micDeviceId}
+            onChangeDevice={onChangeMicDevice}
+            onRefresh={onRefreshMicDevices}
+            getLevel={getMicLevel}
+            mouthLanguage={mouthLanguage}
+            onChangeMouthLanguage={onChangeMouthLanguage}
+            calibrating={micCalibrating}
+            onCalibrate={onCalibrateMic}
+          />
+        )}
+
+        {/* Shared OBS Live Transparent Mirror Controls (PC Webcam + iPhone VTS) */}
+        <div
+          className="rounded-[12px] p-2 flex flex-col gap-1.5 shrink-0"
+          style={{
+            background: 'var(--md-sys-color-surface-container-low)',
+            border: '1px solid var(--md-sys-color-outline-variant)',
+          }}
+        >
+          <div className="flex items-center justify-between gap-1.5">
+            <span className="flex items-center gap-1.5 text-[10.5px] font-medium min-w-0">
+              {obsBridgeStatus?.available &&
+              obsBridgeStatus.obsCount > 0 &&
+              obsBridgeStatus.isPrimary !== false ? (
+                <>
+                  <span
+                    className="w-1.5 h-1.5 rounded-full shrink-0 animate-pulse"
+                    style={{ background: '#6EF24C' }}
+                  />
+                  <span className="truncate text-[var(--md-sys-color-on-surface)]">
+                    {t.obsSyncing} ({obsBridgeStatus.obsCount})
+                  </span>
+                </>
+              ) : (
+                <span className="truncate text-[var(--md-sys-color-on-surface-variant)]">
+                  {t.obsMirrorLabel}
+                </span>
+              )}
+            </span>
+
+            {obsBridgeStatus?.available && onToggleObsLockView && (
+              <button
+                type="button"
+                aria-pressed={obsLockView}
+                onClick={onToggleObsLockView}
+                className="md3-interactive flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium cursor-pointer shrink-0"
+                style={{
+                  background: obsLockView
+                    ? 'var(--md-sys-color-primary-container)'
+                    : 'var(--md-sys-color-surface-container)',
+                  color: obsLockView
+                    ? 'var(--md-sys-color-on-primary-container)'
+                    : 'var(--md-sys-color-on-surface-variant)',
+                  border: '1px solid var(--md-sys-color-outline-variant)',
+                }}
+              >
+                {obsLockView ? <Lock className="w-2.5 h-2.5" /> : <Unlock className="w-2.5 h-2.5" />}
+                <span>{obsLockView ? t.obsLockView : t.obsFollowView}</span>
+              </button>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={onCopyObsUrl}
+            className="md3-interactive w-full h-7.5 rounded-full text-[11px] font-medium flex items-center justify-center gap-1.5 cursor-pointer"
+            style={{
+              background: 'var(--md-sys-color-secondary-container)',
+              color: 'var(--md-sys-color-on-secondary-container)',
+            }}
+          >
+            <Copy className="w-3 h-3" />
+            <span>{t.copyObsUrl}</span>
+          </button>
+        </div>
 
         {activeTelemetry && (
           <div

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { getOrCreatePresenceId } from '../bridge/presenceId';
-import { EYB_BRAND_URL } from '../brand';
 
 export const X_POST_URL = 'https://x.com/misakagogogo/status/2130546112713179347';
 export const BILIBILI_URL = 'https://www.bilibili.com/video/BV1vgCez2Ekv/';
@@ -12,6 +12,9 @@ export function useOnlineCount(): number | null {
   const [count, setCount] = useState<number | null>(null);
 
   useEffect(() => {
+    const obs = new URLSearchParams(window.location.search).get('obs');
+    if (obs === '1' || obs === 'true') return;
+
     const id = getOrCreatePresenceId();
     const HEARTBEAT_MS = 90_000;
     const MIN_RESUME_GAP_MS = 20_000;
@@ -105,50 +108,22 @@ export const DiscordLogoIcon: React.FC<{ className?: string }> = ({ className })
   />
 );
 
-interface BrandLinkWithGuideProps {
-  suffix?: string;
-  compact?: boolean;
-}
+export const BrandLink: React.FC<{ compact?: boolean }> = ({ compact = false }) => {
+  return (
+    <a
+      href="./"
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`inline-flex items-center gap-0.5 font-bold tracking-[-0.015em] hover:underline shrink-0 rounded-full text-[var(--md-sys-color-primary)] ${
+        compact ? 'text-[13px] px-1 h-11 -ms-0.5' : 'text-[14px] px-1.5 h-10 -ms-1.5'
+      }`}
+      aria-label="LangCore"
+      data-tooltip="LangCore Live2D Studio"
+    >
+      <span>LangCore</span>
+      {compact && <span aria-hidden="true" className="brand-short">LC</span>}
+      {!compact && <ArrowUpRight className="w-3.5 h-3.5 opacity-80" />}
+    </a>
+  );
+};
 
-/**
- * Header wordmark.
- *
- * The studio is EYB Tech's, so the wordmark slot carries the real EYB Tech
- * horizontal lockup taken from the company site (one ink: the black lockup on
- * the light header, the white one on the dark header) and links to the company
- * site. No text wordmark and no redrawn mark. Upstream attribution stays in the
- * README, the licence notices and the About credits.
- */
-export const BrandLinkWithGuide: React.FC<BrandLinkWithGuideProps> = React.memo(
-  ({ suffix, compact = false }) => (
-    <div className="relative flex items-center gap-1.5 shrink-0">
-      <a
-        href={EYB_BRAND_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        title="EYB Tech"
-        aria-label="EYB Tech"
-        dir="ltr"
-        className="eyb-wordmark inline-flex items-center shrink-0 transition-opacity opacity-90 hover:opacity-100"
-      >
-        <img
-          src="./brand/eybtech-logo-horizontal-black.svg"
-          alt="EYB Tech"
-          className="eyb-wordmark-logo-light"
-          style={{ height: compact ? 18 : 24, width: 'auto' }}
-        />
-        <img
-          src="./brand/eybtech-logo-horizontal-white.svg"
-          alt=""
-          aria-hidden="true"
-          className="eyb-wordmark-logo-dark"
-          style={{ height: compact ? 18 : 24, width: 'auto' }}
-        />
-      </a>
-
-      {suffix && (
-        <h1 className="text-[14px] font-semibold tracking-[-0.015em] truncate">{suffix}</h1>
-      )}
-    </div>
-  ),
-);
