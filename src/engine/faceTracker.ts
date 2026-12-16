@@ -870,7 +870,17 @@ export class AudioLipSyncAnalyzer {
     });
   }
 
-  public async start(deviceId?: string | null, onEnded?: () => void): Promise<void> {
+  /**
+   * Open the selected input device (or the system default) and analyse it locally.
+   * The first argument may be the device id or the ended callback, so callers that
+   * predate the device picker keep working: start(), start(onEnded), start(deviceId, onEnded).
+   */
+  public async start(
+    deviceIdOrOnEnded?: string | null | (() => void),
+    onEndedArg?: () => void
+  ): Promise<void> {
+    const deviceId = typeof deviceIdOrOnEnded === 'function' ? null : deviceIdOrOnEnded ?? null;
+    const onEnded = typeof deviceIdOrOnEnded === 'function' ? deviceIdOrOnEnded : onEndedArg;
     this.stop();
     const seq = ++this.sessionSeq;
 

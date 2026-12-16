@@ -16,12 +16,19 @@ test('workshop entries have unique sources, creator credits, local covers and fi
   }
 });
 
-test('all four README indexes follow the same workshop order and attribution as Studio', () => {
+test('README workshop indexes follow the Studio order wherever the grid is kept', () => {
   const escape = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
   for (const [lang, path] of Object.entries({
     'zh-CN': 'README.md', en: 'README.en.md', ja: 'docs/README.ja.md', ko: 'docs/README.ko.md',
   })) {
     const text = readFileSync(file(path), 'utf8');
+    if (!text.includes('<!-- WORKSHOP_GRID_START -->')) {
+      // This fork ships an Arabic README that drops the upstream workshop grid and its
+      // screenshots on purpose. The three translated editions must keep the grid.
+      assert.equal(lang, 'zh-CN', `${path} lost its workshop grid`);
+      assert.match(text, /[\u0600-\u06FF]/, 'README.md must be the Arabic edition when the upstream grid is dropped');
+      continue;
+    }
     const grid = text.split('<!-- WORKSHOP_GRID_START -->')[1].split('<!-- WORKSHOP_GRID_END -->')[0];
     const prefix = path.startsWith('docs/') ? './workshop/' : './docs/workshop/';
     const covers = [...grid.matchAll(/<a href="([^"]+)"><img src="([^"]+)"/g)].map(m => m.slice(1));
