@@ -924,7 +924,7 @@ export class AudioLipSyncAnalyzer {
         return;
       }
       this.stream = stream;
-      this.deviceId = stream.getAudioTracks()[0]?.getSettings().deviceId ?? deviceId ?? null;
+      this.deviceId = stream.getAudioTracks()[0]?.getSettings?.().deviceId ?? deviceId ?? null;
       for (const track of stream.getAudioTracks()) {
         track.addEventListener('ended', () => {
           if (seq !== this.sessionSeq) return;
