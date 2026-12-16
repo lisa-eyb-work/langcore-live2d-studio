@@ -69,9 +69,19 @@ repository, and keep their own source and licence.
 | Claude · liuzi | `claude-liuzi` | liuzi226308-ai (pack). The pack's own licence states the character is a fan re-creation, with rights held by the original artist and the related trademark owners. | [liuzi226308-ai/langcore-live2d-workshop-pack](https://github.com/liuzi226308-ai/langcore-live2d-workshop-pack) `characters/claude` | CC-BY-NC-ND-4.0 | [LICENSE.md](./claude-liuzi/LICENSE.md) |
 | LangCore Octocat | `octocat-langcore` | Misakago (LangCore) | [Misakago/langcore-live2d-package-template](https://github.com/Misakago/langcore-live2d-package-template) `characters/octocat-langcore` | CC-BY-NC-ND-4.0 | [LICENSE.md](./octocat-langcore/LICENSE.md) |
 | Yue Longyun | `yuelongyun` | liuzi226308-ai | [liuzi226308-ai/langcore-live2d-workshop-pack](https://github.com/liuzi226308-ai/langcore-live2d-workshop-pack) `characters/yuelongyun` | CC-BY-NC-ND-4.0 | [LICENSE.md](./yuelongyun/LICENSE.md) |
+| XiaoXiao | `xiaoxiao` | xuep-137 | [#271](https://github.com/Misakago/langcore-live2d-studio/issues/271) | CC-BY-NC-ND-4.0 | [LICENSE.md](./xiaoxiao/LICENSE.md) |
 
 The `octocat-langcore` source repository ships no separate licence file. Its notice here was
 written from the licence declared in that repository's `langcore.json` and says so in the file.
+
+## In-house pack
+
+Soltan is drawn and rigged for this fork by EYB Tech. Its assets are excluded from the
+repository's AGPL-3.0 code licence and carry their own non-commercial terms.
+
+| Character | Folder id | Author / credit | Source | Licence | Full text |
+| --- | --- | --- | --- | --- | --- |
+| Soltan | `soltan` | Ahmed Abdullah (EYB Tech) | this repository | EYB asset licence (non-commercial, excluded from AGPL-3.0) | [LICENSE.md](./soltan/LICENSE.md) |
 
 ## Notes
 

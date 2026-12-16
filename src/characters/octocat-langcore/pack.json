@@ -34,5 +34,9 @@
       "featureHint": "Loaded 100% remotely from a GitHub repository",
       "keywords": "github remote octocat character"
     }
+  },
+  "creator": {
+    "name": "Misakago (LangCore)",
+    "url": "https://github.com/Misakago/langcore-live2d-package-template"
   }
 }

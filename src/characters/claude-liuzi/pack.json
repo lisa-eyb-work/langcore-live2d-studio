@@ -14,8 +14,8 @@
   },
   "render": {
     "bangsShadow": {
-      "alpha": 0.0,
-      "offsetY": 6.0
+      "alpha": 0,
+      "offsetY": 6
     },
     "eyeGaze": {
       "irisX": 10,
@@ -67,5 +67,9 @@
       "featureHint": "차분한 호박빛 눈동자, 성망 케이프와 다층 롱드레스 물리 연동",
       "keywords": "클로드 claude 캐릭터 전환"
     }
+  },
+  "creator": {
+    "name": "liuzi226308-ai",
+    "url": "https://github.com/liuzi226308-ai/langcore-live2d-workshop-pack"
   }
 }

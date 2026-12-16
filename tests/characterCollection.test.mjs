@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
 import { PNG } from 'pngjs';
 import { parseRigManifest } from '../src/characters/parseRig.ts';
@@ -11,6 +11,8 @@ const read = (url) => JSON.parse(readFileSync(url, 'utf8'));
 const credits = readFileSync(new URL('CREDITS.md', assets), 'utf8');
 const art = new URL('../artwork/ai-girls/', import.meta.url);
 const sources = read(new URL('sources.json', art));
+// A pack is credited when CREDITS.md carries a table row naming its folder id.
+const creditsRow = (text, id) => text.split('\n').some(line => line.startsWith('|') && line.includes(`\`${id}\``));
 
 test('all AI Girls originals match their pack, source hash and license', () => {
   const ids = readdirSync(packs).filter(id => id.startsWith('ai-')).sort();
@@ -40,7 +42,7 @@ for (const entry of readdirSync(packs, { withFileTypes: true })) {
     const license = readFileSync(new URL('LICENSE.md', root), 'utf8');
     assert.ok(license.includes(`public/characters/${id}/`));
     assert.ok(pack.license.trim());
-    assert.ok(credits.includes(`[${pack.i18n['zh-CN'].name}](`), id);
+    assert.ok(creditsRow(credits, id), `${id} has no row in CREDITS.md`);
     for (const locale of ['zh-CN', 'zh-TW', 'en', 'ja', 'ko']) assert.ok(pack.i18n[locale].name.trim());
 
     const rig = read(new URL(pack.rig, root));

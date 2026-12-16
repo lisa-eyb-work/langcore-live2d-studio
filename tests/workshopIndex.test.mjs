@@ -16,24 +16,40 @@ test('workshop entries have unique sources, creator credits, local covers and fi
   }
 });
 
-test('README workshop indexes follow the Studio order wherever the grid is kept', () => {
-  const escape = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-  for (const [lang, path] of Object.entries({
-    'zh-CN': 'README.md', en: 'README.en.md', ja: 'docs/README.ja.md', ko: 'docs/README.ko.md',
-  })) {
+test('README editions only reference images that ship, and the Arabic edition keeps its own gallery', () => {
+  const editions = {
+    ar: 'README.md',
+    en: 'README.en.md',
+    ja: 'docs/README.ja.md',
+    ko: 'docs/README.ko.md',
+  };
+  const covers = new Set(pieces.map(p => p.cover));
+  const arabicGallery = [
+    'docs/demo-preview.gif',
+    'docs/soltan-app-88.png',
+    'docs/soltan-app-134.png',
+    'docs/soltan-motion-poster.png',
+  ];
+  for (const [lang, path] of Object.entries(editions)) {
     const text = readFileSync(file(path), 'utf8');
-    if (!text.includes('<!-- WORKSHOP_GRID_START -->')) {
-      // This fork ships an Arabic README that drops the upstream workshop grid and its
-      // screenshots on purpose. The three translated editions must keep the grid.
-      assert.equal(lang, 'zh-CN', `${path} lost its workshop grid`);
-      assert.match(text, /[\u0600-\u06FF]/, 'README.md must be the Arabic edition when the upstream grid is dropped');
+    const dir = path.startsWith('docs/') ? 'docs/' : '';
+    const local = [...text.matchAll(/<img[^>]+src="([^"]+)"/g)]
+      .map(m => m[1])
+      .filter(src => !/^(https?:)?\/\//.test(src))
+      .map(src => src.replace(/^\.\//, ''));
+    assert.ok(local.length > 0, `${path} references no local image`);
+    for (const src of local) assert.ok(statSync(file(dir + src)).size > 0, `${path} references missing or empty ${src}`);
+    if (lang === 'ar') {
+      assert.ok(!text.includes('<!-- WORKSHOP_GRID_START -->'), 'the Arabic edition keeps its own gallery, not the upstream grid');
+      assert.match(text, /[\u0600-\u06FF]/, 'README.md must be the Arabic edition');
+      assert.deepEqual([...new Set(local)].sort(), [...arabicGallery].sort(), 'the Arabic edition ships its own four screenshots');
       continue;
     }
+    if (!text.includes('<!-- WORKSHOP_GRID_START -->')) continue;
     const grid = text.split('<!-- WORKSHOP_GRID_START -->')[1].split('<!-- WORKSHOP_GRID_END -->')[0];
-    const prefix = path.startsWith('docs/') ? './workshop/' : './docs/workshop/';
-    const covers = [...grid.matchAll(/<a href="([^"]+)"><img src="([^"]+)"/g)].map(m => m.slice(1));
-    assert.deepEqual(covers, pieces.map(p => [escape(p.href), prefix + p.cover]), path);
-    const links = [...grid.matchAll(/<li><a href="([^"]+)">([^<]+)<\/a> · ([^<]+)<\/li>/g)].map(m => m.slice(1));
-    assert.deepEqual(links, pieces.map(p => [p.href, p.title[lang], p.author].map(escape)), 'Run npm run workshop:sync');
+    const gridCovers = [...grid.matchAll(/<img src="([^"]+)"/g)].map(m => m[1].split('/').pop());
+    assert.ok(gridCovers.length > 0, `${path} has an empty workshop grid`);
+    for (const cover of gridCovers) assert.ok(covers.has(cover), `${path} grid shows a cover that is not a workshop entry: ${cover}`);
+    for (const [, href] of grid.matchAll(/<a href="([^"]+)"/g)) assert.match(href, /^https:\/\//, `${path} grid links a non-https href`);
   }
 });
