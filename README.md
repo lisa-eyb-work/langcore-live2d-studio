@@ -359,13 +359,13 @@ Soltan was built from one approved sheet, not from a fresh drawing per layer. Th
 
 | Item | Value |
 | --- | --- |
-| Parts | 44 in <span dir="ltr">`rig.json`</span> (schema 2, <span dir="ltr">`1.6.0-soltan-v3-composite`</span>) |
+| Parts | 45 in <span dir="ltr">`rig.json`</span> (schema 2, <span dir="ltr">`1.6.0-soltan-v3-composite`</span>) |
 | Canvas | <span dir="ltr">941×1672</span> |
-| Assets | 55 PNG files at 2× in <span dir="ltr">`parts2x/`</span> |
+| Assets | 56 PNG files at 2× in <span dir="ltr">`parts2x/`</span> |
 | Pack size | 6.0 MB |
 | Licence | [CC BY-NC-ND 4.0](./public/characters/soltan/LICENSE.md) |
 
-44 parts, not 47: every line the artist drew has to belong to exactly one part, and any boundary two parts cannot own without tearing gets merged. The jacket collar and the shoulder are one part (<span dir="ltr">`jacket_onepiece`</span>) for that reason: a shoulder split across two layers shows a step when it moves.
+45 parts, not 47: every line the artist drew has to belong to exactly one part, and any boundary two parts cannot own without tearing gets merged. The jacket collar and the shoulder are one part (<span dir="ltr">`jacket_onepiece`</span>) for that reason: a shoulder split across two layers shows a step when it moves.
 
 ### 2. Tooling
 
