@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "id": "yuelongyun",
+  "order": 202,
+  "accent": "#A66224",
+  "assetBase": "./characters/yuelongyun",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": [
+      "avatar.png",
+      "parts/face_base.png"
+    ],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": {
+      "alpha": 0.16,
+      "offsetY": 8
+    }
+  },
+  "license": "CC-BY-NC-ND-4.0",
+  "i18n": {
+    "zh-CN": {
+      "name": "月胧云",
+      "studioTitle": "月胧云 · 星月魔法",
+      "tagline": "月胧云 · 46 拆件星月魔法少女角色包",
+      "featureHint": "星月魔法少女立绘、下框眼镜与漂浮月兔使魔联动",
+      "keywords": "月胧云 yuelongyun 星月魔法 月兔 眼镜 换角色"
+    },
+    "zh-TW": {
+      "name": "月朧雲",
+      "studioTitle": "月朧雲 · 星月魔法",
+      "tagline": "月朧雲 · 46 拆件星月魔法少女角色包",
+      "featureHint": "星月魔法少女立繪、下框眼鏡與漂浮月兔使魔聯動",
+      "keywords": "月朧雲 yuelongyun 星月魔法 換角色"
+    },
+    "en": {
+      "name": "Yue Longyun",
+      "studioTitle": "Yue Longyun Studio",
+      "tagline": "Yue Longyun · 46-Part Lunar Magic Girl Rig",
+      "featureHint": "Lunar magic outfit, half-rim glasses & floating moon bunny familiar",
+      "keywords": "yuelongyun lunar magic moon bunny glasses switch character"
+    },
+    "ja": {
+      "name": "月朧雲",
+      "studioTitle": "月朧雲 Studio",
+      "tagline": "月朧雲 · 46パーツ星月魔法モデル",
+      "featureHint": "星月衣装・アンダーリム眼鏡＆浮遊うさぎ使い魔",
+      "keywords": "月朧雲 yuelongyun キャラ切替"
+    },
+    "ko": {
+      "name": "월롱운",
+      "studioTitle": "월롱운 Studio",
+      "tagline": "월롱운 · 46파츠 성월 마법 모델",
+      "featureHint": "성월 마법 의상, 하프림 안경 및 부유 달토끼 사역마",
+      "keywords": "월롱운 yuelongyun 캐릭터 전환"
+    }
+  },
+  "creator": {
+    "name": "liuzi226308-ai",
+    "url": "https://github.com/liuzi226308-ai/langcore-live2d-workshop-pack"
+  }
+}

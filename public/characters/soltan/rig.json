@@ -1,0 +1,1105 @@
+{
+  "schema": 2,
+  "modelName": "ahmed-anime-flat-rig",
+  "version": "1.6.0-soltan-v3-composite",
+  "canvasWidth": 941,
+  "canvasHeight": 1672,
+  "headPivot": [
+    463.41,
+    322.93
+  ],
+  "neckPivot": [
+    463.41,
+    330.83
+  ],
+  "eyeLCenter": [
+    500.4,
+    158.55
+  ],
+  "eyeRCenter": [
+    434.93,
+    157.85
+  ],
+  "mouthCenter": [
+    463.41,
+    239.05
+  ],
+  "bust": false,
+  "parts": [
+    {
+      "id": "face_silhouette",
+      "name": "Face Silhouette",
+      "nameZh": "face_silhouette",
+      "group": "head",
+      "zIndex": 0,
+      "pivot": [
+        463.41,
+        322.93
+      ],
+      "meshCols": 44,
+      "meshRows": 52,
+      "src": "./characters/soltan/parts2x/face_silhouette.png",
+      "bounds": {
+        "x": 295.64,
+        "y": 41.49,
+        "w": 338.68,
+        "h": 424.74
+      },
+      "visible": false,
+      "opacity": 1,
+      "constructed": true,
+      "note": "cut from the master, master res"
+    },
+    {
+      "id": "back_hair",
+      "name": "Back Hair",
+      "nameZh": "\u540e\u53d1",
+      "group": "hair",
+      "zIndex": 1,
+      "pivot": [
+        463.41,
+        322.93
+      ],
+      "meshCols": 44,
+      "meshRows": 48,
+      "src": "./characters/soltan/parts2x/back_hair.png",
+      "bounds": {
+        "x": 367.88,
+        "y": 41.49,
+        "w": 194.21,
+        "h": 140.92
+      },
+      "visible": false,
+      "opacity": 1,
+      "note": "cut from the master, master res"
+    },
+    {
+      "id": "body_skin",
+      "name": "Body Skin",
+      "nameZh": "body_skin",
+      "group": "body",
+      "zIndex": 8.0,
+      "pivot": [
+        463.41,
+        900.0
+      ],
+      "meshCols": 16,
+      "meshRows": 40,
+      "src": "./characters/soltan/parts2x/body_skin.png",
+      "bounds": {
+        "x": 186.0,
+        "y": 282.0,
+        "w": 567.0,
+        "h": 1338.5
+      },
+      "visible": true,
+      "opacity": 1,
+      "note": "authored shape with generous overlap, 2x texture"
+    },
+    {
+      "id": "body_trousers",
+      "name": "Trousers",
+      "nameZh": "body_trousers",
+      "group": "body",
+      "zIndex": 12.0,
+      "pivot": [
+        463.41,
+        760.0
+      ],
+      "meshCols": 14,
+      "meshRows": 32,
+      "src": "./characters/soltan/parts2x/body_trousers.png",
+      "bounds": {
+        "x": 184.0,
+        "y": 681.0,
+        "w": 571.0,
+        "h": 941.5
+      },
+      "visible": true,
+      "opacity": 1,
+      "note": "authored shape with generous overlap, 2x texture"
+    },
+    {
+      "id": "shirt",
+      "name": "Shirt",
+      "nameZh": "\u886c\u886b",
+      "group": "body",
+      "zIndex": 15.0,
+      "pivot": [
+        463.41,
+        400.0
+      ],
+      "meshCols": 12,
+      "meshRows": 24,
+      "src": "./characters/soltan/parts2x/shirt.png",
+      "bounds": {
+        "x": 320.5,
+        "y": 280.0,
+        "w": 300.0,
+        "h": 435.0
+      },
+      "visible": true,
+      "opacity": 1,
+      "note": "authored shape with generous overlap, 2x texture"
+    },
+    {
+      "id": "tie",
+      "name": "Tie",
+      "nameZh": "\u9886\u5e26",
+      "group": "body",
+      "zIndex": 17.5,
+      "pivot": [
+        463.0,
+        400.0
+      ],
+      "meshCols": 8,
+      "meshRows": 14,
+      "src": "./characters/soltan/parts2x/tie.png",
+      "bounds": {
+        "x": 446.5,
+        "y": 356.0,
+        "w": 48.0,
+        "h": 389.0
+      },
+      "visible": true,
+      "opacity": 1,
+      "note": "rebuilt as an authored shape with generous overlap"
+    },
+    {
+      "id": "belt",
+      "name": "Belt",
+      "nameZh": "\u8170\u5e26",
+      "group": "body",
+      "zIndex": 17.7,
+      "pivot": [
+        463.0,
+        755.0
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/soltan/parts2x/belt.png",
+      "bounds": {
+        "x": 300.0,
+        "y": 708.0,
+        "w": 342.0,
+        "h": 52.0
+      },
+      "visible": true,
+      "opacity": 1,
+      "note": "rebuilt as an authored shape with generous overlap"
+    },
+    {
+      "id": "jacket_body",
+      "name": "Jacket",
+      "nameZh": "jacket_body",
+      "group": "body",
+      "zIndex": 18.0,
+      "pivot": [
+        463.41,
+        322.93
+      ],
+      "meshCols": 20,
+      "meshRows": 30,
+      "src": "./characters/soltan/parts2x/jacket_body.png",
+      "bounds": {
+        "x": 184.5,
+        "y": 309.0,
+        "w": 570.0,
+        "h": 702.0
+      },
+      "visible": true,
+      "opacity": 1,
+      "note": "authored shape with generous overlap, 2x texture"
+    },
+    {
+      "id": "jacket_sleeve_R",
+      "name": "Jacket Sleeve R",
+      "nameZh": "jacket_sleeve_R",
+      "group": "body",
+      "zIndex": 18.4,
+      "pivot": [
+        626.0,
+        366.0
+      ],
+      "meshCols": 8,
+      "meshRows": 24,
+      "src": "./characters/soltan/parts2x/jacket_sleeve_R.png",
+      "bounds": {
+        "x": 617.0,
+        "y": 323.5,
+        "w": 138.0,
+        "h": 690.5
+      },
+      "visible": true,
+      "opacity": 1,
+      "note": "authored shape with generous overlap, 2x texture"
+    },
+    {
+      "id": "jacket_sleeve_L",
+      "name": "Jacket Sleeve L",
+      "nameZh": "jacket_sleeve_L",
+      "group": "body",
+      "zIndex": 18.6,
+      "pivot": [
+        300.0,
+        360.0
+      ],
+      "meshCols": 8,
+      "meshRows": 24,
+      "src": "./characters/soltan/parts2x/jacket_sleeve_L.png",
+      "bounds": {
+        "x": 184.0,
+        "y": 318.0,
+        "w": 140.5,
+        "h": 696.0
+      },
+      "visible": true,
+      "opacity": 1,
+      "note": "authored shape with generous overlap, 2x texture"
+    },
+    {
+      "id": "hand_L",
+      "name": "Hand L",
+      "nameZh": "hand_L",
+      "group": "body",
+      "zIndex": 19.0,
+      "pivot": [
+        240.0,
+        860.0
+      ],
+      "meshCols": 6,
+      "meshRows": 10,
+      "src": "./characters/soltan/parts2x/hand_L.png",
+      "bounds": {
+        "x": 193.0,
+        "y": 851.0,
+        "w": 92.0,
+        "h": 138.0
+      },
+      "visible": true,
+      "opacity": 1,
+      "note": "authored shape with generous overlap, 2x texture"
+    },
+    {
+      "id": "hand_R",
+      "name": "Hand R",
+      "nameZh": "hand_R",
+      "group": "body",
+      "zIndex": 19.2,
+      "pivot": [
+        700.0,
+        856.0
+      ],
+      "meshCols": 6,
+      "meshRows": 10,
+      "src": "./characters/soltan/parts2x/hand_R.png",
+      "bounds": {
+        "x": 654.5,
+        "y": 848.0,
+        "w": 91.5,
+        "h": 141.0
+      },
+      "visible": true,
+      "opacity": 1,
+      "note": "authored shape with generous overlap, 2x texture"
+    },
+    {
+      "id": "shoe_R",
+      "name": "Shoe Right",
+      "nameZh": "\u53f3\u978b",
+      "group": "body",
+      "zIndex": 20.0,
+      "pivot": [
+        610.0,
+        1500.0
+      ],
+      "meshCols": 10,
+      "meshRows": 6,
+      "src": "./characters/soltan/parts2x/shoe_R.png",
+      "bounds": {
+        "x": 558.0,
+        "y": 1508.0,
+        "w": 152.5,
+        "h": 115.0
+      },
+      "visible": true,
+      "opacity": 1,
+      "note": "cut from the approved composite, 2x texture"
+    },
+    {
+      "id": "shoe_L",
+      "name": "Shoe Left",
+      "nameZh": "\u5de6\u978b",
+      "group": "body",
+      "zIndex": 20.0,
+      "pivot": [
+        330.0,
+        1500.0
+      ],
+      "meshCols": 10,
+      "meshRows": 6,
+      "src": "./characters/soltan/parts2x/shoe_L.png",
+      "bounds": {
+        "x": 229.5,
+        "y": 1508.0,
+        "w": 152.5,
+        "h": 115.0
+      },
+      "visible": true,
+      "opacity": 1,
+      "note": "cut from the approved composite, 2x texture"
+    },
+    {
+      "id": "face_base",
+      "name": "Face Base",
+      "nameZh": "\u8138\u90e8\u5e95\u8272",
+      "group": "head",
+      "zIndex": 21,
+      "pivot": [
+        463.41,
+        322.93
+      ],
+      "meshCols": 44,
+      "meshRows": 52,
+      "src": "./characters/soltan/parts2x/face_base.png",
+      "bounds": {
+        "x": 294.46,
+        "y": 39.12,
+        "w": 341.05,
+        "h": 428.29
+      },
+      "visible": true,
+      "opacity": 1,
+      "note": "cut from the master, master res"
+    },
+    {
+      "id": "face_nose",
+      "name": "Nose",
+      "nameZh": "\u9f3b\u5b50",
+      "group": "face",
+      "zIndex": 22,
+      "pivot": [
+        463.4,
+        198.2
+      ],
+      "meshCols": 12,
+      "meshRows": 10,
+      "src": "./characters/soltan/parts2x/nose.png",
+      "bounds": {
+        "x": 439.72,
+        "y": 178.46,
+        "w": 56.45,
+        "h": 42.24
+      },
+      "visible": true,
+      "opacity": 1,
+      "note": "cut from the master, master res",
+      "headParallax": [
+        0.42,
+        0.36
+      ]
+    },
+    {
+      "id": "eye_R_sclera",
+      "name": "Eye Right Sclera",
+      "nameZh": "\u53f3\u773c\u767d",
+      "group": "face",
+      "zIndex": 23,
+      "pivot": [
+        434.93,
+        157.85
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/soltan/parts2x/eye_R_sclera.png",
+      "bounds": {
+        "x": 400.64,
+        "y": 147.67,
+        "w": 50.92,
+        "h": 20.53
+      },
+      "visible": true,
+      "opacity": 1,
+      "note": "cut from the master, master res",
+      "headParallax": [
+        0.42,
+        0.36
+      ]
+    },
+    {
+      "id": "eye_R_iris",
+      "name": "Eye Right Iris",
+      "nameZh": "\u53f3\u773c\u77b3",
+      "group": "face",
+      "zIndex": 24,
+      "pivot": [
+        434.93,
+        157.85
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/soltan/parts2x/eye_R_iris.png",
+      "bounds": {
+        "x": 403.01,
+        "y": 150.83,
+        "w": 46.18,
+        "h": 14.21
+      },
+      "visible": true,
+      "opacity": 1,
+      "note": "cut from the master, master res",
+      "headParallax": [
+        0.42,
+        0.36
+      ]
+    },
+    {
+      "id": "eye_R_highlight_main",
+      "name": "Eye Right Highlight Main",
+      "nameZh": "\u53f3\u9ad8\u5149",
+      "group": "face",
+      "zIndex": 25,
+      "pivot": [
+        434.93,
+        157.85
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/soltan/parts2x/eye_R_highlight_main.png",
+      "bounds": {
+        "x": 432.22,
+        "y": 160.3,
+        "w": 2.76,
+        "h": 3.16
+      },
+      "visible": true,
+      "opacity": 1,
+      "note": "cut from the master, master res",
+      "headParallax": [
+        0.42,
+        0.36
+      ]
+    },
+    {
+      "id": "eye_R_lashes_upper",
+      "name": "Eye Right Lashes Upper",
+      "nameZh": "\u53f3\u4e0a\u776b\u6bdb",
+      "group": "face",
+      "zIndex": 26,
+      "pivot": [
+        434.93,
+        157.85
+      ],
+      "meshCols": 16,
+      "meshRows": 6,
+      "src": "./characters/soltan/parts2x/eye_R_lashes_upper.png",
+      "bounds": {
+        "x": 400.64,
+        "y": 147.67,
+        "w": 50.92,
+        "h": 10.26
+      },
+      "visible": true,
+      "opacity": 1,
+      "note": "cut from the master, master res",
+      "headParallax": [
+        0.42,
+        0.36
+      ]
+    },
+    {
+      "id": "eye_R_crease",
+      "name": "Eye Right Crease",
+      "nameZh": "\u53f3\u53cc\u773c\u76ae",
+      "group": "face",
+      "zIndex": 27,
+      "pivot": [
+        434.93,
+        157.85
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/soltan/parts2x/eye_R_crease.png",
+      "bounds": {
+        "x": 400.64,
+        "y": 147.67,
+        "w": 50.92,
+        "h": 9.08
+      },
+      "visible": true,
+      "opacity": 1,
+      "note": "cut from the master, master res",
+      "headParallax": [
+        0.42,
+        0.36
+      ]
+    },
+    {
+      "id": "eye_R_closed",
+      "name": "Eye Right Closed",
+      "nameZh": "\u53f3\u95ed\u773c",
+      "group": "face",
+      "zIndex": 28,
+      "pivot": [
+        434.93,
+        157.85
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/soltan/parts2x/eye_R_closed.png",
+      "bounds": {
+        "x": 400.64,
+        "y": 147.67,
+        "w": 50.92,
+        "h": 20.53
+      },
+      "visible": true,
+      "opacity": 1,
+      "note": "cut from the master, master res",
+      "headParallax": [
+        0.42,
+        0.36
+      ]
+    },
+    {
+      "id": "eye_L_sclera",
+      "name": "Eye Left Sclera",
+      "nameZh": "\u5de6\u773c\u767d",
+      "group": "face",
+      "zIndex": 29,
+      "pivot": [
+        500.4,
+        158.55
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/soltan/parts2x/eye_L_sclera.png",
+      "bounds": {
+        "x": 474.07,
+        "y": 146.09,
+        "w": 54.47,
+        "h": 25.26
+      },
+      "visible": true,
+      "opacity": 1,
+      "note": "cut from the master, master res",
+      "headParallax": [
+        0.42,
+        0.36
+      ]
+    },
+    {
+      "id": "eye_L_iris",
+      "name": "Eye Left Iris",
+      "nameZh": "\u5de6\u773c\u77b3",
+      "group": "face",
+      "zIndex": 30,
+      "pivot": [
+        500.4,
+        158.55
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/soltan/parts2x/eye_L_iris.png",
+      "bounds": {
+        "x": 476.43,
+        "y": 149.25,
+        "w": 49.74,
+        "h": 18.95
+      },
+      "visible": true,
+      "opacity": 1,
+      "note": "cut from the master, master res",
+      "headParallax": [
+        0.42,
+        0.36
+      ]
+    },
+    {
+      "id": "eye_L_highlight_main",
+      "name": "Eye Left Highlight Main",
+      "nameZh": "\u5de6\u9ad8\u5149",
+      "group": "face",
+      "zIndex": 31,
+      "pivot": [
+        500.4,
+        158.55
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/soltan/parts2x/eye_L_highlight_main.png",
+      "bounds": {
+        "x": 493.41,
+        "y": 157.14,
+        "w": 21.71,
+        "h": 7.11
+      },
+      "visible": true,
+      "opacity": 1,
+      "note": "cut from the master, master res",
+      "headParallax": [
+        0.42,
+        0.36
+      ]
+    },
+    {
+      "id": "eye_L_lashes_upper",
+      "name": "Eye Left Lashes Upper",
+      "nameZh": "\u5de6\u4e0a\u776b\u6bdb",
+      "group": "face",
+      "zIndex": 32,
+      "pivot": [
+        500.4,
+        158.55
+      ],
+      "meshCols": 16,
+      "meshRows": 6,
+      "src": "./characters/soltan/parts2x/eye_L_lashes_upper.png",
+      "bounds": {
+        "x": 476.43,
+        "y": 146.09,
+        "w": 52.11,
+        "h": 12.63
+      },
+      "visible": true,
+      "opacity": 1,
+      "note": "cut from the master, master res",
+      "headParallax": [
+        0.42,
+        0.36
+      ]
+    },
+    {
+      "id": "eye_L_crease",
+      "name": "Eye Left Crease",
+      "nameZh": "\u5de6\u53cc\u773c\u76ae",
+      "group": "face",
+      "zIndex": 33,
+      "pivot": [
+        500.4,
+        158.55
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/soltan/parts2x/eye_L_crease.png",
+      "bounds": {
+        "x": 479.2,
+        "y": 146.09,
+        "w": 49.34,
+        "h": 11.45
+      },
+      "visible": true,
+      "opacity": 1,
+      "note": "cut from the master, master res",
+      "headParallax": [
+        0.42,
+        0.36
+      ]
+    },
+    {
+      "id": "eye_L_closed",
+      "name": "Eye Left Closed",
+      "nameZh": "\u5de6\u95ed\u773c",
+      "group": "face",
+      "zIndex": 34,
+      "pivot": [
+        500.4,
+        158.55
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/soltan/parts2x/eye_L_closed.png",
+      "bounds": {
+        "x": 474.07,
+        "y": 146.09,
+        "w": 54.47,
+        "h": 25.26
+      },
+      "visible": true,
+      "opacity": 1,
+      "note": "cut from the master, master res",
+      "headParallax": [
+        0.42,
+        0.36
+      ]
+    },
+    {
+      "id": "brow_R",
+      "name": "Brow Right",
+      "nameZh": "\u53f3\u7709",
+      "group": "face",
+      "zIndex": 35,
+      "pivot": [
+        432,
+        187
+      ],
+      "meshCols": 14,
+      "meshRows": 6,
+      "src": "./characters/soltan/parts2x/brow_R.png",
+      "bounds": {
+        "x": 482.35,
+        "y": 127.93,
+        "w": 44.61,
+        "h": 20.92
+      },
+      "visible": false,
+      "opacity": 1,
+      "note": "cut from the master, master res",
+      "headParallax": [
+        0.42,
+        0.36
+      ]
+    },
+    {
+      "id": "brow_L",
+      "name": "Brow Left",
+      "nameZh": "\u5de6\u7709",
+      "group": "face",
+      "zIndex": 36,
+      "pivot": [
+        498,
+        187
+      ],
+      "meshCols": 14,
+      "meshRows": 6,
+      "src": "./characters/soltan/parts2x/brow_L.png",
+      "bounds": {
+        "x": 405.78,
+        "y": 127.93,
+        "w": 43.03,
+        "h": 20.92
+      },
+      "visible": false,
+      "opacity": 1,
+      "note": "cut from the master, master res",
+      "headParallax": [
+        0.42,
+        0.36
+      ]
+    },
+    {
+      "id": "mouth_cavity",
+      "name": "Mouth Cavity",
+      "nameZh": "\u53e3\u8154",
+      "group": "face",
+      "zIndex": 37,
+      "pivot": [
+        463.41,
+        239.05
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/soltan/parts2x/mouth_cavity.png",
+      "bounds": {
+        "x": 431.83,
+        "y": 225.04,
+        "w": 63.55,
+        "h": 32.76
+      },
+      "visible": true,
+      "opacity": 1,
+      "note": "cut from the master, master res",
+      "headParallax": [
+        0.42,
+        0.36
+      ]
+    },
+    {
+      "id": "mouth_tongue",
+      "name": "Mouth Tongue",
+      "nameZh": "\u820c",
+      "group": "face",
+      "zIndex": 38,
+      "pivot": [
+        463.41,
+        239.05
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/soltan/parts2x/mouth_tongue.png",
+      "bounds": {
+        "x": 431.83,
+        "y": 225.04,
+        "w": 63.55,
+        "h": 32.76
+      },
+      "visible": true,
+      "opacity": 1,
+      "note": "cut from the master, master res",
+      "headParallax": [
+        0.42,
+        0.36
+      ]
+    },
+    {
+      "id": "mouth_teeth",
+      "name": "Mouth Teeth",
+      "nameZh": "\u7259\u9f7f",
+      "group": "face",
+      "zIndex": 39,
+      "pivot": [
+        463.41,
+        239.05
+      ],
+      "meshCols": 4,
+      "meshRows": 2,
+      "src": "./characters/soltan/parts2x/mouth_teeth.png",
+      "bounds": {
+        "x": 431.83,
+        "y": 225.04,
+        "w": 63.55,
+        "h": 32.76
+      },
+      "visible": true,
+      "opacity": 1,
+      "note": "cut from the master, master res",
+      "headParallax": [
+        0.42,
+        0.36
+      ]
+    },
+    {
+      "id": "mouth_lip_open",
+      "name": "Mouth Lip Open",
+      "nameZh": "\u5f20\u53e3\u5507\u7ebf",
+      "group": "face",
+      "zIndex": 40,
+      "pivot": [
+        463.41,
+        239.05
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/soltan/parts2x/mouth_lip_open.png",
+      "bounds": {
+        "x": 431.83,
+        "y": 225.04,
+        "w": 63.55,
+        "h": 32.76
+      },
+      "visible": true,
+      "opacity": 1,
+      "note": "cut from the master, master res",
+      "headParallax": [
+        0.42,
+        0.36
+      ]
+    },
+    {
+      "id": "mouth_pout",
+      "name": "Mouth Pout",
+      "nameZh": "\u561f\u5634",
+      "group": "face",
+      "zIndex": 41,
+      "pivot": [
+        463.41,
+        239.05
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/soltan/parts2x/mouth_pout.png",
+      "bounds": {
+        "x": 431.83,
+        "y": 225.04,
+        "w": 63.55,
+        "h": 32.76
+      },
+      "visible": true,
+      "opacity": 1,
+      "note": "cut from the master, master res",
+      "headParallax": [
+        0.42,
+        0.36
+      ]
+    },
+    {
+      "id": "mouth_closed",
+      "name": "Mouth Closed",
+      "nameZh": "\u95ed\u53e3\u5507\u7ebf",
+      "group": "face",
+      "zIndex": 42,
+      "pivot": [
+        463.41,
+        239.05
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/soltan/parts2x/mouth_closed.png",
+      "bounds": {
+        "x": 431.83,
+        "y": 225.04,
+        "w": 63.55,
+        "h": 32.76
+      },
+      "visible": true,
+      "opacity": 1,
+      "note": "cut from the master, master res",
+      "headParallax": [
+        0.42,
+        0.36
+      ]
+    },
+    {
+      "id": "mouth_preset_a",
+      "name": "Mouth A (fatha)",
+      "nameZh": "\u0641\u062a\u062d\u0629",
+      "group": "face",
+      "zIndex": 43,
+      "pivot": [
+        463.41,
+        239.05
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/soltan/parts2x/mouth_preset_a.png",
+      "bounds": {
+        "x": 425.52,
+        "y": 210.04,
+        "w": 74,
+        "h": 44
+      },
+      "visible": true,
+      "opacity": 1,
+      "note": "re-exported at the master scale",
+      "headParallax": [
+        0.42,
+        0.36
+      ]
+    },
+    {
+      "id": "mouth_preset_i",
+      "name": "Mouth I (kasra)",
+      "nameZh": "\u0643\u0633\u0631\u0629",
+      "group": "face",
+      "zIndex": 44,
+      "pivot": [
+        463.41,
+        239.05
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/soltan/parts2x/mouth_preset_i.png",
+      "bounds": {
+        "x": 425.52,
+        "y": 210.04,
+        "w": 74,
+        "h": 44
+      },
+      "visible": true,
+      "opacity": 1,
+      "note": "re-exported at the master scale",
+      "headParallax": [
+        0.42,
+        0.36
+      ]
+    },
+    {
+      "id": "face_hair_front",
+      "name": "Hair Bangs",
+      "nameZh": "\u5218\u6d77",
+      "group": "hair",
+      "zIndex": 45,
+      "pivot": [
+        463.41,
+        322.93
+      ],
+      "meshCols": 40,
+      "meshRows": 28,
+      "src": "./characters/soltan/parts2x/hair_bangs.png",
+      "bounds": {
+        "x": 367.88,
+        "y": 41.49,
+        "w": 194.21,
+        "h": 156.71
+      },
+      "visible": false,
+      "opacity": 1,
+      "note": "cut from the master, master res",
+      "headParallax": [
+        0.42,
+        0.36
+      ]
+    },
+    {
+      "id": "mouth_preset_e",
+      "name": "Mouth E (mid open)",
+      "nameZh": "\u0641\u062a\u062d\u0629 \u0645\u062a\u0648\u0633\u0637\u0629",
+      "group": "face",
+      "zIndex": 45,
+      "pivot": [
+        463.41,
+        239.05
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/soltan/parts2x/mouth_preset_e.png",
+      "bounds": {
+        "x": 425.52,
+        "y": 210.04,
+        "w": 74,
+        "h": 44
+      },
+      "visible": true,
+      "opacity": 1,
+      "note": "re-exported at the master scale",
+      "headParallax": [
+        0.42,
+        0.36
+      ]
+    },
+    {
+      "id": "mouth_preset_u",
+      "name": "Mouth U (damma)",
+      "nameZh": "\u0636\u0645\u0629",
+      "group": "face",
+      "zIndex": 46,
+      "pivot": [
+        463.41,
+        239.05
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/soltan/parts2x/mouth_preset_u.png",
+      "bounds": {
+        "x": 425.52,
+        "y": 210.04,
+        "w": 74,
+        "h": 44
+      },
+      "visible": true,
+      "opacity": 1,
+      "note": "re-exported at the master scale",
+      "headParallax": [
+        0.42,
+        0.36
+      ]
+    },
+    {
+      "id": "mouth_preset_smile",
+      "name": "Mouth Smile (lam)",
+      "nameZh": "\u0627\u0628\u062a\u0633\u0627\u0645\u0629",
+      "group": "face",
+      "zIndex": 47,
+      "pivot": [
+        463.41,
+        239.05
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/soltan/parts2x/mouth_preset_smile.png",
+      "bounds": {
+        "x": 425.52,
+        "y": 210.04,
+        "w": 74,
+        "h": 44
+      },
+      "visible": true,
+      "opacity": 1,
+      "note": "re-exported at the master scale",
+      "headParallax": [
+        0.42,
+        0.36
+      ]
+    }
+  ]
+}
