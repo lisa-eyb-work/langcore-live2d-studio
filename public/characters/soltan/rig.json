@@ -958,7 +958,7 @@
         "w": 74,
         "h": 44
       },
-      "visible": true,
+      "visible": false,
       "opacity": 1,
       "note": "re-exported at the master scale",
       "headParallax": [
@@ -985,7 +985,7 @@
         "w": 74,
         "h": 44
       },
-      "visible": true,
+      "visible": false,
       "opacity": 1,
       "note": "re-exported at the master scale",
       "headParallax": [
@@ -1039,7 +1039,7 @@
         "w": 74,
         "h": 44
       },
-      "visible": true,
+      "visible": false,
       "opacity": 1,
       "note": "re-exported at the master scale",
       "headParallax": [
@@ -1066,7 +1066,7 @@
         "w": 74,
         "h": 44
       },
-      "visible": true,
+      "visible": false,
       "opacity": 1,
       "note": "re-exported at the master scale",
       "headParallax": [
@@ -1093,7 +1093,7 @@
         "w": 74,
         "h": 44
       },
-      "visible": true,
+      "visible": false,
       "opacity": 1,
       "note": "re-exported at the master scale",
       "headParallax": [
